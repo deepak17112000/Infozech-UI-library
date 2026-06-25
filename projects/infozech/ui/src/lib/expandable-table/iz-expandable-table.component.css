@@ -1,0 +1,106 @@
+/* iz-expandable-table — Figma node 9009:16921 */
+
+.iz-exp-table-wrap {
+  overflow-x: auto;
+  width: 100%;
+}
+
+.iz-exp-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--iz-font-size-sm, 0.875rem);
+  color: var(--iz-text-primary, #111827);
+}
+
+/* Header */
+.iz-exp-table__head {
+  background: var(--iz-bg-secondary, #f9fafb);
+}
+
+.iz-exp-table__th {
+  padding: var(--iz-spacing-3, 0.75rem) var(--iz-spacing-4, 1rem);
+  text-align: left;
+  font-weight: var(--iz-font-weight-semibold, 600);
+  color: var(--iz-text-secondary, #374151);
+  border-bottom: 2px solid var(--iz-border-primary, #e5e7eb);
+  white-space: nowrap;
+}
+
+.iz-exp-table__th--toggle {
+  width: 2.5rem;
+  padding: var(--iz-spacing-3, 0.75rem) var(--iz-spacing-2, 0.5rem);
+}
+
+/* Body */
+.iz-exp-table__td {
+  padding: var(--iz-spacing-3, 0.75rem) var(--iz-spacing-4, 1rem);
+  color: var(--iz-text-primary, #111827);
+  border-bottom: 1px solid var(--iz-border-primary, #e5e7eb);
+}
+
+.iz-exp-table__td--toggle {
+  width: 2.5rem;
+  padding: var(--iz-spacing-3, 0.75rem) var(--iz-spacing-2, 0.5rem);
+  text-align: center;
+}
+
+.iz-exp-table__row--expanded .iz-exp-table__td {
+  border-bottom: none;
+}
+
+/* Toggle button */
+.iz-exp-table__toggle-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.5rem;
+  height: 1.5rem;
+  padding: 0;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  color: var(--iz-text-secondary, #374151);
+  border-radius: var(--iz-radius-sm, 0.25rem);
+  transition: background-color 0.15s ease;
+}
+
+.iz-exp-table__toggle-btn:hover {
+  background-color: var(--iz-bg-secondary, #f9fafb);
+  color: var(--iz-text-primary, #111827);
+}
+
+.iz-exp-table__toggle-btn:focus-visible {
+  outline: 2px solid var(--iz-brand-primary, #2563eb);
+  outline-offset: 2px;
+}
+
+.iz-exp-table__chevron {
+  display: inline-block;
+  font-size: 0.625rem;
+  transition: transform 0.2s ease;
+}
+
+.iz-exp-table__toggle-btn--open .iz-exp-table__chevron {
+  transform: rotate(90deg);
+}
+
+/* Expanded detail row */
+.iz-exp-row .iz-exp-row__cell {
+  padding: 0;
+  border-bottom: 1px solid var(--iz-border-primary, #e5e7eb);
+  background-color: var(--iz-bg-secondary, #f9fafb);
+}
+
+.iz-exp-row__content {
+  padding: var(--iz-spacing-4, 1rem) var(--iz-spacing-4, 1rem) var(--iz-spacing-4, 1rem) 3.5rem;
+  color: var(--iz-text-secondary, #374151);
+  font-size: var(--iz-font-size-sm, 0.875rem);
+}
+
+/* Empty state */
+.iz-exp-table__empty {
+  padding: var(--iz-spacing-8, 2rem) var(--iz-spacing-4, 1rem);
+  text-align: center;
+  color: var(--iz-text-tertiary, #6b7280);
+  font-size: var(--iz-font-size-sm, 0.875rem);
+}

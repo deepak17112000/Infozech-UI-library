@@ -1,0 +1,60 @@
+<div class="iz-exp-table-wrap">
+  <table class="iz-exp-table">
+    <thead class="iz-exp-table__head">
+      <tr>
+        <th class="iz-exp-table__th iz-exp-table__th--toggle" aria-hidden="true"></th>
+        @for (col of columns; track col.key) {
+          <th
+            class="iz-exp-table__th"
+            scope="col"
+            [style.width]="col.width"
+            [style.textAlign]="col.align || 'left'"
+          >
+            {{ col.label }}
+          </th>
+        }
+      </tr>
+    </thead>
+
+    <tbody class="iz-exp-table__body">
+      @for (row of rows; track $index) {
+        <tr
+          class="iz-exp-table__row"
+          [class.iz-exp-table__row--expanded]="isExpanded(row)"
+        >
+          <td class="iz-exp-table__td iz-exp-table__td--toggle">
+            <button
+              class="iz-exp-table__toggle-btn"
+              type="button"
+              [class.iz-exp-table__toggle-btn--open]="isExpanded(row)"
+              [attr.aria-expanded]="isExpanded(row)"
+              [attr.aria-label]="(isExpanded(row) ? 'Collapse' : 'Expand') + ' row details'"
+              (click)="toggle(row)"
+            >
+              <span class="iz-exp-table__chevron" aria-hidden="true">&#9658;</span>
+            </button>
+          </td>
+          @for (col of columns; track col.key) {
+            <td class="iz-exp-table__td" [style.textAlign]="col.align || 'left'">
+              {{ row[col.key] }}
+            </td>
+          }
+        </tr>
+
+        @if (isExpanded(row)) {
+          <tr class="iz-exp-row">
+            <td class="iz-exp-row__cell" [attr.colspan]="columns.length + 1">
+              <div class="iz-exp-row__content">{{ detailText(row) }}</div>
+            </td>
+          </tr>
+        }
+      }
+
+      @if (rows.length === 0) {
+        <tr>
+          <td class="iz-exp-table__empty" [attr.colspan]="columns.length + 1">No data</td>
+        </tr>
+      }
+    </tbody>
+  </table>
+</div>

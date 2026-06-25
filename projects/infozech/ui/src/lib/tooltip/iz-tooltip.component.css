@@ -1,0 +1,47 @@
+.iz-tooltip-wrap {
+  position: relative;
+  display: inline-flex;
+}
+
+/* Bubble base */
+.iz-tooltip__bubble {
+  position: absolute;
+  background-color: var(--iz-color-grey-900, #111827);
+  color: #ffffff;
+  padding: var(--iz-spacing-1-5) var(--iz-spacing-2-5);
+  border-radius: var(--iz-radius-sm);
+  font-size: var(--iz-font-size-xs);
+  white-space: nowrap;
+  z-index: var(--iz-z-tooltip, 600);
+  pointer-events: none;
+  line-height: var(--iz-line-height-normal, 1.5);
+  box-shadow: var(--iz-shadow-sm);
+}
+
+/* Placement: top (default) */
+.iz-tooltip__bubble--top {
+  bottom: calc(100% + 6px);
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+/* Placement: bottom */
+.iz-tooltip__bubble--bottom {
+  top: calc(100% + 6px);
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+/* Placement: left */
+.iz-tooltip__bubble--left {
+  right: calc(100% + 6px);
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+/* Placement: right */
+.iz-tooltip__bubble--right {
+  left: calc(100% + 6px);
+  top: 50%;
+  transform: translateY(-50%);
+}

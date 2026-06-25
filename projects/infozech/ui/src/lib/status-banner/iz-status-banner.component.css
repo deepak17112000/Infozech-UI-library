@@ -1,0 +1,68 @@
+.iz-status-banner {
+  display: flex;
+  align-items: center;
+  gap: var(--iz-spacing-3);
+  padding: var(--iz-spacing-2-5, 0.625rem) var(--iz-spacing-6);
+  width: 100%;
+  box-sizing: border-box;
+}
+
+/* Variant backgrounds */
+.iz-status-banner--info {
+  background-color: var(--iz-info-600);
+  color: white;
+}
+
+.iz-status-banner--success {
+  background-color: var(--iz-success-600);
+  color: white;
+}
+
+.iz-status-banner--warning {
+  background-color: var(--iz-warning-500);
+  color: var(--iz-color-grey-900, #111827);
+}
+
+.iz-status-banner--error {
+  background-color: var(--iz-error-600);
+  color: white;
+}
+
+/* Icon */
+.iz-status-banner__icon {
+  font-size: var(--iz-font-size-lg);
+  line-height: 1;
+  flex-shrink: 0;
+}
+
+/* Message */
+.iz-status-banner__message {
+  flex: 1;
+  font-size: var(--iz-font-size-sm);
+  margin: 0;
+}
+
+/* Close button */
+.iz-status-banner__close {
+  margin-left: auto;
+  flex-shrink: 0;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  color: currentColor;
+  opacity: 0.8;
+  font-size: var(--iz-font-size-md);
+  padding: 0;
+  line-height: 1;
+  transition: opacity 0.15s ease;
+}
+
+.iz-status-banner__close:hover {
+  opacity: 1;
+}
+
+.iz-status-banner__close:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
+  border-radius: var(--iz-radius-sm);
+}

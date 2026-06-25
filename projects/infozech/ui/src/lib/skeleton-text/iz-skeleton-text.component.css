@@ -1,0 +1,13 @@
+.iz-skeleton-text { display: flex; flex-direction: column; gap: var(--iz-spacing-2); }
+
+.iz-skeleton-text__line {
+  border-radius: var(--iz-radius-sm);
+  background: linear-gradient(90deg, var(--iz-bg-secondary) 25%, var(--iz-bg-tertiary) 50%, var(--iz-bg-secondary) 75%);
+  background-size: 200% 100%;
+  animation: iz-shimmer 1.4s ease-in-out infinite;
+}
+
+@keyframes iz-shimmer {
+  0%   { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}

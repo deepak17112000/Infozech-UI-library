@@ -1,0 +1,79 @@
+.iz-radio-group {
+  display: flex;
+  flex-direction: column;
+  gap: var(--iz-spacing-3);
+  font-family: var(--iz-font-family-sans);
+}
+
+.iz-radio-option {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--iz-spacing-3);
+  cursor: pointer;
+  font-size: var(--iz-font-size-sm);
+  font-weight: var(--iz-font-weight-regular);
+  color: var(--iz-text-primary);
+  user-select: none;
+}
+
+.iz-radio-group--disabled .iz-radio-option {
+  cursor: not-allowed;
+  color: var(--iz-text-disabled);
+}
+
+.iz-radio-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--iz-spacing-5);
+  height: var(--iz-spacing-5);
+  border: 2px solid var(--iz-border-primary);
+  border-radius: var(--iz-radius-full);
+  background-color: var(--iz-bg-primary);
+  transition: all var(--iz-transition-fast);
+  flex-shrink: 0;
+  outline: none;
+}
+
+.iz-radio-button:focus-visible {
+  outline: var(--iz-focus-ring-width) solid var(--iz-focus-ring-color);
+  outline-offset: var(--iz-focus-ring-offset);
+}
+
+.iz-radio-option--selected .iz-radio-button {
+  border-color: var(--iz-brand-primary);
+}
+
+.iz-radio-option--selected:not(.iz-radio-option--disabled):hover .iz-radio-button {
+  border-color: var(--iz-brand-primary-hover);
+}
+
+.iz-radio-option:not(.iz-radio-option--disabled):not(.iz-radio-option--selected):hover .iz-radio-button {
+  border-color: var(--iz-border-brand);
+}
+
+.iz-radio-option--disabled .iz-radio-button {
+  background-color: var(--iz-bg-secondary);
+  border-color: var(--iz-border-secondary);
+}
+
+.iz-radio-dot {
+  display: block;
+  width: var(--iz-spacing-2);
+  height: var(--iz-spacing-2);
+  border-radius: var(--iz-radius-full);
+  background-color: var(--iz-brand-primary);
+  transition: background-color var(--iz-transition-fast);
+}
+
+.iz-radio-option--selected:not(.iz-radio-option--disabled):hover .iz-radio-dot {
+  background-color: var(--iz-brand-primary-hover);
+}
+
+.iz-radio-option--disabled .iz-radio-dot {
+  background-color: var(--iz-text-disabled);
+}
+
+.iz-radio-label {
+  line-height: var(--iz-spacing-5);
+}

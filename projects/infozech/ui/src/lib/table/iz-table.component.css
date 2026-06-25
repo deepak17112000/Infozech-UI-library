@@ -1,0 +1,123 @@
+/* iz-table — Figma node 9009:16917 */
+
+.iz-table-wrap {
+  position: relative;
+  overflow-x: auto;
+  width: 100%;
+}
+
+/* Loading overlay */
+.iz-table-loading {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--iz-spacing-2, 0.5rem);
+  background: color-mix(in srgb, var(--iz-bg-primary, #fff) 80%, transparent);
+  font-size: var(--iz-font-size-sm, 0.875rem);
+  color: var(--iz-text-tertiary, #6b7280);
+}
+
+.iz-table-loading__spinner {
+  display: inline-block;
+  width: 1.25rem;
+  height: 1.25rem;
+  border: 2px solid var(--iz-border-primary, #e5e7eb);
+  border-top-color: var(--iz-brand-primary, #2563eb);
+  border-radius: 50%;
+  animation: iz-table-spin 0.7s linear infinite;
+}
+
+@keyframes iz-table-spin {
+  to { transform: rotate(360deg); }
+}
+
+/* Caption */
+.iz-table__caption {
+  caption-side: top;
+  text-align: left;
+  font-size: var(--iz-font-size-sm, 0.875rem);
+  color: var(--iz-text-tertiary, #6b7280);
+  margin-bottom: var(--iz-spacing-2, 0.5rem);
+  padding-bottom: var(--iz-spacing-2, 0.5rem);
+}
+
+/* Table base */
+.iz-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--iz-font-size-sm, 0.875rem);
+  color: var(--iz-text-primary, #111827);
+}
+
+/* Header */
+.iz-table__head {
+  background: var(--iz-bg-secondary, #f9fafb);
+}
+
+.iz-table__th {
+  padding: var(--iz-spacing-3, 0.75rem) var(--iz-spacing-4, 1rem);
+  text-align: left;
+  font-weight: var(--iz-font-weight-semibold, 600);
+  color: var(--iz-text-secondary, #374151);
+  border-bottom: 2px solid var(--iz-border-primary, #e5e7eb);
+  white-space: nowrap;
+  user-select: none;
+}
+
+.iz-table__th--sortable {
+  cursor: pointer;
+}
+
+.iz-table__th--sortable:hover {
+  color: var(--iz-text-primary, #111827);
+}
+
+.iz-table__sort-icon {
+  display: inline-block;
+  margin-left: var(--iz-spacing-1, 0.25rem);
+  font-size: 0.75rem;
+  opacity: 0.6;
+}
+
+.iz-table__th--sortable:hover .iz-table__sort-icon {
+  opacity: 1;
+}
+
+/* Body rows */
+.iz-table__td {
+  padding: var(--iz-spacing-3, 0.75rem) var(--iz-spacing-4, 1rem);
+  color: var(--iz-text-primary, #111827);
+  border-bottom: 1px solid var(--iz-border-primary, #e5e7eb);
+}
+
+.iz-table__row {
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+}
+
+/* Empty state */
+.iz-table__empty {
+  padding: var(--iz-spacing-8, 2rem) var(--iz-spacing-4, 1rem);
+  text-align: center;
+  color: var(--iz-text-tertiary, #6b7280);
+  font-size: var(--iz-font-size-sm, 0.875rem);
+}
+
+/* Variant: striped */
+.iz-table--striped .iz-table__body tr:nth-child(odd) {
+  background-color: var(--iz-bg-secondary, #f9fafb);
+}
+
+/* Variant: hoverable */
+.iz-table--hoverable .iz-table__row:hover {
+  background-color: var(--iz-bg-secondary, #f9fafb);
+}
+
+/* Variant: bordered */
+.iz-table--bordered .iz-table__th,
+.iz-table--bordered .iz-table__td {
+  border: 1px solid var(--iz-border-primary, #e5e7eb);
+}

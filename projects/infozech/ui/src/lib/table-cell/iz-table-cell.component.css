@@ -1,0 +1,104 @@
+/* iz-table-cell — Figma node 9177:10191 */
+
+.iz-table-cell {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--iz-spacing-1, 0.25rem);
+  font-size: var(--iz-font-size-sm, 0.875rem);
+  color: var(--iz-text-primary, #111827);
+  width: 100%;
+}
+
+/* Alignment variants */
+.iz-table-cell--align-left {
+  justify-content: flex-start;
+}
+
+.iz-table-cell--align-center {
+  justify-content: center;
+}
+
+.iz-table-cell--align-right {
+  justify-content: flex-end;
+}
+
+/* Text variant */
+.iz-table-cell__text {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Number variant */
+.iz-table-cell--number .iz-table-cell__text {
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum";
+}
+
+/* Date variant */
+.iz-table-cell--date .iz-table-cell__text {
+  white-space: nowrap;
+}
+
+/* Badge variant */
+.iz-table-cell__badge {
+  display: inline-flex;
+  align-items: center;
+  padding: var(--iz-spacing-0-5, 0.125rem) var(--iz-spacing-2, 0.5rem);
+  font-size: var(--iz-font-size-xs, 0.75rem);
+  font-weight: var(--iz-font-weight-medium, 500);
+  color: var(--iz-brand-primary, #2563eb);
+  background-color: color-mix(in srgb, var(--iz-brand-primary, #2563eb) 10%, transparent);
+  border-radius: var(--iz-radius-full, 9999px);
+  white-space: nowrap;
+}
+
+/* Actions variant */
+.iz-table-cell__actions {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--iz-spacing-1, 0.25rem);
+}
+
+/* Checkbox variant */
+.iz-table-cell__checkbox {
+  width: 1rem;
+  height: 1rem;
+  cursor: pointer;
+  accent-color: var(--iz-brand-primary, #2563eb);
+}
+
+/* Sortable header cell */
+.iz-table-cell--sortable {
+  cursor: pointer;
+}
+
+.iz-table-cell__sort-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  padding: 0;
+  width: 1.25rem;
+  height: 1.25rem;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  color: var(--iz-text-tertiary, #6b7280);
+  border-radius: var(--iz-radius-sm, 0.25rem);
+  transition: color 0.15s ease;
+}
+
+.iz-table-cell__sort-btn:hover {
+  color: var(--iz-text-primary, #111827);
+}
+
+.iz-table-cell__sort-btn:focus-visible {
+  outline: 2px solid var(--iz-brand-primary, #2563eb);
+  outline-offset: 2px;
+}
+
+.iz-table-cell__sort-icon {
+  font-size: 0.875rem;
+  line-height: 1;
+}

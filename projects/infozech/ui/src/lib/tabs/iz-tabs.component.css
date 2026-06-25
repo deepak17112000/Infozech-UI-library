@@ -1,0 +1,89 @@
+/* iz-tabs — horizontal underline tabs — all values from tokens only */
+
+.iz-tabs {
+  display:         flex;
+  flex-direction:  row;
+  align-items:     stretch;
+  border-bottom:   1px solid var(--iz-border-secondary);
+  gap:             0;
+  overflow-x:      auto;
+  scrollbar-width: none;
+  font-family:     var(--iz-font-family-sans);
+}
+
+.iz-tabs::-webkit-scrollbar {
+  display: none;
+}
+
+.iz-tabs__tab {
+  display:         inline-flex;
+  align-items:     center;
+  gap:             var(--iz-spacing-2);
+  padding:         var(--iz-spacing-3) var(--iz-spacing-4);
+  background:      transparent;
+  border:          none;
+  border-bottom:   2px solid transparent;
+  color:           var(--iz-text-secondary);
+  font-family:     var(--iz-font-family-sans);
+  font-size:       var(--iz-font-size-sm);
+  font-weight:     var(--iz-font-weight-medium);
+  white-space:     nowrap;
+  cursor:          pointer;
+  outline:         none;
+  margin-bottom:   -1px;
+  transition:      color           var(--iz-transition-fast),
+                   border-color    var(--iz-transition-fast),
+                   background      var(--iz-transition-fast);
+}
+
+.iz-tabs__tab:hover:not(.iz-tabs__tab--disabled):not(.iz-tabs__tab--active) {
+  color:            var(--iz-text-primary);
+  background-color: var(--iz-bg-secondary);
+}
+
+.iz-tabs__tab--active {
+  color:        var(--iz-brand-primary);
+  border-color: var(--iz-brand-primary);
+  font-weight:  var(--iz-font-weight-semibold);
+}
+
+.iz-tabs__tab--disabled {
+  color:          var(--iz-text-disabled);
+  cursor:         not-allowed;
+  pointer-events: none;
+  opacity:        0.5;
+}
+
+.iz-tabs__tab:focus-visible {
+  box-shadow:    0 0 0 var(--iz-focus-ring-width) var(--iz-focus-ring-color);
+  border-radius: var(--iz-radius-xs);
+}
+
+.iz-tabs__icon {
+  display:     inline-flex;
+  align-items: center;
+  font-size:   var(--iz-font-size-md);
+}
+
+.iz-tabs__label {
+  line-height: 1;
+}
+
+.iz-tabs__badge {
+  display:          inline-flex;
+  align-items:      center;
+  justify-content:  center;
+  min-width:        18px;
+  height:           18px;
+  padding:          0 var(--iz-spacing-1);
+  background-color: var(--iz-bg-brand);
+  color:            var(--iz-text-inverse);
+  border-radius:    var(--iz-radius-full);
+  font-size:        var(--iz-font-size-xs);
+  font-weight:      var(--iz-font-weight-semibold);
+  line-height:      1;
+}
+
+.iz-tabs__tab--active .iz-tabs__badge {
+  background-color: var(--iz-brand-primary);
+}

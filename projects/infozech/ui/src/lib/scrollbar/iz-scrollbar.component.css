@@ -1,0 +1,53 @@
+.iz-scrollbar {
+  overflow: hidden;
+  box-sizing: border-box;
+
+  /* Firefox thin scrollbar */
+  scrollbar-width: thin;
+  scrollbar-color: var(--iz-border-primary) transparent;
+}
+
+.iz-scrollbar--y {
+  overflow-y: auto;
+  overflow-x: hidden;
+}
+
+.iz-scrollbar--x {
+  overflow-x: auto;
+  overflow-y: hidden;
+}
+
+.iz-scrollbar--both {
+  overflow: auto;
+}
+
+/* WebKit / Blink (Chrome, Safari, Edge) */
+.iz-scrollbar::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+.iz-scrollbar::-webkit-scrollbar-track {
+  background: transparent;
+  border-radius: var(--iz-radius-full, 9999px);
+}
+
+.iz-scrollbar::-webkit-scrollbar-thumb {
+  background-color: var(--iz-border-primary);
+  border-radius: var(--iz-radius-full, 9999px);
+  transition: background-color var(--iz-transition-fast, 150ms ease);
+}
+
+.iz-scrollbar::-webkit-scrollbar-thumb:hover {
+  background-color: var(--iz-text-tertiary);
+}
+
+.iz-scrollbar::-webkit-scrollbar-corner {
+  background: transparent;
+}
+
+/* Keyboard focus outline */
+.iz-scrollbar:focus-visible {
+  outline: 2px solid var(--iz-brand-primary);
+  outline-offset: 2px;
+}

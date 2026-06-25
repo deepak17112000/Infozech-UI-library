@@ -1,0 +1,12 @@
+<span
+  class="iz-badge"
+  [class]="'iz-badge--' + variant + ' iz-badge--' + size"
+  [class.iz-badge--dot]="dot"
+>
+  <ng-content></ng-content>
+  @if (count !== null && !dot) {
+    <span class="iz-badge__count">
+      {{ count > maxCount ? maxCount + '+' : count }}
+    </span>
+  }
+</span>

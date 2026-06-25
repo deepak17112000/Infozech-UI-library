@@ -1,0 +1,113 @@
+/* ── iz-dropdown-menu ──────────────────────────────────────────────────── */
+
+.iz-dropdown {
+  position: relative;
+  display: inline-block;
+}
+
+/* Trigger ---------------------------------------------------------------- */
+.iz-dropdown__trigger {
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+}
+
+/* Panel ------------------------------------------------------------------ */
+.iz-dropdown__panel {
+  position: absolute;
+  top: calc(100% + var(--iz-spacing-1));
+  left: 0;
+  min-width: 200px;
+  background-color: var(--iz-bg-primary);
+  border: 1px solid var(--iz-border-primary);
+  border-radius: var(--iz-radius-md);
+  box-shadow: var(--iz-shadow-lg);
+  z-index: var(--iz-z-dropdown);
+  padding: var(--iz-spacing-1) 0;
+  animation: iz-dropdown-in var(--iz-transition-fast) ease-out;
+}
+
+@keyframes iz-dropdown-in {
+  from {
+    opacity: 0;
+    transform: translateY(var(--iz-spacing-1));
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Item ------------------------------------------------------------------- */
+.iz-dropdown__item {
+  display: flex;
+  align-items: center;
+  gap: var(--iz-spacing-3);
+  width: 100%;
+  padding: var(--iz-spacing-2) var(--iz-spacing-4);
+  background: none;
+  border: none;
+  border-radius: 0;
+  text-align: left;
+  font-family: var(--iz-font-family-sans);
+  font-size: var(--iz-font-size-sm);
+  font-weight: var(--iz-font-weight-regular);
+  color: var(--iz-text-primary);
+  cursor: pointer;
+  transition: background-color var(--iz-transition-fast);
+  line-height: 1.4;
+}
+
+.iz-dropdown__item:hover:not(.iz-dropdown__item--disabled) {
+  background-color: var(--iz-bg-secondary);
+  color: var(--iz-brand-primary);
+}
+
+.iz-dropdown__item:focus-visible {
+  outline: var(--iz-focus-ring-width) solid var(--iz-focus-ring-color);
+  outline-offset: -2px;
+  background-color: var(--iz-bg-secondary);
+}
+
+.iz-dropdown__item--disabled {
+  color: var(--iz-text-disabled);
+  cursor: not-allowed;
+}
+
+/* Icon ------------------------------------------------------------------- */
+.iz-dropdown__item-icon {
+  flex-shrink: 0;
+  width: var(--iz-spacing-4);
+  height: var(--iz-spacing-4);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: var(--iz-font-size-md);
+  color: var(--iz-text-secondary);
+}
+
+/* Label ------------------------------------------------------------------ */
+.iz-dropdown__item-label {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Shortcut --------------------------------------------------------------- */
+.iz-dropdown__item-shortcut {
+  flex-shrink: 0;
+  font-size: var(--iz-font-size-xs);
+  color: var(--iz-text-tertiary);
+  font-family: var(--iz-font-family-sans);
+  margin-left: auto;
+  padding-left: var(--iz-spacing-4);
+}
+
+/* Divider ---------------------------------------------------------------- */
+.iz-dropdown__divider {
+  height: 1px;
+  background-color: var(--iz-border-secondary);
+  margin: var(--iz-spacing-1) 0;
+}

@@ -1,0 +1,71 @@
+/* iz-frozen-table — Figma node 9009:16923 */
+
+.iz-frozen-table-wrap {
+  overflow-x: auto;
+  width: 100%;
+  position: relative;
+}
+
+.iz-frozen-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--iz-font-size-sm, 0.875rem);
+  color: var(--iz-text-primary, #111827);
+}
+
+/* Header */
+.iz-frozen-table__head {
+  background: var(--iz-bg-secondary, #f9fafb);
+}
+
+.iz-frozen-table__th {
+  padding: var(--iz-spacing-3, 0.75rem) var(--iz-spacing-4, 1rem);
+  text-align: left;
+  font-weight: var(--iz-font-weight-semibold, 600);
+  color: var(--iz-text-secondary, #374151);
+  border-bottom: 2px solid var(--iz-border-primary, #e5e7eb);
+  white-space: nowrap;
+}
+
+/* Body */
+.iz-frozen-table__td {
+  padding: var(--iz-spacing-3, 0.75rem) var(--iz-spacing-4, 1rem);
+  color: var(--iz-text-primary, #111827);
+  border-bottom: 1px solid var(--iz-border-primary, #e5e7eb);
+}
+
+.iz-frozen-table__row:hover .iz-frozen-table__td {
+  background-color: var(--iz-bg-secondary, #f9fafb);
+}
+
+/* Frozen columns */
+.iz-frozen-col {
+  position: sticky;
+  z-index: 1;
+  background-color: var(--iz-bg-primary, #ffffff);
+}
+
+.iz-frozen-table__head .iz-frozen-col {
+  background-color: var(--iz-bg-secondary, #f9fafb);
+  z-index: 2;
+}
+
+/* Frozen column shadow to indicate scroll boundary */
+.iz-frozen-col::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  right: -4px;
+  bottom: 0;
+  width: 4px;
+  background: linear-gradient(to right, rgba(0, 0, 0, 0.08), transparent);
+  pointer-events: none;
+}
+
+/* Empty state */
+.iz-frozen-table__empty {
+  padding: var(--iz-spacing-8, 2rem) var(--iz-spacing-4, 1rem);
+  text-align: center;
+  color: var(--iz-text-tertiary, #6b7280);
+  font-size: var(--iz-font-size-sm, 0.875rem);
+}

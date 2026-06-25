@@ -1,0 +1,82 @@
+.iz-popconfirm-wrap {
+  position: relative;
+  display: inline-flex;
+}
+
+.iz-popconfirm {
+  position: absolute;
+  background-color: var(--iz-bg-primary);
+  border: 1px solid var(--iz-border-primary);
+  border-radius: var(--iz-radius-md);
+  box-shadow: var(--iz-shadow-lg);
+  padding: var(--iz-spacing-3);
+  min-width: 200px;
+  z-index: var(--iz-z-popover, 300);
+  white-space: normal;
+}
+
+/* Placement: bottom (default) */
+.iz-popconfirm--bottom {
+  top: calc(100% + 6px);
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+/* Placement: top */
+.iz-popconfirm--top {
+  bottom: calc(100% + 6px);
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+/* Message */
+.iz-popconfirm__message {
+  font-size: var(--iz-font-size-sm);
+  color: var(--iz-text-primary);
+  margin: 0 0 var(--iz-spacing-3) 0;
+}
+
+/* Actions row */
+.iz-popconfirm__actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--iz-spacing-2);
+}
+
+/* Base button */
+.iz-popconfirm__btn {
+  height: 28px;
+  padding: 0 var(--iz-spacing-3);
+  border-radius: var(--iz-radius-sm);
+  font-size: var(--iz-font-size-xs);
+  cursor: pointer;
+  font-weight: var(--iz-font-weight-medium);
+  transition: opacity 0.15s ease;
+}
+
+.iz-popconfirm__btn:focus-visible {
+  outline: 2px solid var(--iz-brand-primary);
+  outline-offset: 2px;
+}
+
+/* Confirm button */
+.iz-popconfirm__btn--confirm {
+  background-color: var(--iz-brand-primary);
+  color: white;
+  border: none;
+}
+
+.iz-popconfirm__btn--confirm:hover {
+  opacity: 0.9;
+}
+
+/* Cancel button */
+.iz-popconfirm__btn--cancel {
+  background: transparent;
+  border: 1px solid var(--iz-border-primary);
+  color: var(--iz-text-primary);
+}
+
+.iz-popconfirm__btn--cancel:hover {
+  background-color: var(--iz-bg-secondary);
+}

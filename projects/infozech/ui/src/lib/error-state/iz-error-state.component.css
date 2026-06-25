@@ -1,0 +1,35 @@
+.iz-error-state {
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  text-align: center; padding: var(--iz-spacing-16) var(--iz-spacing-8);
+  gap: var(--iz-spacing-4); min-height: 400px;
+}
+
+.iz-error-state__code {
+  font-size: 80px; font-weight: var(--iz-font-weight-bold);
+  color: var(--iz-brand-primary); opacity: 0.15; line-height: 1;
+  font-family: var(--iz-font-family-sans);
+  letter-spacing: -4px;
+}
+
+.iz-error-state__title {
+  margin: 0; font-size: var(--iz-font-size-2xl);
+  font-weight: var(--iz-font-weight-semibold); color: var(--iz-text-primary);
+}
+.iz-error-state__message {
+  margin: 0; font-size: var(--iz-font-size-md); color: var(--iz-text-tertiary);
+  max-width: 420px; line-height: 1.6;
+}
+
+.iz-error-state__actions { display: flex; gap: var(--iz-spacing-3); flex-wrap: wrap; justify-content: center; }
+
+.iz-error-state__btn {
+  padding: var(--iz-spacing-2-5) var(--iz-spacing-5);
+  border-radius: var(--iz-radius-sm); font-size: var(--iz-font-size-sm);
+  font-weight: var(--iz-font-weight-medium); cursor: pointer;
+  font-family: var(--iz-font-family-sans);
+  transition: opacity var(--iz-transition-fast);
+}
+.iz-error-state__btn--primary { background: var(--iz-brand-primary); color: #fff; border: none; }
+.iz-error-state__btn--primary:hover { opacity: 0.9; }
+.iz-error-state__btn--ghost { background: transparent; color: var(--iz-text-primary); border: 1px solid var(--iz-border-primary); }
+.iz-error-state__btn--ghost:hover { background: var(--iz-bg-secondary); }

@@ -1,0 +1,140 @@
+.iz-stepper-vertical {
+  display: flex;
+  flex-direction: column;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.iz-stepper-vertical__step {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--iz-spacing-3);
+}
+
+/* Left column: icon + vertical connector */
+.iz-stepper-vertical__left {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+/* Icon button reset */
+.iz-stepper-vertical__icon-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: none;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  border-radius: var(--iz-radius-full, 9999px);
+}
+
+.iz-stepper-vertical__icon-btn:focus-visible {
+  outline: 2px solid var(--iz-brand-primary);
+  outline-offset: 2px;
+}
+
+/* Step icon circle */
+.iz-stepper-vertical__icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: var(--iz-radius-full, 9999px);
+  border: 2px solid var(--iz-border-primary);
+  font-size: var(--iz-font-size-sm);
+  font-weight: var(--iz-font-weight-semibold, 600);
+  color: var(--iz-text-secondary);
+  background-color: var(--iz-bg-primary);
+  transition:
+    background-color var(--iz-transition-fast, 150ms ease),
+    border-color var(--iz-transition-fast, 150ms ease),
+    color var(--iz-transition-fast, 150ms ease);
+  user-select: none;
+}
+
+/* Pending state (default) */
+.iz-stepper-vertical__step--pending .iz-stepper-vertical__icon {
+  border-color: var(--iz-border-primary);
+  color: var(--iz-text-tertiary);
+  background-color: var(--iz-bg-primary);
+}
+
+/* Active state */
+.iz-stepper-vertical__step--active .iz-stepper-vertical__icon {
+  border-color: var(--iz-brand-primary);
+  color: var(--iz-brand-primary);
+  background-color: var(--iz-bg-primary);
+}
+
+/* Completed state */
+.iz-stepper-vertical__step--completed .iz-stepper-vertical__icon {
+  border-color: var(--iz-brand-primary);
+  background-color: var(--iz-brand-primary);
+  color: var(--iz-text-on-brand, #ffffff);
+}
+
+/* Error state */
+.iz-stepper-vertical__step--error .iz-stepper-vertical__icon {
+  border-color: var(--iz-error-500, #ef4444);
+  color: var(--iz-error-500, #ef4444);
+  background-color: var(--iz-bg-primary);
+}
+
+/* Vertical connector line */
+.iz-stepper-vertical__connector {
+  width: 2px;
+  flex: 1;
+  min-height: 32px;
+  background-color: var(--iz-border-primary);
+  margin: var(--iz-spacing-1) 0;
+  align-self: stretch;
+}
+
+.iz-stepper-vertical__step--completed .iz-stepper-vertical__connector {
+  background-color: var(--iz-brand-primary);
+}
+
+/* Right column: text */
+.iz-stepper-vertical__text {
+  display: flex;
+  flex-direction: column;
+  gap: var(--iz-spacing-1);
+  padding-top: var(--iz-spacing-1);
+  padding-bottom: var(--iz-spacing-4);
+  min-width: 0;
+}
+
+.iz-stepper-vertical__step:last-child .iz-stepper-vertical__text {
+  padding-bottom: 0;
+}
+
+.iz-stepper-vertical__label {
+  font-size: var(--iz-font-size-sm);
+  font-weight: var(--iz-font-weight-medium, 500);
+  color: var(--iz-text-primary);
+  line-height: 1;
+}
+
+.iz-stepper-vertical__step--pending .iz-stepper-vertical__label {
+  color: var(--iz-text-tertiary);
+}
+
+.iz-stepper-vertical__step--active .iz-stepper-vertical__label {
+  color: var(--iz-brand-primary);
+  font-weight: var(--iz-font-weight-semibold, 600);
+}
+
+.iz-stepper-vertical__step--error .iz-stepper-vertical__label {
+  color: var(--iz-error-500, #ef4444);
+}
+
+.iz-stepper-vertical__subtitle {
+  font-size: var(--iz-font-size-xs);
+  color: var(--iz-text-secondary);
+  line-height: var(--iz-line-height-normal, 1.5);
+}

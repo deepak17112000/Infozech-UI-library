@@ -1,0 +1,115 @@
+/* iz-date-picker — all values from design tokens only */
+
+.iz-date-picker__label {
+  display:       block;
+  margin-bottom: var(--iz-spacing-2);
+  font-family:   var(--iz-font-family-sans);
+  font-size:     var(--iz-font-size-sm);
+  font-weight:   var(--iz-font-weight-medium);
+  color:         var(--iz-text-primary);
+  line-height:   1.25;
+}
+
+/* ── Control wrapper ────────────────────────── */
+.iz-date-picker__control {
+  position:        relative;
+  display:         flex;
+  align-items:     center;
+  border:          1px solid var(--iz-border-primary);
+  border-radius:   var(--iz-radius-sm);
+  background:      var(--iz-bg-primary);
+  transition:      border-color var(--iz-transition-fast),
+                   box-shadow   var(--iz-transition-fast);
+}
+
+.iz-date-picker__control:focus-within:not(.iz-date-picker__control--disabled) {
+  border-color: var(--iz-border-brand);
+  box-shadow:   0 0 0 var(--iz-focus-ring-width) var(--iz-focus-ring-color);
+}
+
+.iz-date-picker__control:hover:not(.iz-date-picker__control--disabled):not(.iz-date-picker__control--error):not(:focus-within) {
+  border-color: var(--iz-border-strong);
+}
+
+.iz-date-picker__control--error {
+  border-color: var(--iz-border-error);
+}
+
+.iz-date-picker__control--error:focus-within {
+  box-shadow: 0 0 0 var(--iz-focus-ring-width) var(--iz-state-error-border);
+}
+
+.iz-date-picker__control--disabled {
+  background: var(--iz-bg-secondary);
+  cursor:     not-allowed;
+}
+
+/* ── Native input ───────────────────────────── */
+.iz-date-picker__input {
+  flex:        1;
+  height:      40px;
+  padding:     0 var(--iz-spacing-4);
+  border:      none;
+  background:  transparent;
+  font-family: var(--iz-font-family-sans);
+  font-size:   var(--iz-font-size-sm);
+  color:       var(--iz-text-primary);
+  outline:     none;
+  min-width:   0;
+}
+
+.iz-date-picker__input::placeholder {
+  color: var(--iz-text-tertiary);
+}
+
+.iz-date-picker__input:disabled {
+  color:  var(--iz-text-disabled);
+  cursor: not-allowed;
+}
+
+/* Remove the native calendar picker icon in WebKit */
+.iz-date-picker__input::-webkit-calendar-picker-indicator {
+  opacity: 0;
+  width:   0;
+  height:  0;
+  padding: 0;
+}
+
+/* ── Icon ───────────────────────────────────── */
+.iz-date-picker__icon {
+  display:     inline-flex;
+  align-items: center;
+  padding:     0 var(--iz-spacing-3);
+  color:       var(--iz-text-secondary);
+  font-size:   var(--iz-font-size-md);
+  pointer-events: none;
+  flex-shrink: 0;
+}
+
+.iz-date-picker__control--disabled .iz-date-picker__icon {
+  color: var(--iz-text-disabled);
+}
+
+/* ── Hint & error text ──────────────────────── */
+.iz-date-picker__hint {
+  display:     block;
+  margin-top:  var(--iz-spacing-1);
+  font-family: var(--iz-font-family-sans);
+  font-size:   var(--iz-font-size-xs);
+  color:       var(--iz-text-secondary);
+}
+
+.iz-date-picker__error {
+  display:     flex;
+  align-items: center;
+  gap:         var(--iz-spacing-1);
+  margin-top:  var(--iz-spacing-1);
+  font-family: var(--iz-font-family-sans);
+  font-size:   var(--iz-font-size-xs);
+  color:       var(--iz-state-error-text);
+}
+
+.iz-date-picker__error-icon {
+  font-size: var(--iz-font-size-sm);
+  color:     var(--iz-state-error-icon);
+}

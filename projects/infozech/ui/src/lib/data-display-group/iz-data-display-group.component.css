@@ -1,0 +1,61 @@
+.iz-ddg {
+  margin: 0;
+  padding: 0;
+}
+
+/* Grid layout */
+.iz-ddg--grid {
+  display: grid;
+  grid-template-columns: repeat(var(--iz-ddg-cols, 2), 1fr);
+  gap: var(--iz-spacing-4);
+}
+
+/* List layout */
+.iz-ddg--list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--iz-spacing-3);
+}
+
+/* Item */
+.iz-ddg__item {
+  display: flex;
+  flex-direction: column;
+  gap: var(--iz-spacing-1);
+}
+
+/* Label (dt) */
+.iz-ddg__label {
+  font-size: var(--iz-font-size-xs);
+  font-weight: var(--iz-font-weight-medium, 500);
+  color: var(--iz-text-tertiary);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+/* Value (dd) */
+.iz-ddg__value {
+  margin: 0;
+  font-size: var(--iz-font-size-sm);
+  font-weight: var(--iz-font-weight-medium, 500);
+  color: var(--iz-text-primary);
+  display: flex;
+  align-items: center;
+  gap: var(--iz-spacing-1);
+}
+
+/* Icon */
+.iz-ddg__icon {
+  font-size: var(--iz-font-size-sm);
+  line-height: 1;
+}
+
+/* Badge */
+.iz-ddg__badge {
+  font-size: var(--iz-font-size-xs);
+  padding: 2px var(--iz-spacing-2);
+  background-color: var(--iz-bg-secondary);
+  border-radius: 9999px;
+  border: 1px solid var(--iz-border-primary);
+  color: var(--iz-text-secondary);
+}

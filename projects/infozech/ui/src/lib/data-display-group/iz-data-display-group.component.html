@@ -1,0 +1,20 @@
+<dl
+  class="iz-ddg"
+  [class]="'iz-ddg--' + layout"
+  [style.--iz-ddg-cols]="columns"
+>
+  @for (item of items; track item.label) {
+    <div class="iz-ddg__item">
+      <dt class="iz-ddg__label">{{ item.label }}</dt>
+      <dd class="iz-ddg__value">
+        @if (item.icon) {
+          <span class="iz-ddg__icon" aria-hidden="true">{{ item.icon }}</span>
+        }
+        {{ item.value }}
+        @if (item.badge) {
+          <span class="iz-ddg__badge">{{ item.badge }}</span>
+        }
+      </dd>
+    </div>
+  }
+</dl>

@@ -1,0 +1,118 @@
+.iz-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background-color: rgba(0, 0, 0, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: var(--iz-z-modal, 400);
+  padding: var(--iz-spacing-4);
+}
+
+/* Confirm card */
+.iz-confirm {
+  background-color: var(--iz-bg-primary);
+  border-radius: var(--iz-radius-xl);
+  padding: var(--iz-spacing-8);
+  max-width: 440px;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: var(--iz-spacing-4);
+  box-shadow: var(--iz-shadow-xl);
+}
+
+/* Icon */
+.iz-confirm__icon {
+  width: 48px;
+  height: 48px;
+  border-radius: 9999px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: var(--iz-font-size-xl);
+  font-weight: var(--iz-font-weight-bold);
+  flex-shrink: 0;
+}
+
+.iz-confirm__icon--default {
+  background-color: var(--iz-info-50);
+  color: var(--iz-info-600);
+}
+
+.iz-confirm__icon--danger {
+  background-color: var(--iz-error-50);
+  color: var(--iz-error-600);
+}
+
+/* Title */
+.iz-confirm__title {
+  font-size: var(--iz-font-size-lg);
+  font-weight: var(--iz-font-weight-semibold);
+  color: var(--iz-text-primary);
+  margin: 0;
+}
+
+/* Message */
+.iz-confirm__message {
+  font-size: var(--iz-font-size-sm);
+  color: var(--iz-text-tertiary);
+  margin: 0;
+}
+
+/* Actions */
+.iz-confirm__actions {
+  display: flex;
+  gap: var(--iz-spacing-3);
+}
+
+/* Base button */
+.iz-btn {
+  height: 40px;
+  padding: 0 var(--iz-spacing-4);
+  border-radius: var(--iz-radius-sm);
+  font-size: var(--iz-font-size-sm);
+  font-weight: var(--iz-font-weight-medium);
+  cursor: pointer;
+  transition: opacity 0.15s ease;
+}
+
+.iz-btn:focus-visible {
+  outline: 2px solid var(--iz-brand-primary);
+  outline-offset: 2px;
+}
+
+/* Primary variant */
+.iz-btn--primary {
+  background-color: var(--iz-brand-primary);
+  color: white;
+  border: none;
+}
+
+.iz-btn--primary:hover {
+  opacity: 0.9;
+}
+
+/* Danger variant */
+.iz-btn--danger {
+  background-color: var(--iz-error-600);
+  color: white;
+  border: none;
+}
+
+.iz-btn--danger:hover {
+  opacity: 0.9;
+}
+
+/* Ghost variant */
+.iz-btn--ghost {
+  background: transparent;
+  border: 1px solid var(--iz-border-primary);
+  color: var(--iz-text-primary);
+}
+
+.iz-btn--ghost:hover {
+  background-color: var(--iz-bg-secondary);
+}

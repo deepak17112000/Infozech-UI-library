@@ -1,0 +1,328 @@
+/**
+ * @infozech/ui — Design Tokens
+ * Source: Figma file 4Fh4reuBwTB73eoF9p5ZOP (Color & Tokens page, node 9009:16844)
+ * Annotation: TOKEN NAMING: --iz-color-{role}-{shade}
+ * Sections: Primary, Neutral/Grey, Teal, Error, Warning, Success, Purple, Info
+ * Do NOT edit manually — regenerate from Figma when tokens change.
+ */
+
+:root {
+
+  /* ─────────────────────────────────────────────
+     COLOUR PALETTE — RAW TOKENS
+     ───────────────────────────────────────────── */
+
+  /* Grey (Neutral) */
+  --iz-color-grey-25:  #FCFCFD;
+  --iz-color-grey-50:  #F9FAFB;
+  --iz-color-grey-100: #F2F4F7;
+  --iz-color-grey-200: #E4E7EC;
+  --iz-color-grey-300: #D0D5DD;
+  --iz-color-grey-400: #98A2B3;
+  --iz-color-grey-500: #7B87A0;
+  --iz-color-grey-600: #737E95;
+  --iz-color-grey-700: #4C5D79;
+  --iz-color-grey-800: #2A3C56;
+  --iz-color-grey-900: #101828;
+
+  /* Primary (Brand Navy Blue) */
+  --iz-color-primary-25:  #F8FBFD;
+  --iz-color-primary-50:  #F0F9FF;
+  --iz-color-primary-100: #E0EEF7;
+  --iz-color-primary-200: #AED0EC;
+  --iz-color-primary-300: #7DAEE0;
+  --iz-color-primary-400: #4C88D4;
+  --iz-color-primary-500: #2C63B6;
+  --iz-color-primary-600: #204385;
+  --iz-color-primary-700: #1A326C;
+  --iz-color-primary-800: #142454;
+  --iz-color-primary-900: #0E173B;
+
+  /* Teal (Secondary Accent) */
+  --iz-color-teal-25:  #F4FFFD;
+  --iz-color-teal-50:  #EDFFFB;
+  --iz-color-teal-100: #D8FCF3;
+  --iz-color-teal-200: #9FF8DD;
+  --iz-color-teal-300: #66F4C1;
+  --iz-color-teal-400: #2DF09E;
+  --iz-color-teal-500: #0FD074;
+  --iz-color-teal-600: #0B974C;
+  --iz-color-teal-700: #097A37;
+  --iz-color-teal-800: #075E25;
+  --iz-color-teal-900: #054116;
+
+  /* Error (Red) */
+  --iz-color-error-25:  #FFFAFA;
+  --iz-color-error-50:  #FEF3F2;
+  --iz-color-error-100: #FEE4E2;
+  --iz-color-error-200: #FECDCA;
+  --iz-color-error-300: #FDA29B;
+  --iz-color-error-400: #F97066;
+  --iz-color-error-500: #F04438;
+  --iz-color-error-600: #D92D20;
+  --iz-color-error-700: #B32318;
+  --iz-color-error-800: #912018;
+  --iz-color-error-900: #7A271A;
+
+  /* Warning (Amber) */
+  --iz-color-warning-25:  #FFFCF5;
+  --iz-color-warning-50:  #FFFAEB;
+  --iz-color-warning-100: #FEF0C7;
+  --iz-color-warning-200: #FEDF89;
+  --iz-color-warning-300: #FEC84B;
+  --iz-color-warning-400: #FDB022;
+  --iz-color-warning-500: #F79009;
+  --iz-color-warning-600: #DC6803;
+  --iz-color-warning-700: #B54708;
+  --iz-color-warning-800: #93370D;
+  --iz-color-warning-900: #792E0D;
+
+  /* Success (Green) */
+  --iz-color-success-25:  #F6FEF9;
+  --iz-color-success-50:  #ECFDF3;
+  --iz-color-success-100: #D1FADF;
+  --iz-color-success-200: #A6F4C5;
+  --iz-color-success-300: #6CE9A6;
+  --iz-color-success-400: #32D583;
+  --iz-color-success-500: #12B76A;
+  --iz-color-success-600: #039855;
+  --iz-color-success-700: #027948;
+  --iz-color-success-800: #05603A;
+  --iz-color-success-900: #054F31;
+
+  /* Purple (Indigo Accent) */
+  --iz-color-purple-25:  #FCFCFD;
+  --iz-color-purple-50:  #F8F9FC;
+  --iz-color-purple-100: #EAECF5;
+  --iz-color-purple-200: #D5D9EB;
+  --iz-color-purple-300: #AFB5D9;
+  --iz-color-purple-400: #717BBC;
+  --iz-color-purple-500: #4E5BA6;
+  --iz-color-purple-600: #3E4784;
+  --iz-color-purple-700: #363F72;
+  --iz-color-purple-800: #293056;
+  --iz-color-purple-900: #101323;
+
+  /* Info (Sky Blue) */
+  --iz-color-info-25:  #F5FBFF;
+  --iz-color-info-50:  #F0F9FF;
+  --iz-color-info-100: #E0F2FE;
+  --iz-color-info-200: #B9E6FE;
+  --iz-color-info-300: #7CD4FD;
+  --iz-color-info-400: #36BFFA;
+  --iz-color-info-500: #0BA5EC;
+  --iz-color-info-600: #0086C9;
+  --iz-color-info-700: #026AA2;
+  --iz-color-info-800: #065986;
+  --iz-color-info-900: #0B4A6F;
+
+  /* ─────────────────────────────────────────────
+     SPACING
+     Base unit: 2px  |  Scale: multiples of 2
+     ───────────────────────────────────────────── */
+  --iz-spacing-0:  0;
+  --iz-spacing-1:  2px;
+  --iz-spacing-2:  4px;
+  --iz-spacing-3:  6px;
+  --iz-spacing-4:  8px;
+  --iz-spacing-5:  10px;
+  --iz-spacing-6:  12px;
+  --iz-spacing-7:  14px;
+  --iz-spacing-8:  16px;
+  --iz-spacing-9:  18px;
+  --iz-spacing-10: 20px;
+  --iz-spacing-12: 24px;
+  --iz-spacing-16: 32px;
+  --iz-spacing-20: 40px;
+  --iz-spacing-24: 48px;
+  --iz-spacing-32: 64px;
+  --iz-spacing-40: 80px;
+  --iz-spacing-48: 96px;
+  --iz-spacing-64: 128px;
+
+  /* ─────────────────────────────────────────────
+     BORDER RADIUS
+     Base: 4px  (Figma annotation: "Boarder Radius: 4px")
+     ───────────────────────────────────────────── */
+  --iz-radius-none: 0;
+  --iz-radius-xs:   2px;
+  --iz-radius-sm:   4px;
+  --iz-radius-md:   8px;
+  --iz-radius-lg:   12px;
+  --iz-radius-xl:   16px;
+  --iz-radius-2xl:  20px;
+  --iz-radius-3xl:  24px;
+  --iz-radius-full: 9999px;
+
+  /* ─────────────────────────────────────────────
+     TYPOGRAPHY
+     ───────────────────────────────────────────── */
+  --iz-font-family-sans:  'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --iz-font-family-mono:  'JetBrains Mono', 'Fira Code', 'Cascadia Code', monospace;
+
+  /* Font sizes */
+  --iz-font-size-xs:   12px;
+  --iz-font-size-sm:   14px;
+  --iz-font-size-md:   16px;
+  --iz-font-size-lg:   18px;
+  --iz-font-size-xl:   20px;
+  --iz-font-size-2xl:  24px;
+  --iz-font-size-3xl:  30px;
+  --iz-font-size-4xl:  36px;
+  --iz-font-size-5xl:  48px;
+  --iz-font-size-6xl:  60px;
+  --iz-font-size-7xl:  72px;
+
+  /* Font weights */
+  --iz-font-weight-regular:   400;
+  --iz-font-weight-medium:    500;
+  --iz-font-weight-semibold:  600;
+  --iz-font-weight-bold:      700;
+
+  /* Line heights */
+  --iz-line-height-tight:   1.25;
+  --iz-line-height-snug:    1.375;
+  --iz-line-height-normal:  1.5;
+  --iz-line-height-relaxed: 1.625;
+
+  /* Letter spacing */
+  --iz-letter-spacing-tight:  -0.02em;
+  --iz-letter-spacing-normal:  0;
+  --iz-letter-spacing-wide:    0.025em;
+  --iz-letter-spacing-wider:   0.05em;
+
+  /* ─────────────────────────────────────────────
+     ELEVATION / SHADOWS
+     ───────────────────────────────────────────── */
+  --iz-shadow-xs:  0 1px 2px 0 rgb(16 24 40 / 0.05);
+  --iz-shadow-sm:  0 1px 3px 0 rgb(16 24 40 / 0.10), 0 1px 2px -1px rgb(16 24 40 / 0.10);
+  --iz-shadow-md:  0 4px 6px -1px rgb(16 24 40 / 0.10), 0 2px 4px -2px rgb(16 24 40 / 0.10);
+  --iz-shadow-lg:  0 10px 15px -3px rgb(16 24 40 / 0.10), 0 4px 6px -4px rgb(16 24 40 / 0.10);
+  --iz-shadow-xl:  0 20px 25px -5px rgb(16 24 40 / 0.10), 0 8px 10px -6px rgb(16 24 40 / 0.10);
+  --iz-shadow-2xl: 0 25px 50px -12px rgb(16 24 40 / 0.25);
+  --iz-shadow-inner: inset 0 2px 4px 0 rgb(16 24 40 / 0.05);
+
+  /* ─────────────────────────────────────────────
+     Z-INDEX SCALE
+     ───────────────────────────────────────────── */
+  --iz-z-base:     0;
+  --iz-z-raised:   10;
+  --iz-z-dropdown: 100;
+  --iz-z-sticky:   200;
+  --iz-z-overlay:  300;
+  --iz-z-modal:    400;
+  --iz-z-toast:    500;
+  --iz-z-tooltip:  600;
+
+  /* ─────────────────────────────────────────────
+     SEMANTIC TOKENS — LIGHT MODE
+     Map raw palette → role-based aliases
+     ───────────────────────────────────────────── */
+
+  /* Brand */
+  --iz-brand-primary:         var(--iz-color-primary-600);
+  --iz-brand-primary-hover:   var(--iz-color-primary-700);
+  --iz-brand-primary-active:  var(--iz-color-primary-800);
+  --iz-brand-primary-subtle:  var(--iz-color-primary-50);
+  --iz-brand-primary-border:  var(--iz-color-primary-300);
+
+  /* Text */
+  --iz-text-primary:    var(--iz-color-grey-900);
+  --iz-text-secondary:  var(--iz-color-grey-600);
+  --iz-text-tertiary:   var(--iz-color-grey-400);
+  --iz-text-disabled:   var(--iz-color-grey-300);
+  --iz-text-inverse:    #FFFFFF;
+  --iz-text-on-brand:   #FFFFFF;
+  --iz-text-link:       var(--iz-color-primary-600);
+  --iz-text-link-hover: var(--iz-color-primary-700);
+
+  /* Background */
+  --iz-bg-primary:    #FFFFFF;
+  --iz-bg-secondary:  var(--iz-color-grey-50);
+  --iz-bg-tertiary:   var(--iz-color-grey-100);
+  --iz-bg-overlay:    rgb(16 24 40 / 0.6);
+  --iz-bg-brand:      var(--iz-color-primary-600);
+  --iz-bg-brand-subtle: var(--iz-color-primary-50);
+
+  /* Border */
+  --iz-border-primary:   var(--iz-color-grey-200);
+  --iz-border-secondary: var(--iz-color-grey-100);
+  --iz-border-strong:    var(--iz-color-grey-400);
+  --iz-border-brand:     var(--iz-color-primary-600);
+  --iz-border-error:     var(--iz-color-error-500);
+
+  /* State — Error */
+  --iz-state-error-bg:      var(--iz-color-error-50);
+  --iz-state-error-border:  var(--iz-color-error-300);
+  --iz-state-error-text:    var(--iz-color-error-700);
+  --iz-state-error-icon:    var(--iz-color-error-500);
+
+  /* State — Warning */
+  --iz-state-warning-bg:     var(--iz-color-warning-50);
+  --iz-state-warning-border: var(--iz-color-warning-300);
+  --iz-state-warning-text:   var(--iz-color-warning-700);
+  --iz-state-warning-icon:   var(--iz-color-warning-500);
+
+  /* State — Success */
+  --iz-state-success-bg:     var(--iz-color-success-50);
+  --iz-state-success-border: var(--iz-color-success-300);
+  --iz-state-success-text:   var(--iz-color-success-700);
+  --iz-state-success-icon:   var(--iz-color-success-500);
+
+  /* State — Info */
+  --iz-state-info-bg:     var(--iz-color-info-50);
+  --iz-state-info-border: var(--iz-color-info-300);
+  --iz-state-info-text:   var(--iz-color-info-700);
+  --iz-state-info-icon:   var(--iz-color-info-500);
+
+  /* Focus ring */
+  --iz-focus-ring-color:  var(--iz-color-primary-300);
+  --iz-focus-ring-width:  4px;
+  --iz-focus-ring-offset: 2px;
+
+  /* Component sizing */
+  --iz-size-component-xs: 24px;
+  --iz-size-component-sm: 32px;
+  --iz-size-component-md: 40px;
+  --iz-size-component-lg: 48px;
+  --iz-size-component-xl: 56px;
+
+  /* Transition */
+  --iz-transition-fast:   100ms ease;
+  --iz-transition-normal: 200ms ease;
+  --iz-transition-slow:   300ms ease;
+}
+
+/* ─────────────────────────────────────────────
+   DARK MODE
+   Apply: <html data-theme="dark"> or .iz-dark
+   ───────────────────────────────────────────── */
+[data-theme='dark'],
+.iz-dark {
+  /* Background */
+  --iz-bg-primary:    var(--iz-color-grey-900);
+  --iz-bg-secondary:  var(--iz-color-grey-800);
+  --iz-bg-tertiary:   var(--iz-color-grey-700);
+  --iz-bg-overlay:    rgb(16 24 40 / 0.8);
+  --iz-bg-brand:      var(--iz-color-primary-500);
+  --iz-bg-brand-subtle: var(--iz-color-primary-900);
+
+  /* Text */
+  --iz-text-primary:    var(--iz-color-grey-50);
+  --iz-text-secondary:  var(--iz-color-grey-300);
+  --iz-text-tertiary:   var(--iz-color-grey-500);
+  --iz-text-disabled:   var(--iz-color-grey-600);
+  --iz-text-link:       var(--iz-color-primary-300);
+  --iz-text-link-hover: var(--iz-color-primary-200);
+
+  /* Border */
+  --iz-border-primary:   var(--iz-color-grey-700);
+  --iz-border-secondary: var(--iz-color-grey-800);
+  --iz-border-strong:    var(--iz-color-grey-500);
+  --iz-border-brand:     var(--iz-color-primary-400);
+
+  /* Brand */
+  --iz-brand-primary:        var(--iz-color-primary-400);
+  --iz-brand-primary-hover:  var(--iz-color-primary-300);
+  --iz-brand-primary-subtle: var(--iz-color-primary-900);
+}

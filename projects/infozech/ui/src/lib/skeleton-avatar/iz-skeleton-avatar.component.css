@@ -1,0 +1,16 @@
+.iz-skeleton-avatar {
+  background: linear-gradient(90deg, var(--iz-bg-secondary) 25%, var(--iz-bg-tertiary) 50%, var(--iz-bg-secondary) 75%);
+  background-size: 200% 100%;
+  animation: iz-shimmer 1.4s ease-in-out infinite;
+  flex-shrink: 0;
+}
+@keyframes iz-shimmer { 0% { background-position: -200% 0; } 100% { background-position: 200% 0; } }
+
+.iz-skeleton-avatar--circle { border-radius: var(--iz-radius-full); }
+.iz-skeleton-avatar--square { border-radius: var(--iz-radius-sm); }
+
+.iz-skeleton-avatar--xs  { width: 24px;  height: 24px; }
+.iz-skeleton-avatar--sm  { width: 32px;  height: 32px; }
+.iz-skeleton-avatar--md  { width: 40px;  height: 40px; }
+.iz-skeleton-avatar--lg  { width: 48px;  height: 48px; }
+.iz-skeleton-avatar--xl  { width: 64px;  height: 64px; }

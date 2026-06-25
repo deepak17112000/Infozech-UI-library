@@ -1,0 +1,93 @@
+/* iz-tabs-vertical — vertical left-side indicator — all values from tokens only */
+
+.iz-tabs-v {
+  display:        flex;
+  flex-direction: column;
+  align-items:    stretch;
+  border-right:   1px solid var(--iz-border-secondary);
+  gap:            var(--iz-spacing-1);
+  overflow-y:     auto;
+  scrollbar-width: thin;
+  font-family:    var(--iz-font-family-sans);
+  min-width:      180px;
+  padding:        var(--iz-spacing-2) 0;
+}
+
+.iz-tabs-v__tab {
+  display:         inline-flex;
+  align-items:     center;
+  gap:             var(--iz-spacing-3);
+  padding:         var(--iz-spacing-3) var(--iz-spacing-5);
+  background:      transparent;
+  border:          none;
+  border-left:     3px solid transparent;
+  border-radius:   0 var(--iz-radius-sm) var(--iz-radius-sm) 0;
+  color:           var(--iz-text-secondary);
+  font-family:     var(--iz-font-family-sans);
+  font-size:       var(--iz-font-size-sm);
+  font-weight:     var(--iz-font-weight-medium);
+  white-space:     nowrap;
+  text-align:      left;
+  cursor:          pointer;
+  outline:         none;
+  width:           100%;
+  transition:      color           var(--iz-transition-fast),
+                   border-color    var(--iz-transition-fast),
+                   background      var(--iz-transition-fast);
+}
+
+.iz-tabs-v__tab:hover:not(.iz-tabs-v__tab--disabled):not(.iz-tabs-v__tab--active) {
+  color:            var(--iz-text-primary);
+  background-color: var(--iz-bg-secondary);
+}
+
+.iz-tabs-v__tab--active {
+  color:            var(--iz-brand-primary);
+  border-left-color: var(--iz-brand-primary);
+  background-color: var(--iz-bg-brand-subtle);
+  font-weight:      var(--iz-font-weight-semibold);
+}
+
+.iz-tabs-v__tab--disabled {
+  color:          var(--iz-text-disabled);
+  cursor:         not-allowed;
+  pointer-events: none;
+  opacity:        0.5;
+}
+
+.iz-tabs-v__tab:focus-visible {
+  box-shadow:    0 0 0 var(--iz-focus-ring-width) var(--iz-focus-ring-color);
+  border-radius: var(--iz-radius-xs);
+}
+
+.iz-tabs-v__icon {
+  display:     inline-flex;
+  align-items: center;
+  font-size:   var(--iz-font-size-md);
+  flex-shrink: 0;
+}
+
+.iz-tabs-v__label {
+  flex: 1;
+  line-height: 1;
+}
+
+.iz-tabs-v__badge {
+  display:          inline-flex;
+  align-items:      center;
+  justify-content:  center;
+  min-width:        18px;
+  height:           18px;
+  padding:          0 var(--iz-spacing-1);
+  background-color: var(--iz-bg-brand);
+  color:            var(--iz-text-inverse);
+  border-radius:    var(--iz-radius-full);
+  font-size:        var(--iz-font-size-xs);
+  font-weight:      var(--iz-font-weight-semibold);
+  line-height:      1;
+  margin-left:      auto;
+}
+
+.iz-tabs-v__tab--active .iz-tabs-v__badge {
+  background-color: var(--iz-brand-primary);
+}

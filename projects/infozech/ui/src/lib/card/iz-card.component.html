@@ -1,0 +1,27 @@
+<div
+  class="iz-card"
+  [class]="'iz-card--' + variant + ' iz-card--pad-' + padding"
+  [class.iz-card--clickable]="clickable"
+  [attr.tabindex]="clickable ? 0 : null"
+  [attr.role]="clickable ? 'button' : null"
+>
+  @if (title) {
+    <div class="iz-card__header">
+      <ng-content select="[izCardHeader]"></ng-content>
+      <h3 class="iz-card__title">{{ title }}</h3>
+      @if (subtitle) {
+        <p class="iz-card__subtitle">{{ subtitle }}</p>
+      }
+    </div>
+  } @else {
+    <ng-content select="[izCardHeader]"></ng-content>
+  }
+
+  <div class="iz-card__body">
+    <ng-content></ng-content>
+  </div>
+
+  <div class="iz-card__footer">
+    <ng-content select="[izCardFooter]"></ng-content>
+  </div>
+</div>

@@ -1,0 +1,31 @@
+.iz-progress { display: flex; flex-direction: column; gap: var(--iz-spacing-1-5); }
+.iz-progress__header { display: flex; justify-content: space-between; align-items: center; }
+.iz-progress__label { font-size: var(--iz-font-size-sm); color: var(--iz-text-primary); font-weight: var(--iz-font-weight-medium); }
+.iz-progress__value { font-size: var(--iz-font-size-sm); color: var(--iz-text-tertiary); }
+
+.iz-progress__track {
+  width: 100%; background: var(--iz-bg-tertiary);
+  border-radius: var(--iz-radius-full); overflow: hidden;
+}
+.iz-progress__track--xs { height: 4px; }
+.iz-progress__track--sm { height: 6px; }
+.iz-progress__track--md { height: 8px; }
+.iz-progress__track--lg { height: 12px; }
+
+.iz-progress__fill {
+  height: 100%; border-radius: var(--iz-radius-full);
+  transition: width 0.3s ease;
+}
+.iz-progress--brand  .iz-progress__fill { background: var(--iz-brand-primary); }
+.iz-progress--success .iz-progress__fill { background: var(--iz-success-500); }
+.iz-progress--warning .iz-progress__fill { background: var(--iz-warning-500); }
+.iz-progress--error   .iz-progress__fill { background: var(--iz-error-500); }
+
+.iz-progress__fill--indeterminate {
+  width: 40% !important;
+  animation: iz-progress-slide 1.2s ease-in-out infinite;
+}
+@keyframes iz-progress-slide {
+  0%   { transform: translateX(-100%); }
+  100% { transform: translateX(300%); }
+}

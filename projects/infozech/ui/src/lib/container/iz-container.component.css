@@ -1,0 +1,13 @@
+.iz-container { width: 100%; padding-left: var(--iz-spacing-6); padding-right: var(--iz-spacing-6); box-sizing: border-box; }
+.iz-container--centered { margin-left: auto; margin-right: auto; }
+
+.iz-container--sm   { max-width: 640px; }
+.iz-container--md   { max-width: 768px; }
+.iz-container--lg   { max-width: 1024px; }
+.iz-container--xl   { max-width: 1280px; }
+.iz-container--2xl  { max-width: 1536px; }
+.iz-container--full { max-width: none; }
+
+@media (max-width: 640px) {
+  .iz-container { padding-left: var(--iz-spacing-4); padding-right: var(--iz-spacing-4); }
+}

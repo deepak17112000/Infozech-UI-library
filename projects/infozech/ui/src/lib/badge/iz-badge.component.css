@@ -1,0 +1,71 @@
+.iz-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--iz-spacing-1);
+  border-radius: 9999px;
+  font-weight: var(--iz-font-weight-medium, 500);
+  white-space: nowrap;
+  border: 1px solid transparent;
+  line-height: 1;
+}
+
+/* Sizes */
+.iz-badge--sm {
+  padding: 2px var(--iz-spacing-2);
+  font-size: var(--iz-font-size-xs);
+}
+
+.iz-badge--md {
+  padding: var(--iz-spacing-1) var(--iz-spacing-2-5);
+  font-size: var(--iz-font-size-sm);
+}
+
+/* Dot variant — overrides size padding */
+.iz-badge--dot {
+  width: 8px;
+  height: 8px;
+  padding: 0;
+  flex-shrink: 0;
+}
+
+/* Variants */
+.iz-badge--default {
+  background-color: var(--iz-bg-secondary);
+  border-color: var(--iz-border-primary);
+  color: var(--iz-text-secondary);
+}
+
+.iz-badge--primary {
+  background-color: var(--iz-brand-primary);
+  border-color: var(--iz-brand-primary);
+  color: #ffffff;
+}
+
+.iz-badge--success {
+  background-color: var(--iz-success-50);
+  border-color: var(--iz-success-200);
+  color: var(--iz-success-700);
+}
+
+.iz-badge--warning {
+  background-color: var(--iz-warning-50);
+  border-color: var(--iz-warning-200);
+  color: var(--iz-warning-700);
+}
+
+.iz-badge--error {
+  background-color: var(--iz-error-50);
+  border-color: var(--iz-error-200);
+  color: var(--iz-error-700);
+}
+
+.iz-badge--info {
+  background-color: var(--iz-info-50);
+  border-color: var(--iz-info-200);
+  color: var(--iz-info-700);
+}
+
+/* Count bubble */
+.iz-badge__count {
+  font-variant-numeric: tabular-nums;
+}

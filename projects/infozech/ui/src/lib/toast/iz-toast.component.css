@@ -1,0 +1,132 @@
+.iz-toast-container {
+  position: fixed;
+  z-index: var(--iz-z-toast, 500);
+  display: flex;
+  flex-direction: column;
+  gap: var(--iz-spacing-2);
+  padding: var(--iz-spacing-4);
+  max-width: 380px;
+  pointer-events: none;
+}
+
+/* Positions */
+.iz-toast-container--top-right {
+  top: 0;
+  right: 0;
+}
+
+.iz-toast-container--top-left {
+  top: 0;
+  left: 0;
+}
+
+.iz-toast-container--bottom-right {
+  bottom: 0;
+  right: 0;
+}
+
+.iz-toast-container--bottom-left {
+  bottom: 0;
+  left: 0;
+}
+
+/* Toast item */
+.iz-toast {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--iz-spacing-3);
+  padding: var(--iz-spacing-4);
+  background-color: var(--iz-bg-primary);
+  border-radius: var(--iz-radius-md);
+  box-shadow: var(--iz-shadow-lg);
+  border: 1px solid var(--iz-border-primary);
+  pointer-events: all;
+  width: 100%;
+}
+
+/* Variant accent borders */
+.iz-toast--info {
+  border-left: 4px solid var(--iz-info-500);
+}
+
+.iz-toast--success {
+  border-left: 4px solid var(--iz-success-500);
+}
+
+.iz-toast--warning {
+  border-left: 4px solid var(--iz-warning-500);
+}
+
+.iz-toast--error {
+  border-left: 4px solid var(--iz-error-500);
+}
+
+/* Icon */
+.iz-toast__icon {
+  flex-shrink: 0;
+  font-size: var(--iz-font-size-lg);
+  line-height: 1;
+  margin-top: 1px;
+}
+
+.iz-toast--info .iz-toast__icon {
+  color: var(--iz-info-600);
+}
+
+.iz-toast--success .iz-toast__icon {
+  color: var(--iz-success-600);
+}
+
+.iz-toast--warning .iz-toast__icon {
+  color: var(--iz-warning-600);
+}
+
+.iz-toast--error .iz-toast__icon {
+  color: var(--iz-error-600);
+}
+
+/* Body */
+.iz-toast__body {
+  flex: 1;
+  min-width: 0;
+}
+
+/* Title */
+.iz-toast__title {
+  font-weight: var(--iz-font-weight-semibold);
+  font-size: var(--iz-font-size-sm);
+  margin-bottom: 2px;
+  margin-top: 0;
+  color: var(--iz-text-primary);
+}
+
+/* Message */
+.iz-toast__message {
+  font-size: var(--iz-font-size-sm);
+  margin: 0;
+  color: var(--iz-text-secondary);
+}
+
+/* Close button */
+.iz-toast__close {
+  margin-left: auto;
+  flex-shrink: 0;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  color: var(--iz-text-tertiary);
+  font-size: var(--iz-font-size-sm);
+  padding: 0;
+  line-height: 1;
+  transition: color 0.15s ease;
+}
+
+.iz-toast__close:hover {
+  color: var(--iz-text-primary);
+}
+
+.iz-toast__close:focus-visible {
+  outline: 2px solid var(--iz-brand-primary);
+  outline-offset: 2px;
+  border-radius: var(--iz-radius-sm);
+}

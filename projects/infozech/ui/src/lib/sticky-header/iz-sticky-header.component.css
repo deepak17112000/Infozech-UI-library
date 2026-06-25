@@ -1,0 +1,9 @@
+.iz-sticky-header {
+  position: sticky;
+  top: 0;
+  z-index: var(--iz-z-sticky, 100);
+  background: var(--iz-bg-primary);
+  width: 100%;
+}
+.iz-sticky-header--shadow { box-shadow: var(--iz-shadow-sm); }
+.iz-sticky-header--bordered { border-bottom: 1px solid var(--iz-border-primary); }

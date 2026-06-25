@@ -1,0 +1,78 @@
+/* iz-resizable-table — Figma node 9009:16926 */
+
+.iz-resize-table-wrap {
+  overflow-x: auto;
+  width: 100%;
+}
+
+.iz-resize-table {
+  border-collapse: collapse;
+  font-size: var(--iz-font-size-sm, 0.875rem);
+  color: var(--iz-text-primary, #111827);
+  table-layout: fixed;
+}
+
+/* Header */
+.iz-resize-table__head {
+  background: var(--iz-bg-secondary, #f9fafb);
+}
+
+.iz-resize-table__th {
+  position: relative;
+  padding: var(--iz-spacing-3, 0.75rem) var(--iz-spacing-4, 1rem);
+  text-align: left;
+  font-weight: var(--iz-font-weight-semibold, 600);
+  color: var(--iz-text-secondary, #374151);
+  border-bottom: 2px solid var(--iz-border-primary, #e5e7eb);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  user-select: none;
+}
+
+.iz-resize-table__th-label {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  padding-right: var(--iz-spacing-3, 0.75rem);
+}
+
+/* Resize handle */
+.iz-resize-handle {
+  position: absolute;
+  right: 0;
+  top: 0;
+  height: 100%;
+  width: 4px;
+  background: transparent;
+  cursor: col-resize;
+  transition: background-color 0.15s ease;
+  z-index: 1;
+}
+
+.iz-resize-handle:hover,
+.iz-resize-handle:active {
+  background-color: var(--iz-brand-primary, #2563eb);
+}
+
+/* Body */
+.iz-resize-table__td {
+  padding: var(--iz-spacing-3, 0.75rem) var(--iz-spacing-4, 1rem);
+  color: var(--iz-text-primary, #111827);
+  border-bottom: 1px solid var(--iz-border-primary, #e5e7eb);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.iz-resize-table__row:hover .iz-resize-table__td {
+  background-color: var(--iz-bg-secondary, #f9fafb);
+}
+
+/* Empty state */
+.iz-resize-table__empty {
+  padding: var(--iz-spacing-8, 2rem) var(--iz-spacing-4, 1rem);
+  text-align: center;
+  color: var(--iz-text-tertiary, #6b7280);
+  font-size: var(--iz-font-size-sm, 0.875rem);
+}

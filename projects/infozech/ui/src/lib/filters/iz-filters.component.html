@@ -1,0 +1,37 @@
+<div class="iz-filters">
+  <div class="iz-filters__fields">
+    @for (f of filters; track f.id) {
+      <div class="iz-filters__field">
+        <label class="iz-filters__label" [for]="'flt-' + f.id">{{ f.label }}</label>
+
+        @if (f.type === 'select') {
+          <select
+            class="iz-filters__select"
+            [id]="'flt-' + f.id"
+            [value]="f.value"
+            (change)="onFilterChange(f, $event)"
+          >
+            <option value="">All</option>
+            @for (o of f.options; track o.value) {
+              <option [value]="o.value">{{ o.label }}</option>
+            }
+          </select>
+        } @else {
+          <input
+            class="iz-filters__input"
+            [id]="'flt-' + f.id"
+            [type]="f.type === 'date' ? 'date' : 'text'"
+            [value]="f.value"
+            (input)="onFilterChange(f, $event)"
+          />
+        }
+      </div>
+    }
+  </div>
+
+  @if (showReset) {
+    <button class="iz-filters__reset" type="button" (click)="reset.emit()">
+      Reset
+    </button>
+  }
+</div>

@@ -1,0 +1,53 @@
+/* iz-otp-input — OTP digit cells */
+
+.iz-otp {
+  display: flex;
+  gap: var(--iz-spacing-2);
+  align-items: center;
+}
+
+.iz-otp--disabled {
+  opacity: var(--iz-disabled-opacity, 0.5);
+  pointer-events: none;
+}
+
+.iz-otp__cell {
+  width: var(--iz-otp-cell-size, 2.75rem);
+  height: var(--iz-otp-cell-size, 2.75rem);
+  text-align: center;
+  font-size: var(--iz-font-size-lg);
+  font-weight: var(--iz-font-weight-semibold);
+  font-family: var(--iz-font-family-mono, monospace);
+  color: var(--iz-color-text-primary);
+  background: var(--iz-color-surface-primary);
+  border: var(--iz-border-width) solid var(--iz-color-border-default);
+  border-radius: var(--iz-radius-md);
+  outline: none;
+  transition: border-color var(--iz-duration-fast) var(--iz-easing-default),
+              box-shadow var(--iz-duration-fast) var(--iz-easing-default);
+  caret-color: var(--iz-color-primary-500);
+}
+
+.iz-otp__cell:focus {
+  border-color: var(--iz-color-primary-500);
+  box-shadow: 0 0 0 var(--iz-focus-ring-width, 3px) var(--iz-color-primary-100);
+}
+
+.iz-otp__cell--filled {
+  border-color: var(--iz-color-primary-400);
+  background: var(--iz-color-primary-50);
+}
+
+.iz-otp__cell--disabled {
+  background: var(--iz-color-surface-disabled);
+  border-color: var(--iz-color-border-disabled);
+  color: var(--iz-color-text-disabled);
+  cursor: not-allowed;
+}
+
+/* Remove spinner arrows from number inputs */
+.iz-otp__cell[type='tel']::-webkit-inner-spin-button,
+.iz-otp__cell[type='tel']::-webkit-outer-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}

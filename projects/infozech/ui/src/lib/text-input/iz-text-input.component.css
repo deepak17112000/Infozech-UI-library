@@ -1,0 +1,77 @@
+.iz-field { display: flex; flex-direction: column; gap: var(--iz-spacing-1-5); }
+
+.iz-field__label {
+  font-size: var(--iz-font-size-sm);
+  font-weight: var(--iz-font-weight-medium);
+  color: var(--iz-text-primary);
+  line-height: 1.4;
+}
+
+.iz-field__required { color: var(--iz-error-600); margin-left: 2px; }
+
+.iz-field__input-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+  border: 1px solid var(--iz-border-primary);
+  border-radius: var(--iz-radius-sm);
+  background: var(--iz-bg-primary);
+  transition: border-color var(--iz-transition-fast), box-shadow var(--iz-transition-fast);
+}
+
+.iz-field__input-wrap:focus-within {
+  border-color: var(--iz-brand-primary);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--iz-brand-primary) 15%, transparent);
+}
+
+.iz-field__input-wrap--sm { height: 36px; }
+.iz-field__input-wrap--md { height: 40px; }
+.iz-field__input-wrap--lg { height: 48px; }
+
+.iz-field__input {
+  flex: 1;
+  border: none;
+  outline: none;
+  background: transparent;
+  color: var(--iz-text-primary);
+  font-family: var(--iz-font-family-sans);
+  font-size: var(--iz-font-size-sm);
+  padding: 0 var(--iz-spacing-3);
+  width: 100%;
+}
+
+.iz-field__input::placeholder { color: var(--iz-text-placeholder, var(--iz-text-tertiary)); }
+.iz-field__input:disabled { cursor: not-allowed; }
+
+.iz-field__icon {
+  display: flex;
+  align-items: center;
+  padding: 0 var(--iz-spacing-3);
+  color: var(--iz-text-tertiary);
+  flex-shrink: 0;
+}
+.iz-field__icon--prefix + .iz-field__input { padding-left: 0; }
+.iz-field__input:has(+ .iz-field__icon--suffix) { padding-right: 0; }
+
+.iz-field__hint {
+  font-size: var(--iz-font-size-xs);
+  color: var(--iz-text-tertiary);
+}
+
+.iz-field--error .iz-field__input-wrap {
+  border-color: var(--iz-error-400);
+}
+.iz-field--error .iz-field__input-wrap:focus-within {
+  border-color: var(--iz-error-500);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--iz-error-500) 15%, transparent);
+}
+.iz-field--error .iz-field__hint--error { color: var(--iz-error-600); }
+
+.iz-field--success .iz-field__input-wrap { border-color: var(--iz-success-400); }
+.iz-field--warning .iz-field__input-wrap { border-color: var(--iz-warning-400); }
+
+.iz-field--disabled .iz-field__input-wrap {
+  background: var(--iz-bg-disabled, var(--iz-bg-secondary));
+  opacity: 0.6;
+}
+.iz-field--disabled .iz-field__label { color: var(--iz-text-tertiary); }

@@ -1,0 +1,14 @@
+.iz-card-grid {
+  display: grid;
+  gap: var(--iz-grid-gap, var(--iz-spacing-6));
+}
+
+/* Fixed column count when columns > 0 */
+.iz-card-grid:has([style*="--iz-grid-cols"]:not([style*="--iz-grid-cols: 0"])) {
+  grid-template-columns: repeat(var(--iz-grid-cols), 1fr);
+}
+
+/* Auto-fill responsive when columns = 0 (default) */
+.iz-card-grid {
+  grid-template-columns: repeat(auto-fill, minmax(var(--iz-grid-min, 280px), 1fr));
+}

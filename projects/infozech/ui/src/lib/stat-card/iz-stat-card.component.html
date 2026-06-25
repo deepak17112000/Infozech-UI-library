@@ -1,0 +1,22 @@
+<div class="iz-stat-card">
+  <div class="iz-stat-card__header">
+    @if (icon) {
+      <span class="iz-stat-card__icon" aria-hidden="true">{{ icon }}</span>
+    }
+    <span class="iz-stat-card__label">{{ label }}</span>
+  </div>
+
+  <div class="iz-stat-card__value" [attr.aria-label]="label + ': ' + value">
+    {{ value }}
+  </div>
+
+  @if (change) {
+    <div class="iz-stat-card__trend" [class]="'iz-stat-card__trend--' + trend">
+      <span class="iz-stat-card__trend-icon" aria-hidden="true">{{ trendIcon }}</span>
+      <span class="iz-stat-card__change">{{ formattedChange }}%</span>
+      @if (changeLabel) {
+        <span class="iz-stat-card__change-label">{{ changeLabel }}</span>
+      }
+    </div>
+  }
+</div>

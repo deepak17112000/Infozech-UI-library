@@ -1,0 +1,16 @@
+<span
+  class="iz-tag"
+  [class]="'iz-tag--' + variant + ' iz-tag--' + size"
+>
+  <ng-content></ng-content>
+  @if (removable) {
+    <button
+      class="iz-tag__remove"
+      type="button"
+      aria-label="Remove"
+      (click)="removed.emit()"
+    >
+      ✕
+    </button>
+  }
+</span>

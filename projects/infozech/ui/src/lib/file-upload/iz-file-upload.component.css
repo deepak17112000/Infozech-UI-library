@@ -1,0 +1,201 @@
+/* iz-file-upload — all values from design tokens only */
+
+.iz-file-upload__label {
+  display:       block;
+  margin-bottom: var(--iz-spacing-2);
+  font-family:   var(--iz-font-family-sans);
+  font-size:     var(--iz-font-size-sm);
+  font-weight:   var(--iz-font-weight-medium);
+  color:         var(--iz-text-primary);
+}
+
+/* ── Drop zone ──────────────────────────────── */
+.iz-file-upload__zone {
+  position:        relative;
+  display:         flex;
+  flex-direction:  column;
+  align-items:     center;
+  justify-content: center;
+  gap:             var(--iz-spacing-2);
+  padding:         var(--iz-spacing-8) var(--iz-spacing-6);
+  border:          2px dashed var(--iz-border-primary);
+  border-radius:   var(--iz-radius-md);
+  background:      var(--iz-bg-secondary);
+  cursor:          pointer;
+  text-align:      center;
+  transition:      border-color   var(--iz-transition-fast),
+                   background     var(--iz-transition-fast),
+                   box-shadow     var(--iz-transition-fast);
+  outline:         none;
+}
+
+.iz-file-upload__zone:hover:not(.iz-file-upload__zone--disabled) {
+  border-color: var(--iz-border-brand);
+  background:   var(--iz-bg-brand-subtle);
+}
+
+.iz-file-upload__zone:focus-visible:not(.iz-file-upload__zone--disabled) {
+  border-color: var(--iz-border-brand);
+  box-shadow:   0 0 0 var(--iz-focus-ring-width) var(--iz-focus-ring-color);
+}
+
+.iz-file-upload__zone--drag-over {
+  border-color: var(--iz-border-brand);
+  background:   var(--iz-bg-brand-subtle);
+  box-shadow:   0 0 0 var(--iz-focus-ring-width) var(--iz-focus-ring-color);
+}
+
+.iz-file-upload__zone--has-files {
+  padding-bottom: var(--iz-spacing-6);
+}
+
+.iz-file-upload__zone--disabled {
+  opacity: 0.5;
+  cursor:  not-allowed;
+  pointer-events: none;
+}
+
+/* ── Hidden native input ────────────────────── */
+.iz-file-upload__native {
+  position: absolute;
+  width:    1px;
+  height:   1px;
+  opacity:  0;
+  overflow: hidden;
+  clip:     rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* ── Upload icon ────────────────────────────── */
+.iz-file-upload__icon {
+  display:     flex;
+  align-items: center;
+  justify-content: center;
+  width:       48px;
+  height:      48px;
+  border-radius: var(--iz-radius-full);
+  background:  var(--iz-bg-primary);
+  color:       var(--iz-brand-primary);
+  font-size:   var(--iz-font-size-2xl);
+  box-shadow:  var(--iz-shadow-xs);
+  margin-bottom: var(--iz-spacing-1);
+}
+
+/* ── CTA text ───────────────────────────────── */
+.iz-file-upload__cta {
+  font-family: var(--iz-font-family-sans);
+  font-size:   var(--iz-font-size-sm);
+  color:       var(--iz-text-secondary);
+}
+
+.iz-file-upload__cta-link {
+  color:       var(--iz-text-link);
+  font-weight: var(--iz-font-weight-medium);
+}
+
+/* ── Meta line ──────────────────────────────── */
+.iz-file-upload__meta {
+  font-family: var(--iz-font-family-sans);
+  font-size:   var(--iz-font-size-xs);
+  color:       var(--iz-text-tertiary);
+}
+
+/* ── Error messages ─────────────────────────── */
+.iz-file-upload__errors {
+  display:        flex;
+  flex-direction: column;
+  gap:            var(--iz-spacing-1);
+  margin-top:     var(--iz-spacing-2);
+}
+
+.iz-file-upload__error-item {
+  display:     flex;
+  align-items: center;
+  gap:         var(--iz-spacing-1);
+  font-family: var(--iz-font-family-sans);
+  font-size:   var(--iz-font-size-xs);
+  color:       var(--iz-state-error-text);
+}
+
+.iz-file-upload__error-item .iz-icon {
+  font-size: var(--iz-font-size-sm);
+  color:     var(--iz-state-error-icon);
+}
+
+/* ── File list ──────────────────────────────── */
+.iz-file-upload__file-list {
+  list-style: none;
+  margin:     var(--iz-spacing-3) 0 0;
+  padding:    0;
+  display:    flex;
+  flex-direction: column;
+  gap:        var(--iz-spacing-2);
+}
+
+.iz-file-upload__file-item {
+  display:       flex;
+  align-items:   center;
+  gap:           var(--iz-spacing-2);
+  padding:       var(--iz-spacing-2) var(--iz-spacing-3);
+  border:        1px solid var(--iz-border-primary);
+  border-radius: var(--iz-radius-sm);
+  background:    var(--iz-bg-primary);
+}
+
+.iz-file-upload__file-icon {
+  color:     var(--iz-brand-primary);
+  font-size: var(--iz-font-size-md);
+  flex-shrink: 0;
+}
+
+.iz-file-upload__file-name {
+  flex:        1;
+  font-family: var(--iz-font-family-sans);
+  font-size:   var(--iz-font-size-sm);
+  color:       var(--iz-text-primary);
+  overflow:    hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.iz-file-upload__file-size {
+  font-family:  var(--iz-font-family-sans);
+  font-size:    var(--iz-font-size-xs);
+  color:        var(--iz-text-tertiary);
+  white-space:  nowrap;
+  flex-shrink:  0;
+}
+
+.iz-file-upload__file-remove {
+  display:       inline-flex;
+  align-items:   center;
+  justify-content: center;
+  width:         24px;
+  height:        24px;
+  border:        none;
+  border-radius: var(--iz-radius-full);
+  background:    transparent;
+  color:         var(--iz-text-secondary);
+  cursor:        pointer;
+  padding:       0;
+  flex-shrink:   0;
+  transition:    background var(--iz-transition-fast), color var(--iz-transition-fast);
+}
+
+.iz-file-upload__file-remove:hover {
+  background: var(--iz-state-error-bg);
+  color:      var(--iz-state-error-icon);
+}
+
+.iz-file-upload__file-remove .iz-icon {
+  font-size: var(--iz-font-size-sm);
+}
+
+/* ── Hint ───────────────────────────────────── */
+.iz-file-upload__hint {
+  display:    block;
+  margin-top: var(--iz-spacing-2);
+  font-family: var(--iz-font-family-sans);
+  font-size:  var(--iz-font-size-xs);
+  color:      var(--iz-text-secondary);
+}

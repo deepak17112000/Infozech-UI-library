@@ -1,0 +1,84 @@
+/* iz-description-list */
+
+.iz-description-list {
+  margin: 0;
+  padding: 0;
+  font-size: var(--iz-font-size-sm);
+  color: var(--iz-color-text-primary);
+}
+
+/* ── Horizontal layout: label | value side by side in a grid ── */
+.iz-description-list--horizontal {
+  display: grid;
+  grid-template-columns: repeat(var(--iz-dl-columns, 2), 1fr);
+  gap: var(--iz-spacing-4) var(--iz-spacing-6);
+}
+
+/* ── Vertical layout: label stacked above value ── */
+.iz-description-list--vertical {
+  display: flex;
+  flex-direction: column;
+  gap: var(--iz-spacing-4);
+}
+
+/* ── Item ── */
+.iz-description-list__item {
+  display: flex;
+  flex-direction: column;
+  gap: var(--iz-spacing-1);
+}
+
+/* ── Label (dt) ── */
+.iz-description-list__label {
+  font-size: var(--iz-font-size-xs);
+  font-weight: var(--iz-font-weight-medium);
+  color: var(--iz-color-text-secondary);
+  text-transform: uppercase;
+  letter-spacing: var(--iz-letter-spacing-wide, 0.05em);
+  margin: 0;
+}
+
+/* ── Value (dd) ── */
+.iz-description-list__value {
+  display: flex;
+  align-items: center;
+  gap: var(--iz-spacing-2);
+  margin: 0;
+  font-weight: var(--iz-font-weight-medium);
+  color: var(--iz-color-text-primary);
+}
+
+.iz-description-list__value-text {
+  flex: 1;
+}
+
+/* ── Copy button ── */
+.iz-description-list__copy-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.5rem;
+  height: 1.5rem;
+  border: none;
+  border-radius: var(--iz-radius-sm);
+  background: transparent;
+  color: var(--iz-color-text-secondary);
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: background var(--iz-duration-fast) var(--iz-easing-default),
+              color var(--iz-duration-fast) var(--iz-easing-default);
+}
+
+.iz-description-list__copy-btn:hover {
+  background: var(--iz-color-surface-hover);
+  color: var(--iz-color-text-primary);
+}
+
+.iz-description-list__copy-btn:focus-visible {
+  outline: var(--iz-focus-ring-width, 3px) solid var(--iz-color-primary-300);
+  outline-offset: 1px;
+}
+
+.iz-description-list__copy-btn--copied {
+  color: var(--iz-color-success-600);
+}

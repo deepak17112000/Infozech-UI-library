@@ -1,0 +1,43 @@
+<div
+  class="iz-vtable-wrap"
+  [style.height]="viewportHeight"
+  [style.overflow-y]="'auto'"
+  (scroll)="onScroll($event)"
+  tabindex="0"
+  aria-label="Virtualized table"
+  role="region"
+>
+  <div class="iz-vtable-spacer" [style.height]="totalHeight">
+    <table
+      class="iz-vtable"
+      [style.transform]="'translateY(' + offsetTop + ')'"
+    >
+      <thead class="iz-vtable__head">
+        <tr>
+          @for (col of columns; track col.key) {
+            <th
+              class="iz-vtable__th"
+              scope="col"
+              [style.width]="col.width"
+              [style.textAlign]="col.align || 'left'"
+            >
+              {{ col.label }}
+            </th>
+          }
+        </tr>
+      </thead>
+
+      <tbody class="iz-vtable__body">
+        @for (row of visibleData; track $index) {
+          <tr class="iz-vtable__row" [style.height]="rowHeight + 'px'">
+            @for (col of columns; track col.key) {
+              <td class="iz-vtable__td" [style.textAlign]="col.align || 'left'">
+                {{ row[col.key] }}
+              </td>
+            }
+          </tr>
+        }
+      </tbody>
+    </table>
+  </div>
+</div>

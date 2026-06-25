@@ -1,0 +1,17 @@
+.iz-step-progress { display: flex; flex-direction: column; gap: var(--iz-spacing-2); }
+
+.iz-step-progress__label { display: flex; align-items: center; gap: var(--iz-spacing-1); font-size: var(--iz-font-size-sm); }
+.iz-step-progress__current { font-weight: var(--iz-font-weight-semibold); color: var(--iz-brand-primary); }
+.iz-step-progress__separator, .iz-step-progress__total { color: var(--iz-text-tertiary); }
+.iz-step-progress__name { color: var(--iz-text-secondary); margin-left: var(--iz-spacing-1); }
+
+.iz-step-progress__track {
+  display: flex; gap: 4px; height: 6px;
+}
+.iz-step-progress__segment {
+  flex: 1; background: var(--iz-bg-tertiary);
+  border-radius: var(--iz-radius-full);
+  transition: background var(--iz-transition-fast);
+}
+.iz-step-progress__segment--complete { background: var(--iz-brand-primary); opacity: 0.5; }
+.iz-step-progress__segment--active   { background: var(--iz-brand-primary); }

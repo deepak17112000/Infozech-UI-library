@@ -1,0 +1,105 @@
+/* iz-tabs-strip — all values from design tokens only */
+
+.iz-tabs-strip {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--iz-spacing-1);
+  padding: var(--iz-spacing-1);
+  background-color: var(--iz-bg-secondary);
+  border-radius: var(--iz-radius-lg);
+  font-family: var(--iz-font-family-sans);
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+}
+
+.iz-tabs-strip::-webkit-scrollbar {
+  display: none;
+}
+
+.iz-tabs-strip--full-width {
+  display: flex;
+  width: 100%;
+}
+
+.iz-tabs-strip--full-width .iz-tabs-strip__tab {
+  flex: 1;
+}
+
+/* ── Tab Button ─────────────────────────────── */
+.iz-tabs-strip__tab {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--iz-spacing-2);
+  padding: var(--iz-spacing-2) var(--iz-spacing-4);
+  border: none;
+  border-radius: var(--iz-radius-md);
+  background-color: transparent;
+  font-family: var(--iz-font-family-sans);
+  font-size: var(--iz-font-size-sm);
+  font-weight: var(--iz-font-weight-medium);
+  color: var(--iz-text-secondary);
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color var(--iz-transition-fast),
+              color var(--iz-transition-fast),
+              box-shadow var(--iz-transition-fast);
+  outline: none;
+  user-select: none;
+}
+
+.iz-tabs-strip__tab:hover:not(.iz-tabs-strip__tab--disabled):not(.iz-tabs-strip__tab--active) {
+  background-color: var(--iz-bg-tertiary);
+  color: var(--iz-text-primary);
+}
+
+.iz-tabs-strip__tab:focus-visible {
+  outline: var(--iz-focus-ring-width) solid var(--iz-focus-ring-color);
+}
+
+/* ── Active Tab ─────────────────────────────── */
+.iz-tabs-strip__tab--active {
+  background-color: var(--iz-bg-primary);
+  color: var(--iz-brand-primary);
+  font-weight: var(--iz-font-weight-semibold);
+  box-shadow: var(--iz-shadow-xs);
+}
+
+/* ── Disabled Tab ───────────────────────────── */
+.iz-tabs-strip__tab--disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+  pointer-events: none;
+}
+
+/* ── Icon ───────────────────────────────────── */
+.iz-tabs-strip__icon {
+  font-size: var(--iz-font-size-md);
+  line-height: 1;
+  display: inline-flex;
+  align-items: center;
+}
+
+/* ── Badge ──────────────────────────────────── */
+.iz-tabs-strip__badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 var(--iz-spacing-1);
+  border-radius: var(--iz-radius-full);
+  background-color: var(--iz-bg-tertiary);
+  color: var(--iz-text-secondary);
+  font-size: var(--iz-font-size-xs);
+  font-weight: var(--iz-font-weight-bold);
+  line-height: 1;
+  transition: background-color var(--iz-transition-fast),
+              color var(--iz-transition-fast);
+}
+
+.iz-tabs-strip__badge--active {
+  background-color: var(--iz-bg-brand-subtle);
+  color: var(--iz-brand-primary);
+}

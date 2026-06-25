@@ -1,0 +1,165 @@
+import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { IzTableComponent, IzTableColumn, IzSortState } from './iz-table.component';
+
+const COLUMNS: IzTableColumn[] = [
+  { key: 'name', label: 'Name', sortable: true },
+  { key: 'age', label: 'Age', sortable: true, align: 'right' },
+  { key: 'role', label: 'Role' },
+];
+
+const ROWS: Record<string, unknown>[] = [
+  { name: 'Alice', age: 30, role: 'Admin' },
+  { name: 'Bob', age: 25, role: 'Editor' },
+  { name: 'Carol', age: 35, role: 'Viewer' },
+  { name: 'Dave', age: 28, role: 'Admin' },
+];
+
+describe('IzTableComponent', () => {
+  let fixture: ComponentFixture<IzTableComponent>;
+  let component: IzTableComponent;
+
+  beforeEach(async () => {
+    await TestBed.configureTestingModule({
+      imports: [IzTableComponent],
+    }).compileComponents();
+
+    fixture = TestBed.createComponent(IzTableComponent);
+    component = fixture.componentInstance;
+    component.columns = COLUMNS;
+    component.rows = ROWS;
+    fixture.detectChanges();
+  });
+
+  it('should create', () => {
+    expect(component).toBeTruthy();
+  });
+
+  it('should render the correct number of rows', () => {
+    const rows = fixture.nativeElement.querySelectorAll('.iz-table__row');
+    expect(rows.length).toBe(ROWS.length);
+  });
+
+  it('should render the correct number of header cells', () => {
+    const ths = fixture.nativeElement.querySelectorAll('.iz-table__th');
+    expect(ths.length).toBe(COLUMNS.length);
+  });
+
+  it('should emit sortChange with ascending on first click of a sortable column', () => {
+    const emitted: IzSortState[] = [];
+    component.sortChange.subscribe((s: IzSortState) => emitted.push(s));
+
+    const sortableTh = fixture.nativeElement.querySelectorAll('.iz-table__th')[0] as HTMLElement;
+    sortableTh.click();
+    fixture.detectChanges();
+
+    expect(emitted.length).toBe(1);
+    expect(emitted[0]).toEqual({ key: 'name', direction: 'asc' });
+  });
+
+  it('should toggle sort direction to descending on second click', () => {
+    const emitted: IzSortState[] = [];
+    component.sortChange.subscribe((s: IzSortState) => emitted.push(s));
+
+    const sortableTh = fixture.nativeElement.querySelectorAll('.iz-table__th')[0] as HTMLElement;
+    sortableTh.click();
+    fixture.detectChanges();
+    sortableTh.click();
+    fixture.detectChanges();
+
+    expect(emitted.length).toBe(2);
+    expect(emitted[1]).toEqual({ key: 'name', direction: 'desc' });
+  });
+
+  it('should reset to ascending when switching to a different sortable column', () => {
+    const emitted: IzSortState[] = [];
+    component.sortChange.subscribe((s: IzSortState) => emitted.push(s));
+
+    const ths = fixture.nativeElement.querySelectorAll('.iz-table__th') as NodeListOf<HTMLElement>;
+    ths[0].click(); // sort by name asc
+    fixture.detectChanges();
+    ths[1].click(); // sort by age — should reset to asc
+    fixture.detectChanges();
+
+    expect(emitted[1]).toEqual({ key: 'age', direction: 'asc' });
+  });
+
+  it('should emit rowClick when a data row is clicked', () => {
+    const emitted: Record<string, unknown>[] = [];
+    component.rowClick.subscribe((r: Record<string, unknown>) => emitted.push(r));
+
+    const firstRow = fixture.nativeElement.querySelector('.iz-table__row') as HTMLElement;
+    firstRow.click();
+    fixture.detectChanges();
+
+    expect(emitted.length).toBe(1);
+    expect(emitted[0]['name']).toBe('Alice');
+  });
+
+  it('should show the empty state row when rows is empty', () => {
+    component.rows = [];
+    fixture.detectChanges();
+
+    const empty = fixture.nativeElement.querySelector('.iz-table__empty');
+    expect(empty).toBeTruthy();
+    expect(empty.textContent.trim()).toBe('No data');
+  });
+
+  it('should not show empty row when loading', () => {
+    component.rows = [];
+    component.loading = true;
+    fixture.detectChanges();
+
+    const empty = fixture.nativeElement.querySelector('.iz-table__empty');
+    expect(empty).toBeNull();
+  });
+
+  it('should show sort icon ↕ for unsorted sortable column', () => {
+    const icon = fixture.nativeElement.querySelector('.iz-table__sort-icon');
+    expect(icon.textContent.trim()).toBe('↕');
+  });
+
+  it('should show sort icon ↑ after first click', () => {
+    const sortableTh = fixture.nativeElement.querySelectorAll('.iz-table__th')[0] as HTMLElement;
+    sortableTh.click();
+    fixture.detectChanges();
+
+    const icon = fixture.nativeElement.querySelector('.iz-table__sort-icon');
+    expect(icon.textContent.trim()).toBe('↑');
+  });
+
+  it('should show sort icon ↓ after second click', () => {
+    const sortableTh = fixture.nativeElement.querySelectorAll('.iz-table__th')[0] as HTMLElement;
+    sortableTh.click();
+    fixture.detectChanges();
+    sortableTh.click();
+    fixture.detectChanges();
+
+    const icon = fixture.nativeElement.querySelector('.iz-table__sort-icon');
+    expect(icon.textContent.trim()).toBe('↓');
+  });
+
+  it('should render the caption when provided', () => {
+    component.caption = 'User Directory';
+    fixture.detectChanges();
+
+    const caption = fixture.nativeElement.querySelector('.iz-table__caption');
+    expect(caption).toBeTruthy();
+    expect(caption.textContent.trim()).toBe('User Directory');
+  });
+
+  it('should apply striped class when striped is true', () => {
+    component.striped = true;
+    fixture.detectChanges();
+
+    const table = fixture.nativeElement.querySelector('.iz-table');
+    expect(table.classList.contains('iz-table--striped')).toBeTrue();
+  });
+
+  it('should apply bordered class when bordered is true', () => {
+    component.bordered = true;
+    fixture.detectChanges();
+
+    const table = fixture.nativeElement.querySelector('.iz-table');
+    expect(table.classList.contains('iz-table--bordered')).toBeTrue();
+  });
+});

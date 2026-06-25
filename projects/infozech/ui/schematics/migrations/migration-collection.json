@@ -1,0 +1,10 @@
+{
+  "$schema": "../../node_modules/@angular-devkit/schematics/collection-schema.json",
+  "schematics": {
+    "migration-v1-to-v2": {
+      "version": "2.0.0",
+      "description": "Migrate @infozech/ui from Angular 19 (v1.x) to Angular 20 (v2.x)",
+      "factory": "./v1-to-v2/index#migrateV1ToV2"
+    }
+  }
+}

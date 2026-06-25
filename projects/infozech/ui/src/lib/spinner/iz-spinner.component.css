@@ -1,0 +1,24 @@
+.iz-spinner {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.iz-spinner__svg { animation: iz-spin 0.8s linear infinite; display: block; }
+.iz-spinner__track { opacity: 0.15; }
+.iz-spinner__arc { stroke-dasharray: 40 100; stroke-dashoffset: 0; }
+
+@keyframes iz-spin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+
+.iz-spinner--xs { width: 14px; height: 14px; }
+.iz-spinner--sm { width: 18px; height: 18px; }
+.iz-spinner--md { width: 24px; height: 24px; }
+.iz-spinner--lg { width: 36px; height: 36px; }
+.iz-spinner--xl { width: 48px; height: 48px; }
+
+.iz-spinner--brand  { color: var(--iz-brand-primary); }
+.iz-spinner--white  { color: #ffffff; }
+.iz-spinner--grey   { color: var(--iz-text-tertiary); }
+
+.iz-sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
