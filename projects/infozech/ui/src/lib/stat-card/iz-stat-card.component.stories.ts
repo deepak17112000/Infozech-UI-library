@@ -6,43 +6,57 @@ const meta: Meta<IzStatCardComponent> = {
   component: IzStatCardComponent,
   tags: ['autodocs'],
   argTypes: {
-    trend: { control: 'select', options: ['up', 'down', 'neutral'] },
-    change: { control: 'number' },
+    type: { control: 'inline-radio', options: ['detailed', 'overview'] },
+    tint: { control: 'select', options: ['teal', 'primary', 'success', 'warning', 'error', 'info', 'purple'] },
+    bordered: { control: 'boolean' },
   },
 };
 
 export default meta;
 type Story = StoryObj<IzStatCardComponent>;
 
-export const Default: Story = {
+export const Detailed: Story = {
   args: {
-    label: 'Revenue',
-    value: '$12,345',
-    change: 12.5,
-    changeLabel: 'vs last month',
-    icon: '💰',
-    trend: 'up',
+    heading: 'Jobs',
+    subheading: 'This week',
+    icon: 'settings',
+    tint: 'teal',
+    type: 'detailed',
+    bordered: true,
+    rows: [
+      { label: 'Open Request', value: 26 },
+      { label: 'Completed', value: 125 },
+      { label: 'Pending', value: 34 },
+    ],
   },
 };
 
-export const Down: Story = {
+export const Overview: Story = {
   args: {
-    label: 'Churn Rate',
-    value: '3.8%',
-    change: -3.2,
-    changeLabel: 'vs last month',
-    icon: '📉',
-    trend: 'down',
+    heading: 'Open Jobs',
+    icon: 'grid',
+    tint: 'primary',
+    type: 'overview',
+    bordered: true,
+    rows: [
+      { label: 'Open', value: 12 },
+      { label: 'Completed', value: 125 },
+    ],
   },
 };
 
-export const Neutral: Story = {
-  args: {
-    label: 'Active Users',
-    value: '1,024',
-    change: 0.1,
-    changeLabel: 'no significant change',
-    icon: '👥',
-    trend: 'neutral',
-  },
+export const Tints: Story = {
+  render: () => ({
+    template: `
+      <div style="display:flex;flex-wrap:wrap;gap:16px;max-width:760px">
+        <iz-stat-card heading="Teal" icon="check-circle" tint="teal" [rows]="rows" />
+        <iz-stat-card heading="Primary" icon="grid" tint="primary" [rows]="rows" />
+        <iz-stat-card heading="Success" icon="check" tint="success" [rows]="rows" />
+        <iz-stat-card heading="Warning" icon="alert-triangle" tint="warning" [rows]="rows" />
+        <iz-stat-card heading="Error" icon="alert-circle" tint="error" [rows]="rows" />
+      </div>
+    `,
+    props: { rows: [{ label: 'Open', value: 12 }, { label: 'Done', value: 88 }] },
+    moduleMetadata: { imports: [IzStatCardComponent] },
+  }),
 };

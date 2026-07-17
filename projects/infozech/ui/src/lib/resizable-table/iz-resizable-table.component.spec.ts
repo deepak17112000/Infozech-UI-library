@@ -23,8 +23,8 @@ describe('IzResizableTableComponent', () => {
 
     fixture = TestBed.createComponent(IzResizableTableComponent);
     component = fixture.componentInstance;
-    component.columns = COLUMNS;
-    component.rows = ROWS;
+    fixture.componentRef.setInput('columns', COLUMNS);
+    fixture.componentRef.setInput('rows', ROWS);
     fixture.detectChanges();
   });
 
@@ -90,7 +90,7 @@ describe('IzResizableTableComponent', () => {
   });
 
   it('should show empty state when rows is empty', () => {
-    component.rows = [];
+    fixture.componentRef.setInput('rows', []);
     fixture.detectChanges();
 
     const empty = fixture.nativeElement.querySelector('.iz-resize-table__empty');

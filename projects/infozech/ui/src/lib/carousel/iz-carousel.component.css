@@ -31,7 +31,7 @@
   position: absolute;
   top: 50%;
   transform: translateY(-50%);
-  z-index: var(--iz-z-index-raised, 1);
+  z-index: var(--iz-z-raised, 1);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -39,8 +39,8 @@
   height: 2.5rem;
   border: none;
   border-radius: var(--iz-radius-full);
-  background: var(--iz-color-surface-primary);
-  color: var(--iz-color-text-primary);
+  background: var(--iz-bg-primary);
+  color: var(--iz-text-primary);
   box-shadow: var(--iz-shadow-md);
   cursor: pointer;
   transition: background var(--iz-duration-fast) var(--iz-easing-default),
@@ -48,7 +48,7 @@
 }
 
 .iz-carousel__arrow:hover {
-  background: var(--iz-color-surface-hover);
+  background: var(--iz-bg-secondary);
 }
 
 .iz-carousel__arrow:focus-visible {
@@ -83,7 +83,7 @@
   height: 0.5rem;
   border: none;
   border-radius: var(--iz-radius-full);
-  background: var(--iz-color-border-default);
+  background: var(--iz-border-primary);
   cursor: pointer;
   padding: 0;
   transition: background var(--iz-duration-fast) var(--iz-easing-default),

@@ -1,6 +1,7 @@
 import {
   ChangeDetectionStrategy, ChangeDetectorRef, Component, forwardRef,
-  Input, inject, booleanAttribute,
+  inject, booleanAttribute,
+  input, model
 } from '@angular/core';
 import { NG_VALUE_ACCESSOR, ControlValueAccessor } from '@angular/forms';
 
@@ -10,36 +11,39 @@ import { NG_VALUE_ACCESSOR, ControlValueAccessor } from '@angular/forms';
   changeDetection: ChangeDetectionStrategy.OnPush,
   providers: [{ provide: NG_VALUE_ACCESSOR, useExisting: forwardRef(() => IzSliderComponent), multi: true }],
   template: `
-    <div class="iz-slider-wrap" [class.iz-slider-wrap--disabled]="disabled">
-      @if (label) {
+    <div class="iz-slider-wrap" [class.iz-slider-wrap--disabled]="disabled()">
+      @if (label()) {
         <div class="iz-slider__header">
-          <label class="iz-slider__label" [for]="inputId">{{ label }}</label>
-          @if (showValue) { <span class="iz-slider__value">{{ value }}</span> }
+          <label class="iz-slider__label" [for]="inputId">{{ label() }}</label>
+          @if (showValue()) { <span class="iz-slider__value">{{ value }}</span> }
         </div>
       }
-      <div class="iz-slider__track-wrap">
+      <div class="iz-slider__track-wrap" [class.iz-slider__track-wrap--tip]="showTooltip()">
+        @if (showTooltip()) {
+          <span class="iz-slider__tooltip" [style.left]="pct + '%'" aria-hidden="true">{{ value }}</span>
+        }
         <input
           class="iz-slider__input"
           type="range"
           [id]="inputId"
-          [min]="min"
-          [max]="max"
-          [step]="step"
-          [disabled]="disabled"
+          [min]="min()"
+          [max]="max()"
+          [step]="step()"
+          [disabled]="disabled()"
           [value]="value"
           [style.--iz-slider-pct]="pct + '%'"
-          [attr.aria-valuemin]="min"
-          [attr.aria-valuemax]="max"
+          [attr.aria-valuemin]="min()"
+          [attr.aria-valuemax]="max()"
           [attr.aria-valuenow]="value"
-          [attr.aria-label]="label || 'Slider'"
+          [attr.aria-label]="label() || 'Slider'"
           (input)="onInput($event)"
           (change)="onTouched()"
         />
       </div>
-      @if (showMinMax) {
+      @if (showMinMax()) {
         <div class="iz-slider__minmax">
-          <span>{{ min }}</span>
-          <span>{{ max }}</span>
+          <span>{{ min() }}</span>
+          <span>{{ max() }}</span>
         </div>
       }
     </div>
@@ -47,13 +51,15 @@ import { NG_VALUE_ACCESSOR, ControlValueAccessor } from '@angular/forms';
   styleUrl: './iz-slider.component.css',
 })
 export class IzSliderComponent implements ControlValueAccessor {
-  @Input() label = '';
-  @Input() min = 0;
-  @Input() max = 100;
-  @Input() step = 1;
-  @Input({ transform: booleanAttribute }) disabled = false;
-  @Input({ transform: booleanAttribute }) showValue = true;
-  @Input({ transform: booleanAttribute }) showMinMax = false;
+  readonly label = input('');
+  readonly min = input(0);
+  readonly max = input(100);
+  readonly step = input(1);
+  readonly disabled = model(false);
+  readonly showValue = input(true, { transform: booleanAttribute });
+  readonly showMinMax = input(false, { transform: booleanAttribute });
+  /** Show the value in a tooltip pill above the thumb (Figma "value label"). */
+  readonly showTooltip = input(false, { transform: booleanAttribute });
 
   protected value = 0;
   protected readonly inputId = `iz-slider-${Math.random().toString(36).slice(2, 7)}`;
@@ -62,7 +68,7 @@ export class IzSliderComponent implements ControlValueAccessor {
   protected onTouched: () => void = () => {};
 
   protected get pct(): number {
-    return ((this.value - this.min) / (this.max - this.min)) * 100;
+    return ((this.value - this.min()) / (this.max() - this.min())) * 100;
   }
 
   protected onInput(event: Event): void {
@@ -71,8 +77,8 @@ export class IzSliderComponent implements ControlValueAccessor {
     this.onChange(v);
   }
 
-  writeValue(v: number): void { this.value = v ?? this.min; this.cdr.markForCheck(); }
+  writeValue(v: number): void { this.value = v ?? this.min(); this.cdr.markForCheck(); }
   registerOnChange(fn: (v: number) => void): void { this.onChange = fn; }
   registerOnTouched(fn: () => void): void { this.onTouched = fn; }
-  setDisabledState(d: boolean): void { this.disabled = d; this.cdr.markForCheck(); }
+  setDisabledState(d: boolean): void { this.disabled.set(d); this.cdr.markForCheck(); }
 }

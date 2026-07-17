@@ -1,10 +1,10 @@
 import {
   ChangeDetectionStrategy,
   Component,
-  EventEmitter,
-  Input,
-  Output,
+  input,
+  output
 } from '@angular/core';
+import { IzIconComponent } from '../icon/iz-icon.component';
 
 /**
  * Editable Table component — cells transition to text inputs on click, emitting changes on blur or Enter.
@@ -22,6 +22,10 @@ export interface IzTableColumn {
   width?: string;
   align?: 'left' | 'center' | 'right';
   readonly?: boolean;
+  /** Editor control for this column in `inline` mode — text input (default) or select. */
+  editor?: 'text' | 'select';
+  /** Options for `editor: 'select'`. */
+  options?: { label: string; value: string }[];
 }
 
 export interface IzCellChangeEvent {
@@ -33,19 +37,33 @@ export interface IzCellChangeEvent {
 @Component({
   selector: 'iz-editable-table',
   standalone: true,
+  imports: [IzIconComponent],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './iz-editable-table.component.html',
   styleUrl: './iz-editable-table.component.css',
 })
 export class IzEditableTableComponent {
   /** Column definitions. A column can be marked readonly to prevent editing. */
-  @Input() columns: IzTableColumn[] = [];
+  readonly columns = input<IzTableColumn[]>([]);
 
   /** Row data objects. Mutated locally before emitting. */
-  @Input() rows: Record<string, unknown>[] = [];
+  readonly rows = input<Record<string, unknown>[]>([]);
+
+  /**
+   * Editing style — `inline` (Figma node 9009:16922: always-visible bordered inputs/selects
+   * per cell) or `click` (click a cell to edit).
+   */
+  readonly mode = input<'inline' | 'click'>('inline');
 
   /** Emits whenever a cell value is committed. */
-  @Output() readonly cellChange = new EventEmitter<IzCellChangeEvent>();
+  readonly cellChange = output<IzCellChangeEvent>();
+
+  protected commit(event: Event, rowIndex: number, key: string): void {
+    const target = event.target as HTMLInputElement | HTMLSelectElement;
+    const value = target.value;
+    this.rows()[rowIndex][key] = value;
+    this.cellChange.emit({ rowIndex, key, value });
+  }
 
   protected editingCell: { rowIndex: number; key: string } | null = null;
 
@@ -65,7 +83,7 @@ export class IzEditableTableComponent {
   protected finishEdit(event: Event, rowIndex: number, key: string): void {
     const input = event.target as HTMLInputElement;
     const value = input.value;
-    this.rows[rowIndex][key] = value;
+    this.rows()[rowIndex][key] = value;
     this.cellChange.emit({ rowIndex, key, value });
     this.editingCell = null;
   }

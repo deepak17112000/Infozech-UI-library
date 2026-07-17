@@ -1,3 +1,4 @@
+import { ChangeDetectionStrategy } from '@angular/core';
 import { ComponentFixture, TestBed, fakeAsync, tick } from '@angular/core/testing';
 import { By } from '@angular/platform-browser';
 import { IzMegaMenuComponent, IzMegaMenuSection } from './iz-mega-menu.component';
@@ -6,7 +7,7 @@ const MOCK_SECTIONS: IzMegaMenuSection[] = [
   {
     title: 'Products',
     items: [
-      { label: 'Analytics', route: '/analytics', icon: 'bar_chart', description: 'View data insights' },
+      { label: 'Analytics', route: '/analytics', icon: 'grid', description: 'View data insights' },
       { label: 'Reports', route: '/reports' },
     ],
   },
@@ -14,7 +15,7 @@ const MOCK_SECTIONS: IzMegaMenuSection[] = [
     title: 'Settings',
     items: [
       { label: 'Profile', route: '/profile' },
-      { label: 'Security', route: '/security', icon: 'lock' },
+      { label: 'Security', route: '/security', icon: 'settings' },
     ],
   },
 ];
@@ -26,11 +27,13 @@ describe('IzMegaMenuComponent', () => {
   beforeEach(async () => {
     await TestBed.configureTestingModule({
       imports: [IzMegaMenuComponent],
-    }).compileComponents();
+    })
+      .overrideComponent(IzMegaMenuComponent, { set: { changeDetection: ChangeDetectionStrategy.Default } })
+      .compileComponents();
 
     fixture = TestBed.createComponent(IzMegaMenuComponent);
     component = fixture.componentInstance;
-    component.sections = MOCK_SECTIONS;
+    fixture.componentRef.setInput('sections', MOCK_SECTIONS);
     fixture.detectChanges();
   });
 

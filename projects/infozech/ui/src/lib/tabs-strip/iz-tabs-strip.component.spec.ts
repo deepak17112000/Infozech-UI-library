@@ -5,7 +5,7 @@ const SAMPLE_TABS: TabItem[] = [
   { label: 'Overview', value: 'overview' },
   { label: 'Analytics', value: 'analytics', badge: '5' },
   { label: 'Settings', value: 'settings', disabled: true },
-  { label: 'Reports', value: 'reports', icon: 'bar_chart' },
+  { label: 'Reports', value: 'reports', icon: 'grid' },
 ];
 
 describe('IzTabsStripComponent', () => {
@@ -19,8 +19,8 @@ describe('IzTabsStripComponent', () => {
 
     fixture = TestBed.createComponent(IzTabsStripComponent);
     component = fixture.componentInstance;
-    component.tabs = SAMPLE_TABS;
-    component.value = 'overview';
+    fixture.componentRef.setInput('tabs', SAMPLE_TABS);
+    fixture.componentRef.setInput('value', 'overview');
     fixture.detectChanges();
   });
 
@@ -78,7 +78,7 @@ describe('IzTabsStripComponent', () => {
   it('should render icon span when tab has an icon', () => {
     const icon = fixture.nativeElement.querySelector('.iz-tabs-strip__icon');
     expect(icon).toBeTruthy();
-    expect(icon.textContent.trim()).toBe('bar_chart');
+    expect(icon.querySelector('svg')).toBeTruthy();
   });
 
   it('should mark the disabled tab with aria-disabled', () => {
@@ -87,7 +87,7 @@ describe('IzTabsStripComponent', () => {
   });
 
   it('should apply full-width class when fullWidth is true', () => {
-    component.fullWidth = true;
+    fixture.componentRef.setInput('fullWidth', true);
     fixture.detectChanges();
     expect(fixture.nativeElement.querySelector('.iz-tabs-strip').classList).toContain('iz-tabs-strip--full-width');
   });
@@ -95,5 +95,19 @@ describe('IzTabsStripComponent', () => {
   it('should have role="tablist" on the container', () => {
     const container = fixture.nativeElement.querySelector('.iz-tabs-strip');
     expect(container.getAttribute('role')).toBe('tablist');
+  });
+
+  it('defaults to horizontal (underline) orientation', () => {
+    const container = fixture.nativeElement.querySelector('.iz-tabs-strip');
+    expect(container.classList).toContain('iz-tabs-strip--horizontal');
+    expect(container.getAttribute('aria-orientation')).toBe('horizontal');
+  });
+
+  it('applies the vertical orientation when set', () => {
+    fixture.componentRef.setInput('orientation', 'vertical');
+    fixture.detectChanges();
+    const container = fixture.nativeElement.querySelector('.iz-tabs-strip');
+    expect(container.classList).toContain('iz-tabs-strip--vertical');
+    expect(container.getAttribute('aria-orientation')).toBe('vertical');
   });
 });

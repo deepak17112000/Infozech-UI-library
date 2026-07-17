@@ -15,7 +15,7 @@ describe('IzUploadProgressComponent', () => {
     await TestBed.configureTestingModule({ imports: [IzUploadProgressComponent] }).compileComponents();
     fixture = TestBed.createComponent(IzUploadProgressComponent);
     component = fixture.componentInstance;
-    component.files = FILES;
+    fixture.componentRef.setInput('files', FILES);
     fixture.detectChanges();
   });
 

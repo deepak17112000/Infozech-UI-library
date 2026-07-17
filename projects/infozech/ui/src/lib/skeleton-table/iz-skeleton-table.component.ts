@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, Input } from '@angular/core';
+import { ChangeDetectionStrategy, Component, input } from '@angular/core';
 
 @Component({
   selector: 'iz-skeleton-table',
@@ -23,12 +23,13 @@ import { ChangeDetectionStrategy, Component, Input } from '@angular/core';
   styleUrl: './iz-skeleton-table.component.css',
 })
 export class IzSkeletonTableComponent {
-  @Input() rows = 5;
-  @Input() columns = 4;
-  @Input() headerWidths: number[] = [];
+  readonly rows = input(5);
+  readonly columns = input(4);
+  readonly headerWidths = input<number[]>([]);
 
-  protected get rowArray(): number[] { return Array.from({ length: this.rows }, (_, i) => i); }
+  protected get rowArray(): number[] { return Array.from({ length: this.rows() }, (_, i) => i); }
   protected get colArray(): number[] {
-    return this.headerWidths.length ? this.headerWidths : Array.from({ length: this.columns }, () => 80);
+    const headerWidths = this.headerWidths();
+    return headerWidths.length ? headerWidths : Array.from({ length: this.columns() }, () => 80);
   }
 }

@@ -19,9 +19,9 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: var(--iz-spacing-5);
-  height: var(--iz-spacing-5);
-  border: 2px solid var(--iz-border-primary);
+  width: 16px;
+  height: 16px;
+  border: var(--iz-border-width) solid var(--iz-color-grey-300);
   border-radius: var(--iz-radius-xs);
   background-color: var(--iz-bg-primary);
   transition: all var(--iz-transition-fast);

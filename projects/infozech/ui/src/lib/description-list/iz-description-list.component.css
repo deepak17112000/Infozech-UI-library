@@ -4,7 +4,7 @@
   margin: 0;
   padding: 0;
   font-size: var(--iz-font-size-sm);
-  color: var(--iz-color-text-primary);
+  color: var(--iz-text-primary);
 }
 
 /* ── Horizontal layout: label | value side by side in a grid ── */
@@ -32,7 +32,7 @@
 .iz-description-list__label {
   font-size: var(--iz-font-size-xs);
   font-weight: var(--iz-font-weight-medium);
-  color: var(--iz-color-text-secondary);
+  color: var(--iz-text-secondary);
   text-transform: uppercase;
   letter-spacing: var(--iz-letter-spacing-wide, 0.05em);
   margin: 0;
@@ -45,7 +45,7 @@
   gap: var(--iz-spacing-2);
   margin: 0;
   font-weight: var(--iz-font-weight-medium);
-  color: var(--iz-color-text-primary);
+  color: var(--iz-text-primary);
 }
 
 .iz-description-list__value-text {
@@ -62,7 +62,7 @@
   border: none;
   border-radius: var(--iz-radius-sm);
   background: transparent;
-  color: var(--iz-color-text-secondary);
+  color: var(--iz-text-secondary);
   cursor: pointer;
   flex-shrink: 0;
   transition: background var(--iz-duration-fast) var(--iz-easing-default),
@@ -70,8 +70,8 @@
 }
 
 .iz-description-list__copy-btn:hover {
-  background: var(--iz-color-surface-hover);
-  color: var(--iz-color-text-primary);
+  background: var(--iz-bg-secondary);
+  color: var(--iz-text-primary);
 }
 
 .iz-description-list__copy-btn:focus-visible {

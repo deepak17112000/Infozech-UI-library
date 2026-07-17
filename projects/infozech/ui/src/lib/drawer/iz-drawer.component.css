@@ -1,6 +1,6 @@
 .iz-drawer-backdrop {
   position: fixed; inset: 0;
-  background: rgba(0, 0, 0, 0.5);
+  background: var(--iz-bg-overlay);
   z-index: var(--iz-z-modal, 400);
   display: flex;
 }

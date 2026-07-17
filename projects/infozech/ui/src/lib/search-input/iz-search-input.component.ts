@@ -1,47 +1,47 @@
 import {
-  ChangeDetectionStrategy, ChangeDetectorRef, Component, EventEmitter,
-  forwardRef, Input, inject, Output, booleanAttribute,
+  ChangeDetectionStrategy, ChangeDetectorRef, Component,
+  forwardRef, inject,
+  input, model,
+  output
 } from '@angular/core';
 import { NG_VALUE_ACCESSOR, ControlValueAccessor } from '@angular/forms';
+import { IzIconComponent } from '../icon/iz-icon.component';
 
 @Component({
   selector: 'iz-search-input',
   standalone: true,
+  imports: [IzIconComponent],
   changeDetection: ChangeDetectionStrategy.OnPush,
   providers: [{ provide: NG_VALUE_ACCESSOR, useExisting: forwardRef(() => IzSearchInputComponent), multi: true }],
   template: `
-    <div class="iz-search" [class.iz-search--disabled]="disabled" [class]="'iz-search--' + size">
-      <span class="iz-search__icon" aria-hidden="true">
-        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <path d="M7.333 12.667A5.333 5.333 0 1 0 7.333 2a5.333 5.333 0 0 0 0 10.667zM14 14l-2.9-2.9" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
-        </svg>
-      </span>
+    <div class="iz-search" [class.iz-search--disabled]="disabled()" [class]="'iz-search--' + size()">
+      <span class="iz-search__icon" aria-hidden="true"><iz-icon name="search" [size]="16" /></span>
       <input
         class="iz-search__input"
         type="search"
-        [placeholder]="placeholder"
-        [disabled]="disabled"
+        [placeholder]="placeholder()"
+        [disabled]="disabled()"
         [value]="value"
-        [attr.aria-label]="ariaLabel"
+        [attr.aria-label]="ariaLabel()"
         (input)="onInput($event)"
         (search)="onSearch()"
         (keydown.enter)="onSearch()"
         (blur)="onTouched()"
       />
-      @if (value && !disabled) {
-        <button class="iz-search__clear" type="button" aria-label="Clear search" (click)="clear()">✕</button>
+      @if (value && !disabled()) {
+        <button class="iz-search__clear" type="button" aria-label="Clear search" (click)="clear()"><iz-icon name="close" [size]="14" /></button>
       }
     </div>
   `,
   styleUrl: './iz-search-input.component.css',
 })
 export class IzSearchInputComponent implements ControlValueAccessor {
-  @Input() placeholder = 'Search...';
-  @Input() ariaLabel = 'Search';
-  @Input() size: 'sm' | 'md' | 'lg' = 'md';
-  @Input({ transform: booleanAttribute }) disabled = false;
+  readonly placeholder = input('Search...');
+  readonly ariaLabel = input('Search');
+  readonly size = input<'sm' | 'md' | 'lg'>('md');
+  readonly disabled = model(false);
 
-  @Output() readonly search = new EventEmitter<string>();
+  readonly search = output<string>();
 
   protected value = '';
   private readonly cdr = inject(ChangeDetectorRef);
@@ -68,5 +68,5 @@ export class IzSearchInputComponent implements ControlValueAccessor {
   writeValue(v: string): void { this.value = v ?? ''; this.cdr.markForCheck(); }
   registerOnChange(fn: (v: string) => void): void { this.onChange = fn; }
   registerOnTouched(fn: () => void): void { this.onTouched = fn; }
-  setDisabledState(d: boolean): void { this.disabled = d; this.cdr.markForCheck(); }
+  setDisabledState(d: boolean): void { this.disabled.set(d); this.cdr.markForCheck(); }
 }

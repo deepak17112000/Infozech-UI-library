@@ -1,22 +1,27 @@
+/* iz-pagination — Figma node 9009:16897. Tokens only. */
+
 .iz-pagination {
   display: flex;
   align-items: center;
+  justify-content: space-between;
   flex-wrap: wrap;
-  gap: var(--iz-spacing-3);
+  gap: var(--iz-spacing-6);
+  font-family: var(--iz-font-family-sans);
   font-size: var(--iz-font-size-sm);
-  color: var(--iz-text-primary);
+  color: var(--iz-text-secondary);
 }
 
-.iz-pagination__summary {
-  color: var(--iz-text-secondary);
-  white-space: nowrap;
-  font-size: var(--iz-font-size-sm);
+.iz-pagination__left {
+  display: flex;
+  align-items: center;
+  gap: var(--iz-spacing-6);
 }
+.iz-pagination__summary { color: var(--iz-text-secondary); white-space: nowrap; }
 
 .iz-pagination__controls {
   display: flex;
   align-items: center;
-  gap: var(--iz-spacing-1);
+  gap: var(--iz-spacing-2);
 }
 
 .iz-pagination__btn {
@@ -25,95 +30,70 @@
   justify-content: center;
   min-width: 32px;
   height: 32px;
-  padding: 0 var(--iz-spacing-2);
-  border: 1px solid var(--iz-border-primary);
+  padding: 0 var(--iz-spacing-3);
+  border: var(--iz-border-width) solid transparent;   /* number buttons are borderless */
   border-radius: var(--iz-radius-sm);
-  background-color: var(--iz-bg-primary);
-  color: var(--iz-text-primary);
+  background: transparent;
+  color: var(--iz-text-secondary);
+  font-family: var(--iz-font-family-sans);
   font-size: var(--iz-font-size-sm);
+  font-weight: var(--iz-font-weight-medium);
+  font-variant-numeric: tabular-nums;
   cursor: pointer;
-  transition:
-    background-color var(--iz-transition-fast, 150ms ease),
-    border-color var(--iz-transition-fast, 150ms ease),
-    color var(--iz-transition-fast, 150ms ease);
-  user-select: none;
-  line-height: 1;
+  transition: background-color var(--iz-transition-fast), border-color var(--iz-transition-fast), color var(--iz-transition-fast);
 }
-
-.iz-pagination__btn:hover:not(:disabled):not(.iz-pagination__btn--disabled) {
-  background-color: var(--iz-bg-secondary);
-  border-color: var(--iz-brand-primary);
-  color: var(--iz-brand-primary);
-}
-
-.iz-pagination__btn:focus-visible {
-  outline: 2px solid var(--iz-brand-primary);
-  outline-offset: 2px;
-}
-
-.iz-pagination__btn--active {
-  background-color: var(--iz-brand-primary);
-  border-color: var(--iz-brand-primary);
-  color: var(--iz-text-on-brand, #ffffff);
-  font-weight: var(--iz-font-weight-semibold, 600);
-  cursor: default;
-}
-
-.iz-pagination__btn--active:hover {
-  background-color: var(--iz-brand-primary) !important;
-  border-color: var(--iz-brand-primary) !important;
-  color: var(--iz-text-on-brand, #ffffff) !important;
-}
-
+/* prev / next get a visible box */
 .iz-pagination__btn--nav {
-  font-size: var(--iz-font-size-lg);
-  font-weight: var(--iz-font-weight-semibold, 600);
+  border-color: var(--iz-color-grey-300);
+  background: var(--iz-bg-primary);
+  color: var(--iz-text-secondary);
 }
-
-.iz-pagination__btn--disabled,
-.iz-pagination__btn:disabled {
-  opacity: 0.4;
+.iz-pagination__btn:hover:not(.iz-pagination__btn--disabled):not(.iz-pagination__btn--active) {
+  background: var(--iz-bg-secondary);
+  color: var(--iz-text-primary);
+}
+.iz-pagination__btn:focus-visible {
+  outline: var(--iz-focus-ring-width) solid var(--iz-focus-ring-color);
+  outline-offset: 1px;
+}
+/* active page = outlined in brand */
+.iz-pagination__btn--active {
+  border-color: var(--iz-brand-primary);
+  background: var(--iz-bg-primary);
+  color: var(--iz-brand-primary);
+  font-weight: var(--iz-font-weight-semibold);
+}
+.iz-pagination__btn--disabled {
+  opacity: 0.5;
   cursor: not-allowed;
-  pointer-events: none;
 }
 
 .iz-pagination__ellipsis {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  min-width: 32px;
-  height: 32px;
+  min-width: 20px;
   color: var(--iz-text-tertiary);
-  font-size: var(--iz-font-size-sm);
-  user-select: none;
 }
 
 .iz-pagination__page-size {
   display: flex;
   align-items: center;
-  gap: var(--iz-spacing-2);
-  margin-left: auto;
+  gap: var(--iz-spacing-3);
 }
-
-.iz-pagination__page-size-label {
-  color: var(--iz-text-secondary);
-  font-size: var(--iz-font-size-sm);
-  white-space: nowrap;
-}
-
+.iz-pagination__page-size-label { color: var(--iz-text-secondary); white-space: nowrap; }
 .iz-pagination__page-size-select {
-  height: 32px;
-  padding: 0 var(--iz-spacing-2);
-  border: 1px solid var(--iz-border-primary);
+  height: 36px;
+  padding: 0 var(--iz-spacing-5);
+  border: var(--iz-border-width) solid var(--iz-color-grey-300);
   border-radius: var(--iz-radius-sm);
-  background-color: var(--iz-bg-primary);
+  background: var(--iz-bg-primary);
   color: var(--iz-text-primary);
+  font-family: var(--iz-font-family-sans);
   font-size: var(--iz-font-size-sm);
   cursor: pointer;
-  outline: none;
 }
-
 .iz-pagination__page-size-select:focus-visible {
-  outline: 2px solid var(--iz-brand-primary);
-  outline-offset: 2px;
+  outline: var(--iz-focus-ring-width) solid var(--iz-focus-ring-color);
+  outline-offset: 1px;
 }

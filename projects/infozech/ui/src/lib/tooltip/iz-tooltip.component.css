@@ -6,8 +6,8 @@
 /* Bubble base */
 .iz-tooltip__bubble {
   position: absolute;
-  background-color: var(--iz-color-grey-900, #111827);
-  color: #ffffff;
+  background-color: var(--iz-color-grey-900);
+  color: var(--iz-text-on-brand);
   padding: var(--iz-spacing-1-5) var(--iz-spacing-2-5);
   border-radius: var(--iz-radius-sm);
   font-size: var(--iz-font-size-xs);

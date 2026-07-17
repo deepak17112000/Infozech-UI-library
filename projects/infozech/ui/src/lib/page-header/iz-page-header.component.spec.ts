@@ -9,19 +9,19 @@ describe('IzPageHeaderComponent', () => {
     await TestBed.configureTestingModule({ imports: [IzPageHeaderComponent] }).compileComponents();
     fixture = TestBed.createComponent(IzPageHeaderComponent);
     component = fixture.componentInstance;
-    component.title = 'Dashboard';
+    fixture.componentRef.setInput('title', 'Dashboard');
     fixture.detectChanges();
   });
 
   it('should create', () => expect(component).toBeTruthy());
   it('renders title', () => expect(fixture.nativeElement.querySelector('.iz-page-header__title')?.textContent?.trim()).toBe('Dashboard'));
   it('shows back button when backLabel provided', () => {
-    component.backLabel = 'Projects';
+    fixture.componentRef.setInput('backLabel', 'Projects');
     fixture.detectChanges();
     expect(fixture.nativeElement.querySelector('.iz-page-header__back')).toBeTruthy();
   });
   it('emits back on back button click', () => {
-    component.backLabel = 'Projects';
+    fixture.componentRef.setInput('backLabel', 'Projects');
     fixture.detectChanges();
     const spy = jasmine.createSpy();
     component.back.subscribe(spy);

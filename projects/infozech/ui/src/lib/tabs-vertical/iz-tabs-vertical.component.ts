@@ -1,11 +1,11 @@
 import {
   ChangeDetectionStrategy,
   Component,
-  EventEmitter,
-  Input,
-  Output,
+  input,
+  model
 } from '@angular/core';
 import { CommonModule } from '@angular/common';
+import { IzIconComponent, IzIconName } from '../icon/iz-icon.component';
 
 /**
  * Vertical tabs component with left-side indicator.
@@ -20,7 +20,7 @@ import { CommonModule } from '@angular/common';
 export interface IzVerticalTab {
   label: string;
   value: string;
-  icon?: string;
+  icon?: IzIconName;
   badge?: string;
   disabled?: boolean;
 }
@@ -28,27 +28,27 @@ export interface IzVerticalTab {
 @Component({
   selector: 'iz-tabs-vertical',
   standalone: true,
-  imports: [CommonModule],
+  imports: [CommonModule, IzIconComponent],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <div class="iz-tabs-v" role="tablist" aria-orientation="vertical">
-      @for (tab of tabs; track tab.value) {
+      @for (tab of tabs(); track tab.value) {
         <button
           class="iz-tabs-v__tab"
           role="tab"
-          [class.iz-tabs-v__tab--active]="tab.value === value"
+          [class.iz-tabs-v__tab--active]="tab.value === value()"
           [class.iz-tabs-v__tab--disabled]="tab.disabled"
-          [attr.aria-selected]="tab.value === value"
+          [attr.aria-selected]="tab.value === value()"
           [attr.aria-disabled]="tab.disabled || null"
           [disabled]="tab.disabled || null"
-          [tabindex]="tab.value === value ? 0 : -1"
+          [tabindex]="tab.value === value() ? 0 : -1"
           (click)="select(tab)"
           (keydown.enter)="select(tab)"
           (keydown.space)="select(tab)"
         >
           @if (tab.icon) {
             <span class="iz-tabs-v__icon" aria-hidden="true">
-              <i class="iz-icon">{{ tab.icon }}</i>
+              <iz-icon [name]="tab.icon" [size]="16" />
             </span>
           }
           <span class="iz-tabs-v__label">{{ tab.label }}</span>
@@ -63,18 +63,15 @@ export interface IzVerticalTab {
 })
 export class IzTabsVerticalComponent {
   /** Tab definitions. */
-  @Input() tabs: IzVerticalTab[] = [];
+  readonly tabs = input<IzVerticalTab[]>([]);
 
   /** Currently active tab value. */
-  @Input() value = '';
-
-  /** Emits the value of the newly selected tab. */
-  @Output() readonly valueChange = new EventEmitter<string>();
+  readonly value = model('');
+  // valueChange removed — model() auto-emits `valueChange` with the new value.
 
   protected select(tab: IzVerticalTab): void {
-    if (!tab.disabled && tab.value !== this.value) {
-      this.value = tab.value;
-      this.valueChange.emit(tab.value);
+    if (!tab.disabled && tab.value !== this.value()) {
+      this.value.set(tab.value);
     }
   }
 }

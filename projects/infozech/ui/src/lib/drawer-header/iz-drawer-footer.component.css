@@ -1,0 +1,16 @@
+/* iz-drawer-footer — Figma node 9192:388 (sticky footer). Tokens only. */
+
+.iz-drawer-footer {
+  display:         flex;
+  align-items:     center;
+  justify-content: flex-end;
+  gap:             var(--iz-spacing-3);
+  min-height:      56px;
+  padding:         var(--iz-spacing-3) var(--iz-spacing-5);
+  background:      var(--iz-bg-primary);
+  border-top:      1px solid var(--iz-border-secondary);
+  box-sizing:      border-box;
+}
+
+.iz-drawer-footer--start   { justify-content: flex-start; }
+.iz-drawer-footer--between { justify-content: space-between; }

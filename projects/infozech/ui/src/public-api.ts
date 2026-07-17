@@ -1,14 +1,17 @@
 /**
- * @infozech/ui — Public API
+ * @deepak17112000/ui — Public API
  * All exports from this file form the public surface of the library.
  */
 
 /* ── Design Tokens ───────────────────────────────────────────────── */
 export * from './styles/tokens';
 
+/* ── Foundations ─────────────────────────────────────────────────── */
+export * from './lib/icon/iz-icon.component';
+
 /* ── BUTTONS & ACTIONS ───────────────────────────────────────────── */
 export * from './lib/button/iz-button.component';
-export * from './lib/button-group/iz-button-group.component';
+export * from './lib/button-group/iz-button-group.component'; // also exposes the `iz-split-button` alias selector (Figma 9038:22335)
 export * from './lib/link-button/iz-link-button.component';
 
 /* ── FORMS & INPUTS ──────────────────────────────────────────────── */
@@ -28,6 +31,7 @@ export * from './lib/date-picker/iz-date-picker.component';
 export * from './lib/file-upload/iz-file-upload.component';
 export * from './lib/otp-input/iz-otp-input.component';
 export * from './lib/form-layout/iz-form-layout.component';
+export * from './lib/form-layout/iz-form-field.component';
 
 /* ── NAVIGATION ──────────────────────────────────────────────────── */
 export * from './lib/top-nav/iz-top-nav.component';
@@ -96,6 +100,7 @@ export * from './lib/progress-bar/iz-progress-bar.component';
 export * from './lib/step-progress/iz-step-progress.component';
 export * from './lib/drawer/iz-drawer.component';
 export * from './lib/drawer-header/iz-drawer-header.component';
+export * from './lib/drawer-header/iz-drawer-footer.component';
 export * from './lib/upload-progress/iz-upload-progress.component';
 export * from './lib/skeleton-text/iz-skeleton-text.component';
 export * from './lib/skeleton-card/iz-skeleton-card.component';

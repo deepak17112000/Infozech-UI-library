@@ -49,7 +49,7 @@
 
 .iz-notif-panel__mark-all:focus-visible,
 .iz-notif-panel__close:focus-visible {
-  outline: 2px solid var(--iz-brand-primary);
+  outline: var(--iz-focus-ring-width) solid var(--iz-focus-ring-color);
   outline-offset: 2px;
   border-radius: var(--iz-radius-sm);
 }
@@ -88,12 +88,29 @@
 }
 
 .iz-notif--unread {
-  background-color: color-mix(in srgb, var(--iz-brand-primary) 5%, transparent);
+  background-color: var(--iz-color-primary-50);   /* Figma unread #F0F9FF */
 }
 
 .iz-notif--unread:hover {
-  background-color: color-mix(in srgb, var(--iz-brand-primary) 10%, transparent);
+  background-color: var(--iz-color-primary-100);
 }
+
+/* Avatar (Figma 48px) */
+.iz-notif__avatar {
+  display:         inline-flex;
+  align-items:     center;
+  justify-content: center;
+  width:           40px;
+  height:          40px;
+  flex-shrink:     0;
+  border-radius:   var(--iz-radius-full);
+  background:      var(--iz-color-primary-100);
+  color:           var(--iz-brand-primary);
+  font-size:       var(--iz-font-size-sm);
+  font-weight:     var(--iz-font-weight-semibold);
+  overflow:        hidden;
+}
+.iz-notif__avatar-img { width: 100%; height: 100%; object-fit: cover; }
 
 /* Dot indicator */
 .iz-notif__dot {
@@ -110,19 +127,19 @@
 }
 
 .iz-notif--info .iz-notif__dot {
-  background-color: var(--iz-info-500);
+  background-color: var(--iz-color-info-500);
 }
 
 .iz-notif--success .iz-notif__dot {
-  background-color: var(--iz-success-500);
+  background-color: var(--iz-color-success-500);
 }
 
 .iz-notif--warning .iz-notif__dot {
-  background-color: var(--iz-warning-500);
+  background-color: var(--iz-color-warning-500);
 }
 
 .iz-notif--error .iz-notif__dot {
-  background-color: var(--iz-error-500);
+  background-color: var(--iz-color-error-500);
 }
 
 /* Body */

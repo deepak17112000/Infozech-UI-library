@@ -1,6 +1,6 @@
 {
   "name": "@deepak17112000/ui",
-  "version": "1.0.0",
+  "version": "3.0.0",
   "description": "Infozech Design System — Angular 19 component library",
   "keywords": ["angular", "design-system", "infozech", "ui"],
   "author": "Infozech",
@@ -29,13 +29,9 @@
   ],
   "ng-update": {
     "migrations": "./schematics/migrations/migration-collection.json",
-    "packageGroup": ["@infozech/ui"]
+    "packageGroup": ["@deepak17112000/ui"]
   },
   "exports": {
-    ".": {
-      "types":   "./index.d.ts",
-      "default": "./fesm2022/@infozech-ui.mjs"
-    },
     "./styles": "./styles/tokens.css",
     "./styles/tokens": "./styles/tokens.css"
   }

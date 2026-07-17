@@ -1,7 +1,7 @@
 import {
   ChangeDetectionStrategy,
   Component,
-  Input,
+  input
 } from '@angular/core';
 
 /**
@@ -30,16 +30,16 @@ export interface IzTableColumn {
 })
 export class IzFrozenTableComponent {
   /** Column definitions in display order. */
-  @Input() columns: IzTableColumn[] = [];
+  readonly columns = input<IzTableColumn[]>([]);
 
   /** Row data objects keyed by column key. */
-  @Input() rows: Record<string, unknown>[] = [];
+  readonly rows = input<Record<string, unknown>[]>([]);
 
   /** Number of columns from the left to freeze (sticky). */
-  @Input() frozenColumns = 1;
+  readonly frozenColumns = input(1);
 
   protected isFrozen(index: number): boolean {
-    return index < this.frozenColumns;
+    return index < this.frozenColumns();
   }
 
   /** Compute cumulative left offset for each frozen column so they stack correctly. */
@@ -47,7 +47,7 @@ export class IzFrozenTableComponent {
     if (!this.isFrozen(index)) return '';
     let offset = 0;
     for (let i = 0; i < index; i++) {
-      const w = this.columns[i]?.width;
+      const w = this.columns()[i]?.width;
       offset += w ? parseInt(w, 10) : 150;
     }
     return offset + 'px';

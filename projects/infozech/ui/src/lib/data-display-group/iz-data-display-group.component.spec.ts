@@ -4,7 +4,7 @@ import { IzDataDisplayGroupComponent, IzDataItem } from './iz-data-display-group
 const MOCK_ITEMS: IzDataItem[] = [
   { label: 'Name', value: 'Deepak Sethi' },
   { label: 'Role', value: 'Admin', badge: 'Internal' },
-  { label: 'Department', value: 'Engineering', icon: '🏗️' },
+  { label: 'Department', value: 'Engineering', icon: 'settings' },
   { label: 'Status', value: 'Active' },
 ];
 
@@ -19,7 +19,7 @@ describe('IzDataDisplayGroupComponent', () => {
 
     fixture = TestBed.createComponent(IzDataDisplayGroupComponent);
     component = fixture.componentInstance;
-    component.items = MOCK_ITEMS;
+    fixture.componentRef.setInput('items', MOCK_ITEMS);
     fixture.detectChanges();
   });
 
@@ -61,14 +61,14 @@ describe('IzDataDisplayGroupComponent', () => {
   });
 
   it('should apply list layout class when layout is list', () => {
-    component.layout = 'list';
+    fixture.componentRef.setInput('layout', 'list');
     fixture.detectChanges();
     const el: HTMLElement = fixture.nativeElement.querySelector('.iz-ddg');
     expect(el.classList.contains('iz-ddg--list')).toBeTrue();
   });
 
   it('should set --iz-ddg-cols CSS custom property from columns input', () => {
-    component.columns = 3;
+    fixture.componentRef.setInput('columns', 3);
     fixture.detectChanges();
     const el: HTMLElement = fixture.nativeElement.querySelector('.iz-ddg');
     expect(el.style.getPropertyValue('--iz-ddg-cols')).toBe('3');

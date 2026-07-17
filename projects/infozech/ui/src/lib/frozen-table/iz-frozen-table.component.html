@@ -2,7 +2,7 @@
   <table class="iz-frozen-table">
     <thead class="iz-frozen-table__head">
       <tr>
-        @for (col of columns; track col.key; let i = $index) {
+        @for (col of columns(); track col.key; let i = $index) {
           <th
             class="iz-frozen-table__th"
             [class.iz-frozen-col]="isFrozen(i)"
@@ -18,9 +18,9 @@
     </thead>
 
     <tbody class="iz-frozen-table__body">
-      @for (row of rows; track $index) {
+      @for (row of rows(); track $index) {
         <tr class="iz-frozen-table__row">
-          @for (col of columns; track col.key; let i = $index) {
+          @for (col of columns(); track col.key; let i = $index) {
             <td
               class="iz-frozen-table__td"
               [class.iz-frozen-col]="isFrozen(i)"
@@ -33,9 +33,9 @@
         </tr>
       }
 
-      @if (rows.length === 0) {
+      @if (rows().length === 0) {
         <tr>
-          <td class="iz-frozen-table__empty" [attr.colspan]="columns.length">No data</td>
+          <td class="iz-frozen-table__empty" [attr.colspan]="columns().length">No data</td>
         </tr>
       }
     </tbody>

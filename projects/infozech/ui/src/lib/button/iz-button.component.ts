@@ -1,12 +1,13 @@
 import {
   ChangeDetectionStrategy,
   Component,
-  EventEmitter,
-  Input,
-  Output,
   booleanAttribute,
+  computed,
+  input,
+  output,
 } from '@angular/core';
 import { CommonModule } from '@angular/common';
+import { IzIconComponent, IzIconName } from '../icon/iz-icon.component';
 
 /**
  * Button component — primary action trigger.
@@ -28,39 +29,40 @@ export type IzIconPosition   = 'none' | 'leading' | 'trailing' | 'both' | 'only'
 @Component({
   selector: 'iz-button',
   standalone: true,
-  imports: [CommonModule],
+  imports: [CommonModule, IzIconComponent],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <button
-      [class]="hostClasses"
-      [disabled]="disabled || null"
-      [attr.aria-disabled]="disabled"
-      [attr.aria-label]="iconPosition === 'only' ? label : null"
-      [type]="nativeType"
+      [class]="hostClasses()"
+      [disabled]="(disabled() || loading()) || null"
+      [attr.aria-disabled]="disabled()"
+      [attr.aria-busy]="loading()"
+      [attr.aria-label]="iconPosition() === 'only' ? label() : null"
+      [type]="nativeType()"
       (click)="onClick($event)"
     >
-      @if (iconLeading && iconPosition !== 'trailing' && iconPosition !== 'only') {
+      @if (iconLeading() && iconPosition() !== 'trailing' && iconPosition() !== 'only') {
         <span class="iz-btn__icon iz-btn__icon--leading" aria-hidden="true">
           <ng-content select="[izIconLeading]" />
-          @if (!hasLeadingSlot) { <i class="iz-icon">{{ iconLeading }}</i> }
+          <iz-icon [name]="$any(iconLeading())" [size]="iconSize()" />
         </span>
       }
 
-      @if (iconPosition !== 'only') {
-        <span class="iz-btn__label">{{ label }}</span>
+      @if (iconPosition() !== 'only') {
+        <span class="iz-btn__label">{{ label() }}</span>
         <ng-content />
       }
 
-      @if (iconTrailing && iconPosition !== 'leading' && iconPosition !== 'only') {
+      @if (iconTrailing() && iconPosition() !== 'leading' && iconPosition() !== 'only') {
         <span class="iz-btn__icon iz-btn__icon--trailing" aria-hidden="true">
           <ng-content select="[izIconTrailing]" />
-          @if (!hasTrailingSlot) { <i class="iz-icon">{{ iconTrailing }}</i> }
+          <iz-icon [name]="$any(iconTrailing())" [size]="iconSize()" />
         </span>
       }
 
-      @if (iconPosition === 'only' && iconLeading) {
+      @if (iconPosition() === 'only' && iconLeading()) {
         <span class="iz-btn__icon" aria-hidden="true">
-          <i class="iz-icon">{{ iconLeading }}</i>
+          <iz-icon [name]="$any(iconLeading())" [size]="iconSize()" />
         </span>
       }
     </button>
@@ -69,51 +71,57 @@ export type IzIconPosition   = 'none' | 'leading' | 'trailing' | 'both' | 'only'
 })
 export class IzButtonComponent {
   /** Visual style of the button. */
-  @Input() type: IzButtonType = 'primary';
+  readonly type = input<IzButtonType>('primary');
 
   /** Size of the button. */
-  @Input() size: IzButtonSize = 'medium';
+  readonly size = input<IzButtonSize>('medium');
 
   /** Visible label text. Used as aria-label for icon-only buttons. */
-  @Input() label = '';
+  readonly label = input('');
 
-  /** Material icon name shown before the label. */
-  @Input() iconLeading = '';
+  /** Icon (from the bundled iz-icon set) shown before the label. */
+  readonly iconLeading = input<IzIconName | ''>('');
 
-  /** Material icon name shown after the label. */
-  @Input() iconTrailing = '';
+  /** Icon (from the bundled iz-icon set) shown after the label. */
+  readonly iconTrailing = input<IzIconName | ''>('');
 
   /** Controls icon layout. 'only' renders icon with no label text. */
-  @Input() iconPosition: IzIconPosition = 'none';
+  readonly iconPosition = input<IzIconPosition>('none');
 
   /** Disables the button and prevents interaction. */
-  @Input({ transform: booleanAttribute }) disabled = false;
+  readonly disabled = input(false, { transform: booleanAttribute });
 
   /** Whether to show a loading spinner (disables button while true). */
-  @Input({ transform: booleanAttribute }) loading = false;
+  readonly loading = input(false, { transform: booleanAttribute });
 
   /** Native button type attribute. */
-  @Input() nativeType: 'button' | 'submit' | 'reset' = 'button';
+  readonly nativeType = input<'button' | 'submit' | 'reset'>('button');
 
   /** Emits when the button is clicked and not disabled. */
-  @Output() readonly clicked = new EventEmitter<MouseEvent>();
+  readonly clicked = output<MouseEvent>();
 
-  protected hasLeadingSlot  = false;
-  protected hasTrailingSlot = false;
+  /** Icon pixel size derived from button size (matches Figma FA sizing). */
+  protected readonly iconSize = computed(() => {
+    switch (this.size()) {
+      case 'large': return 18;
+      case 'medium': return 16;
+      default: return 14;
+    }
+  });
 
-  protected get hostClasses(): string {
-    return [
+  protected readonly hostClasses = computed(() =>
+    [
       'iz-btn',
-      `iz-btn--${this.type}`,
-      `iz-btn--${this.size}`,
-      this.disabled || this.loading ? 'iz-btn--disabled' : '',
-      this.loading  ? 'iz-btn--loading'  : '',
-      this.iconPosition !== 'none' ? `iz-btn--icon-${this.iconPosition}` : '',
-    ].filter(Boolean).join(' ');
-  }
+      `iz-btn--${this.type()}`,
+      `iz-btn--${this.size()}`,
+      this.disabled() || this.loading() ? 'iz-btn--disabled' : '',
+      this.loading() ? 'iz-btn--loading' : '',
+      this.iconPosition() !== 'none' ? `iz-btn--icon-${this.iconPosition()}` : '',
+    ].filter(Boolean).join(' '),
+  );
 
   protected onClick(event: MouseEvent): void {
-    if (!this.disabled && !this.loading) {
+    if (!this.disabled() && !this.loading()) {
       this.clicked.emit(event);
     }
   }

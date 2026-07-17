@@ -1,16 +1,11 @@
-<span
-  class="iz-tag"
-  [class]="'iz-tag--' + variant + ' iz-tag--' + size"
->
-  <ng-content></ng-content>
-  @if (removable) {
-    <button
-      class="iz-tag__remove"
-      type="button"
-      aria-label="Remove"
-      (click)="removed.emit()"
-    >
-      ✕
+<span [class]="'iz-tag iz-tag--' + variant() + ' iz-tag--' + size()">
+  @if (icon()) {
+    <iz-icon class="iz-tag__icon" [name]="$any(icon())" [size]="size() === 'sm' ? 12 : 14" />
+  }
+  <span class="iz-tag__label"><ng-content></ng-content></span>
+  @if (removable()) {
+    <button class="iz-tag__remove" type="button" aria-label="Remove" (click)="removed.emit()">
+      <iz-icon name="close" [size]="size() === 'sm' ? 12 : 14" />
     </button>
   }
 </span>

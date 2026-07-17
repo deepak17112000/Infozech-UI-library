@@ -1,7 +1,7 @@
 import {
   ChangeDetectionStrategy,
   Component,
-  Input,
+  input
 } from '@angular/core';
 
 /**
@@ -30,16 +30,16 @@ export interface IzTableColumn {
 })
 export class IzVirtualTableComponent {
   /** Column definitions. */
-  @Input() columns: IzTableColumn[] = [];
+  readonly columns = input<IzTableColumn[]>([]);
 
   /** Full dataset — only the visible slice is rendered to the DOM. */
-  @Input() rows: Record<string, unknown>[] = [];
+  readonly rows = input<Record<string, unknown>[]>([]);
 
   /** Fixed height in pixels for each data row. */
-  @Input() rowHeight = 40;
+  readonly rowHeight = input(40);
 
   /** Number of rows simultaneously visible in the viewport. */
-  @Input() visibleRows = 10;
+  readonly visibleRows = input(10);
 
   protected scrollTop = 0;
 
@@ -48,26 +48,26 @@ export class IzVirtualTableComponent {
   }
 
   get startIndex(): number {
-    return Math.floor(this.scrollTop / this.rowHeight);
+    return Math.floor(this.scrollTop / this.rowHeight());
   }
 
   get endIndex(): number {
-    return Math.min(this.rows.length, this.startIndex + this.visibleRows + 1);
+    return Math.min(this.rows().length, this.startIndex + this.visibleRows() + 1);
   }
 
   get visibleData(): Record<string, unknown>[] {
-    return this.rows.slice(this.startIndex, this.endIndex);
+    return this.rows().slice(this.startIndex, this.endIndex);
   }
 
   get totalHeight(): string {
-    return this.rows.length * this.rowHeight + 'px';
+    return this.rows().length * this.rowHeight() + 'px';
   }
 
   get offsetTop(): string {
-    return this.startIndex * this.rowHeight + 'px';
+    return this.startIndex * this.rowHeight() + 'px';
   }
 
   get viewportHeight(): string {
-    return this.visibleRows * this.rowHeight + 'px';
+    return this.visibleRows() * this.rowHeight() + 'px';
   }
 }

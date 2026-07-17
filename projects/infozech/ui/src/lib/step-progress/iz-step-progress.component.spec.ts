@@ -9,8 +9,8 @@ describe('IzStepProgressComponent', () => {
     await TestBed.configureTestingModule({ imports: [IzStepProgressComponent] }).compileComponents();
     fixture = TestBed.createComponent(IzStepProgressComponent);
     component = fixture.componentInstance;
-    component.currentStep = 2;
-    component.totalSteps = 4;
+    fixture.componentRef.setInput('currentStep', 2);
+    fixture.componentRef.setInput('totalSteps', 4);
     fixture.detectChanges();
   });
 

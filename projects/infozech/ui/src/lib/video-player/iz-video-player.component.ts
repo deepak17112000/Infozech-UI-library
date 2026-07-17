@@ -1,10 +1,9 @@
 import {
   ChangeDetectionStrategy,
   Component,
-  Input,
-  Output,
-  EventEmitter,
   booleanAttribute,
+  input,
+  output
 } from '@angular/core';
 import { CommonModule } from '@angular/common';
 
@@ -26,12 +25,12 @@ import { CommonModule } from '@angular/common';
     <div class="iz-video-player">
       <video
         class="iz-video-player__video"
-        [src]="src || null"
-        [poster]="poster || null"
-        [controls]="controls || null"
-        [autoplay]="autoplay || null"
-        [muted]="muted || null"
-        [loop]="loop || null"
+        [src]="src() || null"
+        [poster]="poster() || null"
+        [controls]="controls() || null"
+        [autoplay]="autoplay() || null"
+        [muted]="muted() || null"
+        [loop]="loop() || null"
         (play)="videoPlay.emit()"
         (pause)="videoPause.emit()"
         (ended)="videoEnded.emit()"
@@ -47,32 +46,32 @@ import { CommonModule } from '@angular/common';
 })
 export class IzVideoPlayerComponent {
   /** URL of the video source. */
-  @Input() src = '';
+  readonly src = input('');
 
   /** URL of the poster image shown before playback begins. */
-  @Input() poster = '';
+  readonly poster = input('');
 
   /** Whether to show native browser video controls. */
-  @Input({ transform: booleanAttribute }) controls = true;
+  readonly controls = input(true, { transform: booleanAttribute });
 
   /** Whether the video starts playing automatically. */
-  @Input({ transform: booleanAttribute }) autoplay = false;
+  readonly autoplay = input(false, { transform: booleanAttribute });
 
   /** Whether the video is muted (required for autoplay in most browsers). */
-  @Input({ transform: booleanAttribute }) muted = false;
+  readonly muted = input(false, { transform: booleanAttribute });
 
   /** Whether the video loops after reaching the end. */
-  @Input({ transform: booleanAttribute }) loop = false;
+  readonly loop = input(false, { transform: booleanAttribute });
 
   /** Emits when the video starts playing. */
-  @Output() readonly videoPlay = new EventEmitter<void>();
+  readonly videoPlay = output<void>();
 
   /** Emits when the video is paused. */
-  @Output() readonly videoPause = new EventEmitter<void>();
+  readonly videoPause = output<void>();
 
   /** Emits when the video playback ends. */
-  @Output() readonly videoEnded = new EventEmitter<void>();
+  readonly videoEnded = output<void>();
 
   /** Emits when the video encounters a load or playback error. */
-  @Output() readonly videoError = new EventEmitter<void>();
+  readonly videoError = output<void>();
 }

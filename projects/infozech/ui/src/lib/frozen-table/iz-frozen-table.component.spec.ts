@@ -25,9 +25,9 @@ describe('IzFrozenTableComponent', () => {
 
     fixture = TestBed.createComponent(IzFrozenTableComponent);
     component = fixture.componentInstance;
-    component.columns = COLUMNS;
-    component.rows = ROWS;
-    component.frozenColumns = 1;
+    fixture.componentRef.setInput('columns', COLUMNS);
+    fixture.componentRef.setInput('rows', ROWS);
+    fixture.componentRef.setInput('frozenColumns', 1);
     fixture.detectChanges();
   });
 
@@ -48,7 +48,7 @@ describe('IzFrozenTableComponent', () => {
   });
 
   it('should freeze two columns when frozenColumns=2', () => {
-    component.frozenColumns = 2;
+    fixture.componentRef.setInput('frozenColumns', 2);
     fixture.detectChanges();
 
     const ths = fixture.nativeElement.querySelectorAll('.iz-frozen-table__th') as NodeListOf<HTMLElement>;
@@ -69,7 +69,7 @@ describe('IzFrozenTableComponent', () => {
   });
 
   it('should show empty state when rows is empty', () => {
-    component.rows = [];
+    fixture.componentRef.setInput('rows', []);
     fixture.detectChanges();
 
     const empty = fixture.nativeElement.querySelector('.iz-frozen-table__empty');
@@ -77,14 +77,14 @@ describe('IzFrozenTableComponent', () => {
   });
 
   it('should return correct stickyLeft offset for column index 0', () => {
-    const offset = component['stickyLeft'](0);
+    const offset = (component as any).stickyLeft(0);
     expect(offset).toBe('0px');
   });
 
   it('should return correct stickyLeft offset for column index 1 with frozenColumns=2', () => {
-    component.frozenColumns = 2;
+    fixture.componentRef.setInput('frozenColumns', 2);
     fixture.detectChanges();
-    const offset = component['stickyLeft'](1);
+    const offset = (component as any).stickyLeft(1);
     expect(offset).toBe('80px'); // width of column 0
   });
 });

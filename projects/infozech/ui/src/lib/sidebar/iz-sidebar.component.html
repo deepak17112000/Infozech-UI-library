@@ -1,0 +1,30 @@
+<aside class="iz-sidebar" aria-label="Sidebar navigation">
+  <div class="iz-sidebar__logo">
+    <ng-content select="[sidebarLogo]"></ng-content>
+  </div>
+
+  <nav class="iz-sidebar__nav">
+    @for (item of items(); track item.id) {
+      <button
+        type="button"
+        class="iz-sidebar__item"
+        [class.iz-sidebar__item--active]="item.id === activeId()"
+        [attr.aria-current]="item.id === activeId() ? 'page' : null"
+        (click)="select(item)"
+      >
+        <span class="iz-sidebar__item-icon">
+          <iz-icon [name]="item.icon" [size]="22" />
+          @if (item.badge !== undefined) {
+            <span class="iz-sidebar__item-badge">{{ item.badge }}</span>
+          }
+        </span>
+        <span class="iz-sidebar__item-label">{{ item.label }}</span>
+      </button>
+    }
+    <ng-content></ng-content>
+  </nav>
+
+  <div class="iz-sidebar__footer">
+    <ng-content select="[sidebarFooter]"></ng-content>
+  </div>
+</aside>

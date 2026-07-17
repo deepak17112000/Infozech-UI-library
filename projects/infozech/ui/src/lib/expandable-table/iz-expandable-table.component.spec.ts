@@ -22,8 +22,8 @@ describe('IzExpandableTableComponent', () => {
 
     fixture = TestBed.createComponent(IzExpandableTableComponent);
     component = fixture.componentInstance;
-    component.columns = COLUMNS;
-    component.rows = ROWS;
+    fixture.componentRef.setInput('columns', COLUMNS);
+    fixture.componentRef.setInput('rows', ROWS);
     fixture.detectChanges();
   });
 
@@ -56,7 +56,7 @@ describe('IzExpandableTableComponent', () => {
     fixture.detectChanges();
 
     const content = fixture.nativeElement.querySelector('.iz-exp-row__content') as HTMLElement;
-    expect(content.textContent.trim()).toBe('Lead admin since 2020');
+    expect(content!.textContent!.trim()).toBe('Lead admin since 2020');
   });
 
   it('should collapse row when toggled a second time', () => {
@@ -89,7 +89,7 @@ describe('IzExpandableTableComponent', () => {
   });
 
   it('should show fallback "Row details" when details key is absent', () => {
-    component.rows = [{ id: 3, name: 'Carol', role: 'Viewer' }];
+    fixture.componentRef.setInput('rows', [{ id: 3, name: 'Carol', role: 'Viewer' }]);
     fixture.detectChanges();
 
     const btn = fixture.nativeElement.querySelector('.iz-exp-table__toggle-btn') as HTMLElement;
@@ -97,6 +97,6 @@ describe('IzExpandableTableComponent', () => {
     fixture.detectChanges();
 
     const content = fixture.nativeElement.querySelector('.iz-exp-row__content') as HTMLElement;
-    expect(content.textContent.trim()).toBe('Row details');
+    expect(content!.textContent!.trim()).toBe('Row details');
   });
 });

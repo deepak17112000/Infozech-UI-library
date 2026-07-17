@@ -1,14 +1,14 @@
 <dl
   class="iz-ddg"
-  [class]="'iz-ddg--' + layout"
-  [style.--iz-ddg-cols]="columns"
+  [class]="'iz-ddg--' + layout()"
+  [style.--iz-ddg-cols]="columns()"
 >
-  @for (item of items; track item.label) {
+  @for (item of items(); track item.label) {
     <div class="iz-ddg__item">
       <dt class="iz-ddg__label">{{ item.label }}</dt>
       <dd class="iz-ddg__value">
         @if (item.icon) {
-          <span class="iz-ddg__icon" aria-hidden="true">{{ item.icon }}</span>
+          <span class="iz-ddg__icon" aria-hidden="true"><iz-icon [name]="item.icon" [size]="16" /></span>
         }
         {{ item.value }}
         @if (item.badge) {

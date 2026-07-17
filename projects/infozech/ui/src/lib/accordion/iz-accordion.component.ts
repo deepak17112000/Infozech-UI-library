@@ -1,10 +1,11 @@
 import {
   ChangeDetectionStrategy,
   Component,
-  Input,
   booleanAttribute,
+  input
 } from '@angular/core';
 import { CommonModule } from '@angular/common';
+import { IzIconComponent } from '../icon/iz-icon.component';
 
 export interface IzAccordionItem {
   id: string;
@@ -25,7 +26,7 @@ export interface IzAccordionItem {
 @Component({
   selector: 'iz-accordion',
   standalone: true,
-  imports: [CommonModule],
+  imports: [CommonModule, IzIconComponent],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './iz-accordion.component.html',
   styleUrls: ['./iz-accordion.component.css'],
@@ -34,12 +35,12 @@ export class IzAccordionComponent {
   /**
    * Array of accordion items to render.
    */
-  @Input() items: IzAccordionItem[] = [];
+  readonly items = input<IzAccordionItem[]>([]);
 
   /**
    * When true, multiple panels can be open simultaneously.
    */
-  @Input({ transform: booleanAttribute }) allowMultiple: boolean = false;
+  readonly allowMultiple = input<boolean, unknown>(false, { transform: booleanAttribute });
 
   openIds: Set<string> = new Set();
 
@@ -47,7 +48,7 @@ export class IzAccordionComponent {
     if (this.openIds.has(id)) {
       this.openIds.delete(id);
     } else {
-      if (!this.allowMultiple) {
+      if (!this.allowMultiple()) {
         this.openIds.clear();
       }
       this.openIds.add(id);

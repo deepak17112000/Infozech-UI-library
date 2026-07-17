@@ -15,7 +15,7 @@ describe('IzTextInputComponent', () => {
   it('should create', () => expect(component).toBeTruthy());
 
   it('renders label when provided', () => {
-    component.label = 'Email';
+    fixture.componentRef.setInput('label', 'Email');
     fixture.detectChanges();
     expect(fixture.nativeElement.querySelector('.iz-field__label')?.textContent).toContain('Email');
   });
@@ -30,14 +30,14 @@ describe('IzTextInputComponent', () => {
   });
 
   it('applies error state class', () => {
-    component.state = 'error';
+    fixture.componentRef.setInput('state', 'error');
     fixture.detectChanges();
     expect(fixture.nativeElement.querySelector('.iz-field--error')).toBeTruthy();
   });
 
   it('shows error message when state is error', () => {
-    component.state = 'error';
-    component.errorMessage = 'Required field';
+    fixture.componentRef.setInput('state', 'error');
+    fixture.componentRef.setInput('errorMessage', 'Required field');
     fixture.detectChanges();
     expect(fixture.nativeElement.querySelector('.iz-field__hint--error')?.textContent).toContain('Required field');
   });

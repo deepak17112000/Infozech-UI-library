@@ -1,3 +1,4 @@
+import { ChangeDetectionStrategy } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { IzPaginatedTableComponent, IzTableColumn } from './iz-paginated-table.component';
 
@@ -17,13 +18,15 @@ describe('IzPaginatedTableComponent', () => {
   beforeEach(async () => {
     await TestBed.configureTestingModule({
       imports: [IzPaginatedTableComponent],
-    }).compileComponents();
+    })
+      .overrideComponent(IzPaginatedTableComponent, { set: { changeDetection: ChangeDetectionStrategy.Default } })
+      .compileComponents();
 
     fixture = TestBed.createComponent(IzPaginatedTableComponent);
     component = fixture.componentInstance;
-    component.columns = COLUMNS;
-    component.rows = makeRows(15);
-    component.pageSize = 5;
+    fixture.componentRef.setInput('columns', COLUMNS);
+    fixture.componentRef.setInput('rows', makeRows(15));
+    fixture.componentRef.setInput('pageSize', 5);
     fixture.detectChanges();
   });
 
@@ -74,7 +77,7 @@ describe('IzPaginatedTableComponent', () => {
 
   it('should show Page 1 of 3 info text', () => {
     const info = fixture.nativeElement.querySelector('.iz-pag-table__info') as HTMLElement;
-    expect(info.textContent.trim()).toBe('Page 1 of 3');
+    expect(info!.textContent!.trim()).toBe('Page 1 of 3');
   });
 
   it('should show pagedRows for page 3 (last page may have fewer rows)', () => {
@@ -86,7 +89,7 @@ describe('IzPaginatedTableComponent', () => {
   });
 
   it('should handle totalPages of 1 when rows < pageSize', () => {
-    component.rows = makeRows(3);
+    fixture.componentRef.setInput('rows', makeRows(3));
     fixture.detectChanges();
 
     expect(component.totalPages).toBe(1);

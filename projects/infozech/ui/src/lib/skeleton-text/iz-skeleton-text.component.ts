@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, Input } from '@angular/core';
+import { ChangeDetectionStrategy, Component, input } from '@angular/core';
 
 @Component({
   selector: 'iz-skeleton-text',
@@ -9,8 +9,8 @@ import { ChangeDetectionStrategy, Component, Input } from '@angular/core';
       @for (line of lines; track $index; let last = $last) {
         <div
           class="iz-skeleton-text__line"
-          [style.width]="last && lastLineWidth !== '100%' ? lastLineWidth : '100%'"
-          [style.height]="lineHeight"
+          [style.width]="last && lastLineWidth() !== '100%' ? lastLineWidth() : '100%'"
+          [style.height]="lineHeight()"
         ></div>
       }
     </div>
@@ -18,11 +18,11 @@ import { ChangeDetectionStrategy, Component, Input } from '@angular/core';
   styleUrl: './iz-skeleton-text.component.css',
 })
 export class IzSkeletonTextComponent {
-  @Input() lineCount = 3;
-  @Input() lineHeight = '14px';
-  @Input() lastLineWidth = '70%';
+  readonly lineCount = input(3);
+  readonly lineHeight = input('14px');
+  readonly lastLineWidth = input('70%');
 
   protected get lines(): number[] {
-    return Array.from({ length: this.lineCount }, (_, i) => i);
+    return Array.from({ length: this.lineCount() }, (_, i) => i);
   }
 }

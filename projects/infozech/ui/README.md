@@ -1,63 +1,181 @@
-# Ui
+# @deepak17112000/ui
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 19.2.0.
+Infozech Design System — a production-ready **Angular 19** standalone component
+library. Every component is `standalone: true`, uses the Angular signal inputs/outputs
+API (`input()` / `output()` / `model()`), Angular 19 control flow (`@if` / `@for`),
+and is styled exclusively with CSS custom-property design tokens (light + dark mode).
 
-## Code scaffolding
+> Design source of truth: [Infozech Design System (Figma)](https://www.figma.com/design/4Fh4reuBwTB73eoF9p5ZOP/Infozech-Design-System--Copy-)
 
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
+---
 
-```bash
-ng generate component component-name
+## Requirements (peer dependencies)
+
+This library does **not** bundle Angular — your app provides it:
+
+| Peer dependency | Version |
+|-----------------|---------|
+| `@angular/core` | `^19.0.0` |
+| `@angular/common` | `^19.0.0` |
+| `@angular/forms` | `^19.0.0` |
+| `@angular/cdk` | `^19.0.0` |
+
+---
+
+## Installation
+
+The package is published to **GitHub Packages** under the `@deepak17112000` scope.
+
+### Option A — GitHub Packages registry (recommended)
+
+Add an `.npmrc` to the consuming project so the scope resolves to GitHub Packages:
+
+```
+@deepak17112000:registry=https://npm.pkg.github.com
+//npm.pkg.github.com/:_authToken=${GITHUB_TOKEN}
 ```
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
+Then install — **pin to a version (safe)**:
 
 ```bash
-ng generate --help
+npm install @deepak17112000/ui@1.0.0
 ```
 
-## Building
-
-To build the library, run:
+…or track the latest published release:
 
 ```bash
-ng build ui
+npm install @deepak17112000/ui
 ```
 
-This command will compile your project, and the build artifacts will be placed in the `dist/` directory.
+### Option B — install straight from Git
 
-### Publishing the Library
-
-Once the project is built, you can publish your library by following these steps:
-
-1. Navigate to the `dist` directory:
-   ```bash
-   cd dist/ui
-   ```
-
-2. Run the `npm publish` command to publish your library to the npm registry:
-   ```bash
-   npm publish
-   ```
-
-## Running unit tests
-
-To execute unit tests with the [Karma](https://karma-runner.github.io) test runner, use the following command:
+Pin to a tag (safe):
 
 ```bash
-ng test
+npm install git+https://github.com/deepak17112000/Infozech-UI-library.git#v1.0.0
 ```
 
-## Running end-to-end tests
-
-For end-to-end (e2e) testing, run:
+Always latest `main`:
 
 ```bash
-ng e2e
+npm install git+https://github.com/deepak17112000/Infozech-UI-library.git
 ```
 
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
+---
 
-## Additional Resources
+## Register the design tokens (styles)
 
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+The tokens stylesheet defines every CSS custom property the components consume.
+Add it once, globally, in `angular.json`:
+
+```jsonc
+"styles": [
+  "node_modules/@deepak17112000/ui/styles/tokens.css",
+  "src/styles.css"
+]
+```
+
+It is also exposed via the package `exports` map, so in a global SCSS/CSS you can:
+
+```css
+@import '@deepak17112000/ui/styles';
+```
+
+### Dark mode
+
+Tokens ship with a built-in dark theme. Toggle it by setting `data-theme` (or the
+`.iz-dark` class) on a wrapping element — typically `<html>`:
+
+```html
+<html data-theme="dark">
+```
+
+Override any token in your own global stylesheet to re-brand:
+
+```css
+:root {
+  --iz-brand-primary: #1a73e8;
+  --iz-font-family-sans: 'Your Font', sans-serif;
+}
+```
+
+---
+
+## Usage
+
+Components are standalone — import the ones you use directly into a standalone
+component (tree-shakeable; importing one component does not pull in the rest):
+
+```ts
+import { Component } from '@angular/core';
+import { IzButtonComponent } from '@deepak17112000/ui';
+
+@Component({
+  selector: 'app-demo',
+  standalone: true,
+  imports: [IzButtonComponent],
+  template: `
+    <iz-button type="primary" size="medium" label="Save changes"
+               (clicked)="onSave()" />
+    <iz-button type="secondary" [loading]="saving()" label="Refresh" />
+  `,
+})
+export class DemoComponent {
+  saving = signal(false);
+  onSave() { /* … */ }
+}
+```
+
+Two-way bindable components use the `model()` API, so both forms work:
+
+```html
+<!-- banana-in-a-box -->
+<iz-toggle [(checked)]="enabled" />
+<!-- or input + output -->
+<iz-tabs [value]="active" (valueChange)="active = $event" />
+```
+
+Form controls implement `ControlValueAccessor`, so they work with template-driven
+and reactive forms:
+
+```html
+<iz-text-input formControlName="email" label="Email" placeholder="you@infozech.com" />
+```
+
+---
+
+## Upgrading
+
+```bash
+# Check the version you have installed
+cat node_modules/@deepak17112000/ui/package.json | grep '"version"'
+
+# Review CHANGELOG.md before upgrading, then:
+npm install @deepak17112000/ui@<new-version>     # registry
+# or
+npm install git+https://github.com/deepak17112000/Infozech-UI-library.git#v<new-version>
+```
+
+A pinned version is locked by `package-lock.json` — `npm install` will **not** move
+you off it until you explicitly change the version. See
+[`MIGRATION.md`](../../MIGRATION.md) for breaking-change guidance and the
+`ng update @deepak17112000/ui` schematic.
+
+---
+
+## Version compatibility
+
+| `@deepak17112000/ui` | Angular | Node | Branch | Status |
+|----------------------|---------|------|--------|--------|
+| `1.x` | 19.x | 18+ | `v19.x` | Active |
+| `2.x` | 20.x | 20+ | `v20.x` | Future |
+| `3.x` | 21.x | 20+ | `v21.x` | Future |
+
+---
+
+## Local development
+
+```bash
+ng build @infozech/ui      # build the library (output: dist/infozech/ui)
+ng test @infozech/ui       # run unit tests (Karma/Jasmine)
+```

@@ -1,6 +1,8 @@
 import {
-  ChangeDetectionStrategy, ChangeDetectorRef, Component, EventEmitter,
-  HostListener, Input, Output, inject, booleanAttribute,
+  ChangeDetectionStrategy, ChangeDetectorRef, Component,
+  HostListener, inject, booleanAttribute,
+  input,
+  output
 } from '@angular/core';
 
 @Component({
@@ -8,7 +10,7 @@ import {
   standalone: true,
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <div class="iz-splitter" [class]="'iz-splitter--' + orientation">
+    <div class="iz-splitter" [class]="'iz-splitter--' + orientation()">
       <div class="iz-splitter__pane iz-splitter__pane--primary" [style.flexBasis]="primarySize">
         <ng-content select="[izPrimary]"></ng-content>
       </div>
@@ -16,7 +18,7 @@ import {
         class="iz-splitter__divider"
         [attr.aria-label]="'Resize panes'"
         role="separator"
-        [attr.aria-orientation]="orientation"
+        [attr.aria-orientation]="orientation()"
         tabindex="0"
         (mousedown)="startDrag($event)"
         (keydown.arrowLeft)="adjustSize(-10)"
@@ -34,13 +36,13 @@ import {
   styleUrl: './iz-splitter.component.css',
 })
 export class IzSplitterComponent {
-  @Input() orientation: 'horizontal' | 'vertical' = 'horizontal';
-  @Input() initialSize = 50;
-  @Input() minSize = 15;
-  @Input() maxSize = 85;
-  @Input({ transform: booleanAttribute }) disabled = false;
+  readonly orientation = input<'horizontal' | 'vertical'>('horizontal');
+  readonly initialSize = input(50);
+  readonly minSize = input(15);
+  readonly maxSize = input(85);
+  readonly disabled = input(false, { transform: booleanAttribute });
 
-  @Output() readonly sizeChange = new EventEmitter<number>();
+  readonly sizeChange = output<number>();
 
   protected primarySize = '50%';
   private isDragging = false;
@@ -50,11 +52,11 @@ export class IzSplitterComponent {
   private readonly cdr = inject(ChangeDetectorRef);
 
   protected startDrag(event: MouseEvent): void {
-    if (this.disabled) return;
+    if (this.disabled()) return;
     this.isDragging = true;
-    this.startPos = this.orientation === 'horizontal' ? event.clientX : event.clientY;
+    this.startPos = this.orientation() === 'horizontal' ? event.clientX : event.clientY;
     const rect = (event.currentTarget as HTMLElement).closest('.iz-splitter')?.getBoundingClientRect();
-    this.containerSize = rect ? (this.orientation === 'horizontal' ? rect.width : rect.height) : 500;
+    this.containerSize = rect ? (this.orientation() === 'horizontal' ? rect.width : rect.height) : 500;
     this.startSize = parseFloat(this.primarySize);
     event.preventDefault();
   }
@@ -62,9 +64,9 @@ export class IzSplitterComponent {
   @HostListener('document:mousemove', ['$event'])
   protected onMouseMove(event: MouseEvent): void {
     if (!this.isDragging) return;
-    const current = this.orientation === 'horizontal' ? event.clientX : event.clientY;
+    const current = this.orientation() === 'horizontal' ? event.clientX : event.clientY;
     const delta = ((current - this.startPos) / this.containerSize) * 100;
-    const clamped = Math.max(this.minSize, Math.min(this.maxSize, this.startSize + delta));
+    const clamped = Math.max(this.minSize(), Math.min(this.maxSize(), this.startSize + delta));
     this.primarySize = clamped + '%';
     this.sizeChange.emit(clamped);
     this.cdr.markForCheck();
@@ -75,7 +77,7 @@ export class IzSplitterComponent {
 
   protected adjustSize(delta: number): void {
     const current = parseFloat(this.primarySize);
-    const next = Math.max(this.minSize, Math.min(this.maxSize, current + delta));
+    const next = Math.max(this.minSize(), Math.min(this.maxSize(), current + delta));
     this.primarySize = next + '%';
     this.sizeChange.emit(next);
     this.cdr.markForCheck();

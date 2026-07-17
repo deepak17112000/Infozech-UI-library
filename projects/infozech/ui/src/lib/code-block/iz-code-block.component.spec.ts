@@ -12,8 +12,8 @@ describe('IzCodeBlockComponent', () => {
 
     fixture = TestBed.createComponent(IzCodeBlockComponent);
     component = fixture.componentInstance;
-    component.code = 'const x = 1;\nconst y = 2;';
-    component.language = 'typescript';
+    fixture.componentRef.setInput('code', 'const x = 1;\nconst y = 2;');
+    fixture.componentRef.setInput('language', 'typescript');
     fixture.detectChanges();
   });
 
@@ -39,7 +39,7 @@ describe('IzCodeBlockComponent', () => {
   });
 
   it('should hide line numbers when showLineNumbers is false', () => {
-    component.showLineNumbers = false;
+    fixture.componentRef.setInput('showLineNumbers', false);
     fixture.detectChanges();
     const gutter = fixture.nativeElement.querySelector('.iz-code-block__gutter');
     expect(gutter).toBeNull();
@@ -51,7 +51,7 @@ describe('IzCodeBlockComponent', () => {
   });
 
   it('should hide the copy button when showCopy is false', () => {
-    component.showCopy = false;
+    fixture.componentRef.setInput('showCopy', false);
     fixture.detectChanges();
     const btn = fixture.nativeElement.querySelector('.iz-code-block__copy-btn');
     expect(btn).toBeNull();
@@ -70,7 +70,7 @@ describe('IzCodeBlockComponent', () => {
   });
 
   it('should apply dark theme class', () => {
-    component.theme = 'dark';
+    fixture.componentRef.setInput('theme', 'dark');
     fixture.detectChanges();
     const host = fixture.nativeElement.querySelector('.iz-code-block--dark');
     expect(host).toBeTruthy();

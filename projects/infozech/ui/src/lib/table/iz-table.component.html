@@ -1,5 +1,5 @@
 <div class="iz-table-wrap">
-  @if (loading) {
+  @if (loading()) {
     <div class="iz-table-loading" role="status" aria-live="polite">
       <span class="iz-table-loading__spinner" aria-hidden="true"></span>
       <span>Loading&hellip;</span>
@@ -8,18 +8,18 @@
 
   <table
     class="iz-table"
-    [class.iz-table--striped]="striped"
-    [class.iz-table--hoverable]="hoverable"
-    [class.iz-table--bordered]="bordered"
-    [attr.aria-busy]="loading || null"
+    [class.iz-table--striped]="striped()"
+    [class.iz-table--hoverable]="hoverable()"
+    [class.iz-table--bordered]="bordered()"
+    [attr.aria-busy]="loading() || null"
   >
-    @if (caption) {
-      <caption class="iz-table__caption">{{ caption }}</caption>
+    @if (caption()) {
+      <caption class="iz-table__caption">{{ caption() }}</caption>
     }
 
     <thead class="iz-table__head">
       <tr>
-        @for (col of columns; track col.key) {
+        @for (col of columns(); track col.key) {
           <th
             class="iz-table__th"
             scope="col"
@@ -29,9 +29,11 @@
             [attr.aria-sort]="sortable(col)"
             (click)="col.sortable && onSort(col)"
           >
-            {{ col.label }}
+            <span class="iz-table__th-label">{{ col.label }}</span>
             @if (col.sortable) {
-              <span class="iz-table__sort-icon" aria-hidden="true">{{ sortIcon(col.key) }}</span>
+              <span class="iz-table__sort-icon" [class.iz-table__sort-icon--active]="isSorted(col.key)" aria-hidden="true">
+                <iz-icon [name]="sortIconName(col.key)" [size]="14" />
+              </span>
             }
           </th>
         }
@@ -39,13 +41,13 @@
     </thead>
 
     <tbody class="iz-table__body">
-      @for (row of rows; track $index) {
+      @for (row of rows(); track $index) {
         <tr
           class="iz-table__row"
           (click)="rowClick.emit(row)"
           role="row"
         >
-          @for (col of columns; track col.key) {
+          @for (col of columns(); track col.key) {
             <td class="iz-table__td" [style.textAlign]="col.align || 'left'">
               {{ row[col.key] }}
             </td>
@@ -53,9 +55,9 @@
         </tr>
       }
 
-      @if (rows.length === 0 && !loading) {
+      @if (rows().length === 0 && !loading()) {
         <tr>
-          <td class="iz-table__empty" [attr.colspan]="columns.length">No data</td>
+          <td class="iz-table__empty" [attr.colspan]="columns().length">No data</td>
         </tr>
       }
     </tbody>

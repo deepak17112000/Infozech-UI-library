@@ -15,12 +15,12 @@ describe('IzStickyHeaderComponent', () => {
   it('should create', () => expect(component).toBeTruthy());
   it('has shadow by default', () => expect(fixture.nativeElement.querySelector('.iz-sticky-header--shadow')).toBeTruthy());
   it('applies bordered class', () => {
-    component.bordered = true;
+    fixture.componentRef.setInput('bordered', true);
     fixture.detectChanges();
     expect(fixture.nativeElement.querySelector('.iz-sticky-header--bordered')).toBeTruthy();
   });
   it('applies offsetTop style', () => {
-    component.offsetTop = '60px';
+    fixture.componentRef.setInput('offsetTop', '60px');
     fixture.detectChanges();
     expect(fixture.nativeElement.querySelector('.iz-sticky-header').style.top).toBe('60px');
   });

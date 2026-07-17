@@ -1,9 +1,10 @@
+import { ChangeDetectionStrategy } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { IzContextMenuComponent, IzContextMenuItem } from './iz-context-menu.component';
 
 const MOCK_ITEMS: IzContextMenuItem[] = [
   { label: 'Copy', icon: 'copy', shortcut: 'Ctrl+C', fn: jasmine.createSpy('copyFn') },
-  { label: 'Paste', icon: 'paste', shortcut: 'Ctrl+V', fn: jasmine.createSpy('pasteFn') },
+  { label: 'Paste', icon: 'edit', shortcut: 'Ctrl+V', fn: jasmine.createSpy('pasteFn') },
   { label: 'Delete', divider: true, fn: jasmine.createSpy('deleteFn') },
   { label: 'Rename (Disabled)', disabled: true, fn: jasmine.createSpy('renameFn') },
 ];
@@ -16,11 +17,13 @@ describe('IzContextMenuComponent', () => {
   beforeEach(async () => {
     await TestBed.configureTestingModule({
       imports: [IzContextMenuComponent],
-    }).compileComponents();
+    })
+      .overrideComponent(IzContextMenuComponent, { set: { changeDetection: ChangeDetectionStrategy.Default } })
+      .compileComponents();
 
     fixture = TestBed.createComponent(IzContextMenuComponent);
     component = fixture.componentInstance;
-    component.items = MOCK_ITEMS;
+    fixture.componentRef.setInput('items', MOCK_ITEMS);
     fixture.detectChanges();
     nativeEl = fixture.nativeElement;
   });

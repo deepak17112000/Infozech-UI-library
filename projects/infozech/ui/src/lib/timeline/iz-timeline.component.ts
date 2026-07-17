@@ -1,9 +1,10 @@
 import {
   ChangeDetectionStrategy,
   Component,
-  Input,
+  input
 } from '@angular/core';
 import { CommonModule } from '@angular/common';
+import { IzIconComponent, IzIconName } from '../icon/iz-icon.component';
 
 /**
  * Timeline component — chronological event display with connecting lines.
@@ -21,23 +22,23 @@ export interface TimelineItem {
   label: string;
   description?: string;
   date?: string;
-  icon?: string;
+  icon?: IzIconName;
   status: TimelineStatus;
 }
 
 @Component({
   selector: 'iz-timeline',
   standalone: true,
-  imports: [CommonModule],
+  imports: [CommonModule, IzIconComponent],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <div
       class="iz-timeline"
-      [class.iz-timeline--vertical]="orientation === 'vertical'"
-      [class.iz-timeline--horizontal]="orientation === 'horizontal'"
+      [class.iz-timeline--vertical]="orientation() === 'vertical'"
+      [class.iz-timeline--horizontal]="orientation() === 'horizontal'"
       [attr.aria-label]="'Timeline'"
     >
-      @for (item of items; track item.label + $index; let last = $last) {
+      @for (item of items(); track item.label + $index; let last = $last) {
         <div
           class="iz-timeline__item"
           [class.iz-timeline__item--pending]="item.status === 'pending'"
@@ -49,15 +50,11 @@ export interface TimelineItem {
           <div class="iz-timeline__marker-col">
             <div class="iz-timeline__dot" [attr.aria-label]="item.status">
               @if (item.icon) {
-                <span class="iz-timeline__dot-icon" aria-hidden="true">{{ item.icon }}</span>
+                <span class="iz-timeline__dot-icon" aria-hidden="true"><iz-icon [name]="item.icon" [size]="12" /></span>
               } @else if (item.status === 'completed') {
-                <svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true">
-                  <path d="M2 6L5 9L10 3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
-                </svg>
+                <iz-icon name="check" [size]="12" />
               } @else if (item.status === 'error') {
-                <svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true">
-                  <path d="M6 3V6.5M6 8.5V9" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
-                </svg>
+                <iz-icon name="close" [size]="12" />
               }
             </div>
             @if (!last) {
@@ -84,8 +81,8 @@ export interface TimelineItem {
 })
 export class IzTimelineComponent {
   /** Timeline items to render. */
-  @Input() items: TimelineItem[] = [];
+  readonly items = input<TimelineItem[]>([]);
 
   /** Layout direction. */
-  @Input() orientation: TimelineOrientation = 'vertical';
+  readonly orientation = input<TimelineOrientation>('vertical');
 }

@@ -31,7 +31,7 @@ describe('IzTreeViewComponent', () => {
 
     fixture = TestBed.createComponent(IzTreeViewComponent);
     component = fixture.componentInstance;
-    component.nodes = MOCK_TREE;
+    fixture.componentRef.setInput('nodes', MOCK_TREE);
     fixture.detectChanges();
   });
 
@@ -66,21 +66,21 @@ describe('IzTreeViewComponent', () => {
   });
 
   it('should show children when parent is expanded', () => {
-    component.expandedIds = ['root1'];
+    fixture.componentRef.setInput('expandedIds', ['root1']);
     fixture.detectChanges();
     const children = fixture.nativeElement.querySelectorAll('.iz-tree__children');
     expect(children.length).toBeGreaterThan(0);
   });
 
   it('should apply selected class to the selected node', () => {
-    component.selectedId = 'leaf1';
+    fixture.componentRef.setInput('selectedId', 'leaf1');
     fixture.detectChanges();
     const selectedRows = fixture.nativeElement.querySelectorAll('.iz-tree__row--selected');
     expect(selectedRows.length).toBe(1);
   });
 
   it('should mark disabled nodes with disabled class', () => {
-    component.expandedIds = ['root1'];
+    fixture.componentRef.setInput('expandedIds', ['root1']);
     fixture.detectChanges();
     const disabledItems = fixture.nativeElement.querySelectorAll('.iz-tree__item--disabled');
     expect(disabledItems.length).toBe(1);
@@ -89,7 +89,7 @@ describe('IzTreeViewComponent', () => {
   it('should not emit selectedChange for disabled node', () => {
     const spy = jasmine.createSpy('selectedChange');
     component.selectedChange.subscribe(spy);
-    component.expandedIds = ['root1'];
+    fixture.componentRef.setInput('expandedIds', ['root1']);
     fixture.detectChanges();
 
     const disabledRows: NodeListOf<HTMLElement> = fixture.nativeElement.querySelectorAll('.iz-tree__row--disabled');
@@ -100,7 +100,7 @@ describe('IzTreeViewComponent', () => {
   });
 
   it('should rotate chevron for expanded nodes', () => {
-    component.expandedIds = ['root1'];
+    fixture.componentRef.setInput('expandedIds', ['root1']);
     fixture.detectChanges();
     const openChevron = fixture.nativeElement.querySelector('.iz-tree__chevron--open');
     expect(openChevron).toBeTruthy();

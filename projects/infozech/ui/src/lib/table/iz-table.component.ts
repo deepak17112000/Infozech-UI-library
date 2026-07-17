@@ -1,11 +1,11 @@
 import {
   ChangeDetectionStrategy,
   Component,
-  EventEmitter,
-  Input,
-  Output,
   booleanAttribute,
+  input,
+  output
 } from '@angular/core';
+import { IzIconComponent, IzIconName } from '../icon/iz-icon.component';
 
 /**
  * Table component — full-featured data table with sorting, striped rows, bordered variant, and empty/loading states.
@@ -33,37 +33,38 @@ export interface IzSortState {
 @Component({
   selector: 'iz-table',
   standalone: true,
+  imports: [IzIconComponent],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './iz-table.component.html',
   styleUrl: './iz-table.component.css',
 })
 export class IzTableComponent {
   /** Column definitions including labels, keys, optional sort and width. */
-  @Input() columns: IzTableColumn[] = [];
+  readonly columns = input<IzTableColumn[]>([]);
 
   /** Array of row data objects keyed by column key. */
-  @Input() rows: Record<string, unknown>[] = [];
+  readonly rows = input<Record<string, unknown>[]>([]);
 
   /** Displays a loading overlay when true. */
-  @Input({ transform: booleanAttribute }) loading = false;
+  readonly loading = input(false, { transform: booleanAttribute });
 
   /** Applies alternating row background colours. */
-  @Input({ transform: booleanAttribute }) striped = false;
+  readonly striped = input(false, { transform: booleanAttribute });
 
   /** Highlights rows on hover. */
-  @Input({ transform: booleanAttribute }) hoverable = true;
+  readonly hoverable = input(true, { transform: booleanAttribute });
 
   /** Draws borders around all cells. */
-  @Input({ transform: booleanAttribute }) bordered = false;
+  readonly bordered = input(false, { transform: booleanAttribute });
 
   /** Accessible caption rendered above the table. */
-  @Input() caption = '';
+  readonly caption = input('');
 
   /** Emits the new sort state when a sortable column header is clicked. */
-  @Output() readonly sortChange = new EventEmitter<IzSortState>();
+  readonly sortChange = output<IzSortState>();
 
   /** Emits the full row object when a data row is clicked. */
-  @Output() readonly rowClick = new EventEmitter<Record<string, unknown>>();
+  readonly rowClick = output<Record<string, unknown>>();
 
   protected sortState: IzSortState | null = null;
 
@@ -86,8 +87,12 @@ export class IzTableComponent {
     return this.sortState.direction === 'asc' ? 'ascending' : 'descending';
   }
 
-  protected sortIcon(key: string): string {
-    if (!this.sortState || this.sortState.key !== key) return '↕';
-    return this.sortState.direction === 'asc' ? '↑' : '↓';
+  protected sortIconName(key: string): IzIconName {
+    if (!this.sortState || this.sortState.key !== key) return 'chevron-down';
+    return this.sortState.direction === 'asc' ? 'chevron-up' : 'chevron-down';
+  }
+
+  protected isSorted(key: string): boolean {
+    return !!this.sortState && this.sortState.key === key;
   }
 }

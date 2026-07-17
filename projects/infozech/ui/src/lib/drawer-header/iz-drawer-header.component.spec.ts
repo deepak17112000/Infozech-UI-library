@@ -9,7 +9,7 @@ describe('IzDrawerHeaderComponent', () => {
     await TestBed.configureTestingModule({ imports: [IzDrawerHeaderComponent] }).compileComponents();
     fixture = TestBed.createComponent(IzDrawerHeaderComponent);
     component = fixture.componentInstance;
-    component.title = 'Edit User';
+    fixture.componentRef.setInput('title', 'Edit User');
     fixture.detectChanges();
   });
 
@@ -22,12 +22,12 @@ describe('IzDrawerHeaderComponent', () => {
     expect(spy).toHaveBeenCalled();
   });
   it('shows back button when backLabel provided', () => {
-    component.backLabel = 'Users';
+    fixture.componentRef.setInput('backLabel', 'Users');
     fixture.detectChanges();
     expect(fixture.nativeElement.querySelector('.iz-drawer-header__back')).toBeTruthy();
   });
   it('emits back on back button click', () => {
-    component.backLabel = 'Users';
+    fixture.componentRef.setInput('backLabel', 'Users');
     fixture.detectChanges();
     const spy = jasmine.createSpy();
     component.back.subscribe(spy);

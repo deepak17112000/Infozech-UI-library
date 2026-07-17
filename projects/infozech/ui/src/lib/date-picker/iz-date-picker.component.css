@@ -1,4 +1,10 @@
-/* iz-date-picker — all values from design tokens only */
+/* iz-date-picker — all values from design tokens only.
+   Figma node 9009:16876: 256px panel, 40px header, 28px day rows, primary Done footer. */
+
+:host {
+  position: relative;
+  display:  block;
+}
 
 .iz-date-picker__label {
   display:       block;
@@ -15,19 +21,24 @@
   position:        relative;
   display:         flex;
   align-items:     center;
+  height:          40px;
   border:          1px solid var(--iz-border-primary);
   border-radius:   var(--iz-radius-sm);
   background:      var(--iz-bg-primary);
+  cursor:          pointer;
   transition:      border-color var(--iz-transition-fast),
                    box-shadow   var(--iz-transition-fast);
 }
 
-.iz-date-picker__control:focus-within:not(.iz-date-picker__control--disabled) {
+.iz-date-picker__control:focus-within:not(.iz-date-picker__control--disabled),
+.iz-date-picker__control:focus-visible:not(.iz-date-picker__control--disabled),
+.iz-date-picker__control--open:not(.iz-date-picker__control--disabled) {
   border-color: var(--iz-border-brand);
   box-shadow:   0 0 0 var(--iz-focus-ring-width) var(--iz-focus-ring-color);
+  outline:      none;
 }
 
-.iz-date-picker__control:hover:not(.iz-date-picker__control--disabled):not(.iz-date-picker__control--error):not(:focus-within) {
+.iz-date-picker__control:hover:not(.iz-date-picker__control--disabled):not(.iz-date-picker__control--error):not(.iz-date-picker__control--open) {
   border-color: var(--iz-border-strong);
 }
 
@@ -35,7 +46,8 @@
   border-color: var(--iz-border-error);
 }
 
-.iz-date-picker__control--error:focus-within {
+.iz-date-picker__control--error:focus-within,
+.iz-date-picker__control--error.iz-date-picker__control--open {
   box-shadow: 0 0 0 var(--iz-focus-ring-width) var(--iz-state-error-border);
 }
 
@@ -44,10 +56,25 @@
   cursor:     not-allowed;
 }
 
-/* ── Native input ───────────────────────────── */
+/* ── Selected value / native input ──────────── */
+.iz-date-picker__value {
+  flex:        1;
+  padding:     0 var(--iz-spacing-4);
+  font-family: var(--iz-font-family-sans);
+  font-size:   var(--iz-font-size-sm);
+  color:       var(--iz-text-primary);
+  white-space: nowrap;
+  overflow:    hidden;
+  text-overflow: ellipsis;
+}
+
+.iz-date-picker__value--placeholder {
+  color: var(--iz-text-tertiary);
+}
+
 .iz-date-picker__input {
   flex:        1;
-  height:      40px;
+  height:      100%;
   padding:     0 var(--iz-spacing-4);
   border:      none;
   background:  transparent;
@@ -58,36 +85,167 @@
   min-width:   0;
 }
 
-.iz-date-picker__input::placeholder {
-  color: var(--iz-text-tertiary);
-}
+.iz-date-picker__input::placeholder { color: var(--iz-text-tertiary); }
+.iz-date-picker__input:disabled { color: var(--iz-text-disabled); cursor: not-allowed; }
+.iz-date-picker__input::-webkit-calendar-picker-indicator { opacity: 0; width: 0; }
 
-.iz-date-picker__input:disabled {
-  color:  var(--iz-text-disabled);
-  cursor: not-allowed;
-}
-
-/* Remove the native calendar picker icon in WebKit */
-.iz-date-picker__input::-webkit-calendar-picker-indicator {
-  opacity: 0;
-  width:   0;
-  height:  0;
-  padding: 0;
-}
-
-/* ── Icon ───────────────────────────────────── */
+/* ── Trigger icon ───────────────────────────── */
 .iz-date-picker__icon {
   display:     inline-flex;
   align-items: center;
   padding:     0 var(--iz-spacing-3);
   color:       var(--iz-text-secondary);
-  font-size:   var(--iz-font-size-md);
-  pointer-events: none;
   flex-shrink: 0;
 }
 
-.iz-date-picker__control--disabled .iz-date-picker__icon {
-  color: var(--iz-text-disabled);
+.iz-date-picker__control--disabled .iz-date-picker__icon { color: var(--iz-text-disabled); }
+
+/* ── Calendar panel ─────────────────────────── */
+.iz-date-picker__panel {
+  position:      absolute;
+  z-index:       var(--iz-z-popover);
+  margin-top:    var(--iz-spacing-1);
+  width:         256px;
+  padding:       var(--iz-spacing-2);
+  background:    var(--iz-bg-primary);
+  border:        1px solid var(--iz-border-primary);
+  border-radius: var(--iz-radius-md);
+  box-shadow:    var(--iz-shadow-lg);
+}
+
+/* Header: « ‹ Month Year › » */
+.iz-date-picker__header {
+  display:         flex;
+  align-items:     center;
+  height:          40px;
+  padding:         0 var(--iz-spacing-1);
+}
+
+.iz-date-picker__title {
+  flex:        1;
+  text-align:  center;
+  font-family: var(--iz-font-family-sans);
+  font-size:   var(--iz-font-size-sm);
+  font-weight: var(--iz-font-weight-semibold);
+  color:       var(--iz-text-primary);
+}
+
+.iz-date-picker__nav {
+  display:         inline-flex;
+  align-items:     center;
+  justify-content: center;
+  width:           28px;
+  height:          28px;
+  border:          none;
+  border-radius:   var(--iz-radius-sm);
+  background:      transparent;
+  color:           var(--iz-text-secondary);
+  cursor:          pointer;
+  transition:      background var(--iz-transition-fast), color var(--iz-transition-fast);
+}
+
+.iz-date-picker__nav:hover { background: var(--iz-bg-secondary); color: var(--iz-text-primary); }
+.iz-date-picker__nav:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 var(--iz-focus-ring-width) var(--iz-focus-ring-color);
+}
+
+/* Weekday header row */
+.iz-date-picker__weekdays {
+  display:               grid;
+  grid-template-columns: repeat(7, 1fr);
+}
+
+.iz-date-picker__weekday {
+  display:         flex;
+  align-items:     center;
+  justify-content: center;
+  height:          28px;
+  font-family:     var(--iz-font-family-sans);
+  font-size:       var(--iz-font-size-xs);
+  font-weight:     var(--iz-font-weight-medium);
+  color:           var(--iz-text-tertiary);
+}
+
+/* Day grid */
+.iz-date-picker__grid {
+  display:               grid;
+  grid-template-columns: repeat(7, 1fr);
+}
+
+.iz-date-picker__day {
+  display:         flex;
+  align-items:     center;
+  justify-content: center;
+  height:          28px;
+  margin:          var(--iz-spacing-0-5) auto;
+  width:           28px;
+  border:          none;
+  border-radius:   var(--iz-radius-sm);
+  background:      transparent;
+  font-family:     var(--iz-font-family-sans);
+  font-size:       var(--iz-font-size-sm);
+  color:           var(--iz-text-primary);
+  cursor:          pointer;
+  transition:      background var(--iz-transition-fast), color var(--iz-transition-fast);
+}
+
+.iz-date-picker__day:hover:not(:disabled):not(.iz-date-picker__day--selected) {
+  background: var(--iz-bg-secondary);
+}
+
+.iz-date-picker__day:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 var(--iz-focus-ring-width) var(--iz-focus-ring-color);
+}
+
+.iz-date-picker__day--other { color: var(--iz-text-tertiary); }
+
+.iz-date-picker__day--today:not(.iz-date-picker__day--selected) {
+  font-weight: var(--iz-font-weight-semibold);
+  color:       var(--iz-brand-primary);
+}
+
+.iz-date-picker__day--selected {
+  background:  var(--iz-brand-primary);
+  color:       var(--iz-text-on-brand);
+  font-weight: var(--iz-font-weight-medium);
+}
+
+.iz-date-picker__day:disabled {
+  color:  var(--iz-text-disabled);
+  cursor: not-allowed;
+}
+
+/* Footer: primary Done button, right-aligned */
+.iz-date-picker__footer {
+  display:         flex;
+  justify-content: flex-end;
+  height:          48px;
+  align-items:     center;
+  padding:         0 var(--iz-spacing-1);
+  border-top:      1px solid var(--iz-border-secondary);
+  margin-top:      var(--iz-spacing-1);
+}
+
+.iz-date-picker__done {
+  height:        32px;
+  padding:       0 var(--iz-spacing-4);
+  border:        none;
+  border-radius: var(--iz-radius-sm);
+  background:    var(--iz-brand-primary);
+  color:         var(--iz-text-on-brand);
+  font-family:   var(--iz-font-family-sans);
+  font-size:     var(--iz-font-size-sm);
+  font-weight:   var(--iz-font-weight-medium);
+  cursor:        pointer;
+  transition:    background var(--iz-transition-fast);
+}
+
+.iz-date-picker__done:hover { background: var(--iz-brand-primary-hover); }
+.iz-date-picker__done:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 var(--iz-focus-ring-width) var(--iz-focus-ring-color);
 }
 
 /* ── Hint & error text ──────────────────────── */
@@ -107,9 +265,4 @@
   font-family: var(--iz-font-family-sans);
   font-size:   var(--iz-font-size-xs);
   color:       var(--iz-state-error-text);
-}
-
-.iz-date-picker__error-icon {
-  font-size: var(--iz-font-size-sm);
-  color:     var(--iz-state-error-icon);
 }

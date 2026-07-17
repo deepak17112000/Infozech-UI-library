@@ -2,14 +2,14 @@ import {
   ChangeDetectionStrategy,
   ChangeDetectorRef,
   Component,
-  EventEmitter,
-  Input,
-  OnChanges,
-  Output,
-  SimpleChanges,
+  effect,
   inject,
+  input,
+  model,
+  output
 } from '@angular/core';
 import { CommonModule } from '@angular/common';
+import { IzIconComponent } from '../icon/iz-icon.component';
 
 /**
  * Calendar component — month/week/day grid with event highlighting.
@@ -47,24 +47,20 @@ const HOURS = Array.from({ length: 24 }, (_, i) => i);
 @Component({
   selector: 'iz-calendar',
   standalone: true,
-  imports: [CommonModule],
+  imports: [CommonModule, IzIconComponent],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <div class="iz-calendar" [class]="'iz-calendar--' + mode" role="application" [attr.aria-label]="'Calendar'">
+    <div class="iz-calendar" [class]="'iz-calendar--' + mode()" role="application" [attr.aria-label]="'Calendar'">
 
       <!-- Header -->
       <div class="iz-calendar__header">
         <div class="iz-calendar__nav">
           <button class="iz-calendar__nav-btn" type="button" aria-label="Previous" (click)="navigatePrev()">
-            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-              <path d="M10 4L6 8L10 12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
-            </svg>
+            <iz-icon name="chevron-left" [size]="16" />
           </button>
           <span class="iz-calendar__title">{{ headerTitle }}</span>
           <button class="iz-calendar__nav-btn" type="button" aria-label="Next" (click)="navigateNext()">
-            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-              <path d="M6 4L10 8L6 12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
-            </svg>
+            <iz-icon name="chevron-right" [size]="16" />
           </button>
         </div>
 
@@ -72,7 +68,7 @@ const HOURS = Array.from({ length: 24 }, (_, i) => i);
           @for (m of modes; track m) {
             <button
               class="iz-calendar__mode-btn"
-              [class.iz-calendar__mode-btn--active]="mode === m"
+              [class.iz-calendar__mode-btn--active]="mode() === m"
               type="button"
               (click)="setMode(m)"
             >{{ m | titlecase }}</button>
@@ -81,7 +77,7 @@ const HOURS = Array.from({ length: 24 }, (_, i) => i);
       </div>
 
       <!-- Month view -->
-      @if (mode === 'month') {
+      @if (mode() === 'month') {
         <div class="iz-calendar__grid">
           @for (day of weekDays; track day) {
             <div class="iz-calendar__weekday" aria-hidden="true">{{ day }}</div>
@@ -118,7 +114,7 @@ const HOURS = Array.from({ length: 24 }, (_, i) => i);
       }
 
       <!-- Week view -->
-      @if (mode === 'week') {
+      @if (mode() === 'week') {
         <div class="iz-calendar__week-grid">
           <div class="iz-calendar__week-header">
             <div class="iz-calendar__time-gutter"></div>
@@ -163,7 +159,7 @@ const HOURS = Array.from({ length: 24 }, (_, i) => i);
       }
 
       <!-- Day view -->
-      @if (mode === 'day') {
+      @if (mode() === 'day') {
         <div class="iz-calendar__day-view">
           @for (hour of hours; track hour) {
             <div class="iz-calendar__day-row">
@@ -184,29 +180,32 @@ const HOURS = Array.from({ length: 24 }, (_, i) => i);
   `,
   styleUrl: './iz-calendar.component.css',
 })
-export class IzCalendarComponent implements OnChanges {
+export class IzCalendarComponent {
   private readonly cdr = inject(ChangeDetectorRef);
 
   /** Currently selected date. */
-  @Input() value: Date | null = null;
+  readonly value = model<Date | null>(null);
 
   /** View mode. */
-  @Input() mode: CalendarMode = 'month';
+  readonly mode = model<CalendarMode>('month');
 
   /** Events to display on the calendar. */
-  @Input() events: CalendarEvent[] = [];
+  readonly events = input<CalendarEvent[]>([]);
 
   /** Minimum selectable date. */
-  @Input() min: Date | null = null;
+  readonly min = input<Date | null>(null);
 
   /** Maximum selectable date. */
-  @Input() max: Date | null = null;
+  readonly max = input<Date | null>(null);
 
   /** Emits when a date cell is selected. */
-  @Output() readonly dateSelect = new EventEmitter<Date>();
+  readonly dateSelect = output<Date>();
 
   /** Emits when a date range is selected (reserved for future range mode). */
-  @Output() readonly rangeSelect = new EventEmitter<{ start: Date; end: Date }>();
+  readonly rangeSelect = output<{
+    start: Date;
+    end: Date;
+}>();
 
   protected readonly weekDays = WEEK_DAYS;
   protected readonly monthNames = MONTH_NAMES;
@@ -217,11 +216,31 @@ export class IzCalendarComponent implements OnChanges {
   protected monthCells: CalendarDay[] = [];
   protected weekCells: CalendarDay[] = [];
 
+  /**
+   * Rebuild the day grids whenever a relevant input changes. Signal inputs do
+   * not trigger `ngOnChanges`, so this effect replaces that lifecycle hook and
+   * also performs the initial build.
+   */
+  private readonly _buildCellsEffect = effect(() => {
+    const value = this.value();
+    // Track the inputs that affect cell rendering.
+    this.events();
+    this.min();
+    this.max();
+    this.mode();
+    if (value) {
+      this.viewDate = new Date(value);
+    }
+    this.buildCells();
+    this.cdr.markForCheck();
+  });
+
   protected get headerTitle(): string {
-    if (this.mode === 'month') {
+    const mode = this.mode();
+    if (mode === 'month') {
       return `${MONTH_NAMES[this.viewDate.getMonth()]} ${this.viewDate.getFullYear()}`;
     }
-    if (this.mode === 'week') {
+    if (mode === 'week') {
       const start = this.getWeekStart(this.viewDate);
       const end = new Date(start);
       end.setDate(end.getDate() + 6);
@@ -230,23 +249,17 @@ export class IzCalendarComponent implements OnChanges {
     return this.viewDate.toDateString();
   }
 
-  ngOnChanges(changes: SimpleChanges): void {
-    if (changes['value'] && this.value) {
-      this.viewDate = new Date(this.value);
-    }
-    this.buildCells();
-  }
-
   protected setMode(m: CalendarMode): void {
-    this.mode = m;
+    this.mode.set(m);
     this.buildCells();
     this.cdr.markForCheck();
   }
 
   protected navigatePrev(): void {
-    if (this.mode === 'month') {
+    const mode = this.mode();
+    if (mode === 'month') {
       this.viewDate = new Date(this.viewDate.getFullYear(), this.viewDate.getMonth() - 1, 1);
-    } else if (this.mode === 'week') {
+    } else if (mode === 'week') {
       const d = new Date(this.viewDate);
       d.setDate(d.getDate() - 7);
       this.viewDate = d;
@@ -260,9 +273,10 @@ export class IzCalendarComponent implements OnChanges {
   }
 
   protected navigateNext(): void {
-    if (this.mode === 'month') {
+    const mode = this.mode();
+    if (mode === 'month') {
       this.viewDate = new Date(this.viewDate.getFullYear(), this.viewDate.getMonth() + 1, 1);
-    } else if (this.mode === 'week') {
+    } else if (mode === 'week') {
       const d = new Date(this.viewDate);
       d.setDate(d.getDate() + 7);
       this.viewDate = d;
@@ -277,18 +291,18 @@ export class IzCalendarComponent implements OnChanges {
 
   protected selectDate(date: Date): void {
     if (this.isDateDisabled(date)) return;
-    this.value = date;
+    this.value.set(date);
     this.buildCells();
     this.dateSelect.emit(new Date(date));
     this.cdr.markForCheck();
   }
 
   protected getEventsForDate(date: Date): CalendarEvent[] {
-    return this.events.filter((ev) => this.isSameDay(ev.date, date));
+    return this.events().filter((ev) => this.isSameDay(ev.date, date));
   }
 
   protected getEventsForHour(date: Date, hour: number): CalendarEvent[] {
-    return this.events.filter(
+    return this.events().filter(
       (ev) => this.isSameDay(ev.date, date) && ev.date.getHours() === hour,
     );
   }
@@ -346,19 +360,22 @@ export class IzCalendarComponent implements OnChanges {
   }
 
   private makeCell(date: Date, isCurrentMonth: boolean, today: Date): CalendarDay {
+    const value = this.value();
     return {
       date,
       isCurrentMonth,
       isToday: this.isSameDay(date, today),
-      isSelected: this.value ? this.isSameDay(date, this.value) : false,
+      isSelected: value ? this.isSameDay(date, value) : false,
       isDisabled: this.isDateDisabled(date),
       events: this.getEventsForDate(date),
     };
   }
 
   private isDateDisabled(date: Date): boolean {
-    if (this.min && date < this.startOfDay(this.min)) return true;
-    if (this.max && date > this.startOfDay(this.max)) return true;
+    const min = this.min();
+    if (min && date < this.startOfDay(min)) return true;
+    const max = this.max();
+    if (max && date > this.startOfDay(max)) return true;
     return false;
   }
 

@@ -1,12 +1,12 @@
 import {
   ChangeDetectionStrategy,
   Component,
-  Input,
-  Output,
-  EventEmitter,
   booleanAttribute,
+  input,
+  output
 } from '@angular/core';
 import { CommonModule } from '@angular/common';
+import { IzIconComponent } from '../icon/iz-icon.component';
 
 /**
  * CodeBlock component — displays formatted code with optional line numbers and copy button.
@@ -23,13 +23,13 @@ export type IzCodeBlockTheme = 'light' | 'dark';
 @Component({
   selector: 'iz-code-block',
   standalone: true,
-  imports: [CommonModule],
+  imports: [CommonModule, IzIconComponent],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <div [class]="hostClasses">
       <div class="iz-code-block__header">
-        <span class="iz-code-block__language">{{ language }}</span>
-        @if (showCopy) {
+        <span class="iz-code-block__language">{{ language() }}</span>
+        @if (showCopy()) {
           <button
             class="iz-code-block__copy-btn"
             type="button"
@@ -37,10 +37,10 @@ export type IzCodeBlockTheme = 'light' | 'dark';
             (click)="onCopy()"
           >
             @if (copied) {
-              <span class="iz-code-block__copy-icon" aria-hidden="true">✓</span>
+              <span class="iz-code-block__copy-icon" aria-hidden="true"><iz-icon name="check" [size]="14" /></span>
               <span>Copied</span>
             } @else {
-              <span class="iz-code-block__copy-icon" aria-hidden="true">⎘</span>
+              <span class="iz-code-block__copy-icon" aria-hidden="true"><iz-icon name="copy" [size]="14" /></span>
               <span>Copy</span>
             }
           </button>
@@ -48,14 +48,14 @@ export type IzCodeBlockTheme = 'light' | 'dark';
       </div>
 
       <div class="iz-code-block__body">
-        @if (showLineNumbers) {
+        @if (showLineNumbers()) {
           <div class="iz-code-block__gutter" aria-hidden="true">
             @for (line of lines; track $index) {
               <span class="iz-code-block__line-num">{{ $index + 1 }}</span>
             }
           </div>
         }
-        <pre class="iz-code-block__pre"><code class="iz-code-block__code">{{ code }}</code></pre>
+        <pre class="iz-code-block__pre"><code class="iz-code-block__code">{{ code() }}</code></pre>
       </div>
     </div>
   `,
@@ -63,43 +63,43 @@ export type IzCodeBlockTheme = 'light' | 'dark';
 })
 export class IzCodeBlockComponent {
   /** Source code string to display. */
-  @Input() code = '';
+  readonly code = input('');
 
   /** Language label shown in the header (display only, no syntax highlighting). */
-  @Input() language = 'plaintext';
+  readonly language = input('plaintext');
 
   /** Whether to show the copy-to-clipboard button. */
-  @Input({ transform: booleanAttribute }) showCopy = true;
+  readonly showCopy = input(true, { transform: booleanAttribute });
 
   /** Whether to display line numbers in the gutter. */
-  @Input({ transform: booleanAttribute }) showLineNumbers = true;
+  readonly showLineNumbers = input(true, { transform: booleanAttribute });
 
   /** Visual theme of the code block. */
-  @Input() theme: IzCodeBlockTheme = 'light';
+  readonly theme = input<IzCodeBlockTheme>('light');
 
   /** Emits the code string when the copy button is clicked. */
-  @Output() readonly codeCopied = new EventEmitter<string>();
+  readonly codeCopied = output<string>();
 
   protected copied = false;
   private copyTimer: ReturnType<typeof setTimeout> | null = null;
 
   protected get lines(): string[] {
-    return this.code.split('\n');
+    return this.code().split('\n');
   }
 
   protected get hostClasses(): string {
-    return ['iz-code-block', `iz-code-block--${this.theme}`].join(' ');
+    return ['iz-code-block', `iz-code-block--${this.theme()}`].join(' ');
   }
 
   protected onCopy(): void {
     if (navigator.clipboard) {
-      navigator.clipboard.writeText(this.code).then(() => {
+      navigator.clipboard.writeText(this.code()).then(() => {
         this.triggerCopiedFeedback();
       });
     } else {
       this.triggerCopiedFeedback();
     }
-    this.codeCopied.emit(this.code);
+    this.codeCopied.emit(this.code());
   }
 
   private triggerCopiedFeedback(): void {

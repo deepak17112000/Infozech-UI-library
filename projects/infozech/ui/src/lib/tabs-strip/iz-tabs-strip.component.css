@@ -1,105 +1,123 @@
-/* iz-tabs-strip — all values from design tokens only */
+/* iz-tabs-strip — Figma node 9065:3053. Underline horizontal strip + vertical side tabs. Tokens only. */
 
 .iz-tabs-strip {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--iz-spacing-1);
-  padding: var(--iz-spacing-1);
-  background-color: var(--iz-bg-secondary);
-  border-radius: var(--iz-radius-lg);
+  display:     flex;
   font-family: var(--iz-font-family-sans);
-  overflow-x: auto;
-  -webkit-overflow-scrolling: touch;
+}
+
+/* ── Horizontal (underline) ─────────────────── */
+.iz-tabs-strip--horizontal {
+  align-items:   stretch;
+  gap:           var(--iz-spacing-6);
+  border-bottom: 1px solid var(--iz-border-primary);
+  overflow-x:    auto;
   scrollbar-width: none;
 }
+.iz-tabs-strip--horizontal::-webkit-scrollbar { display: none; }
 
-.iz-tabs-strip::-webkit-scrollbar {
-  display: none;
-}
-
-.iz-tabs-strip--full-width {
-  display: flex;
-  width: 100%;
-}
-
-.iz-tabs-strip--full-width .iz-tabs-strip__tab {
+.iz-tabs-strip--horizontal.iz-tabs-strip--full-width { width: 100%; }
+.iz-tabs-strip--horizontal.iz-tabs-strip--full-width .iz-tabs-strip__tab {
   flex: 1;
+  justify-content: center;
 }
 
-/* ── Tab Button ─────────────────────────────── */
+/* ── Vertical (side tabs) ───────────────────── */
+.iz-tabs-strip--vertical {
+  flex-direction: column;
+  gap:            var(--iz-spacing-1);
+}
+
+/* ── Tab button ─────────────────────────────── */
 .iz-tabs-strip__tab {
-  display: inline-flex;
+  display:     inline-flex;
   align-items: center;
-  justify-content: center;
-  gap: var(--iz-spacing-2);
-  padding: var(--iz-spacing-2) var(--iz-spacing-4);
-  border: none;
-  border-radius: var(--iz-radius-md);
-  background-color: transparent;
+  gap:         var(--iz-spacing-2);
+  border:      none;
+  background:  transparent;
   font-family: var(--iz-font-family-sans);
-  font-size: var(--iz-font-size-sm);
+  font-size:   var(--iz-font-size-sm);
   font-weight: var(--iz-font-weight-medium);
-  color: var(--iz-text-secondary);
-  cursor: pointer;
+  color:       var(--iz-text-secondary);
+  cursor:      pointer;
   white-space: nowrap;
-  transition: background-color var(--iz-transition-fast),
-              color var(--iz-transition-fast),
-              box-shadow var(--iz-transition-fast);
-  outline: none;
+  transition:  color var(--iz-transition-fast), background-color var(--iz-transition-fast),
+               box-shadow var(--iz-transition-fast);
+  outline:     none;
   user-select: none;
 }
 
-.iz-tabs-strip__tab:hover:not(.iz-tabs-strip__tab--disabled):not(.iz-tabs-strip__tab--active) {
-  background-color: var(--iz-bg-tertiary);
+/* Horizontal tab: underline sits over the container's bottom border */
+.iz-tabs-strip--horizontal .iz-tabs-strip__tab {
+  padding:       var(--iz-spacing-2) var(--iz-spacing-1) var(--iz-spacing-3);
+  margin-bottom: -1px;
+  border-bottom: 2px solid transparent;
+}
+.iz-tabs-strip--horizontal .iz-tabs-strip__tab:hover:not(.iz-tabs-strip__tab--disabled):not(.iz-tabs-strip__tab--active) {
   color: var(--iz-text-primary);
+}
+.iz-tabs-strip--horizontal .iz-tabs-strip__tab--active {
+  color:         var(--iz-brand-primary);
+  font-weight:   var(--iz-font-weight-semibold);
+  border-bottom-color: var(--iz-brand-primary);
+}
+
+/* Vertical tab: full width, left accent bar + subtle fill when active */
+.iz-tabs-strip--vertical .iz-tabs-strip__tab {
+  width:           100%;
+  justify-content: space-between;
+  padding:         var(--iz-spacing-2) var(--iz-spacing-3);
+  border-radius:   var(--iz-radius-sm);
+  text-align:      left;
+}
+.iz-tabs-strip--vertical .iz-tabs-strip__tab:hover:not(.iz-tabs-strip__tab--disabled):not(.iz-tabs-strip__tab--active) {
+  background-color: var(--iz-bg-secondary);
+  color:            var(--iz-text-primary);
+}
+.iz-tabs-strip--vertical .iz-tabs-strip__tab--active {
+  color:            var(--iz-brand-primary);
+  font-weight:      var(--iz-font-weight-semibold);
+  background-color: var(--iz-bg-brand-subtle);
+  box-shadow:       inset 2px 0 0 var(--iz-brand-primary);
 }
 
 .iz-tabs-strip__tab:focus-visible {
-  outline: var(--iz-focus-ring-width) solid var(--iz-focus-ring-color);
+  outline: none;
+  box-shadow: 0 0 0 var(--iz-focus-ring-width) var(--iz-focus-ring-color);
+  border-radius: var(--iz-radius-sm);
 }
 
-/* ── Active Tab ─────────────────────────────── */
-.iz-tabs-strip__tab--active {
-  background-color: var(--iz-bg-primary);
-  color: var(--iz-brand-primary);
-  font-weight: var(--iz-font-weight-semibold);
-  box-shadow: var(--iz-shadow-xs);
-}
-
-/* ── Disabled Tab ───────────────────────────── */
 .iz-tabs-strip__tab--disabled {
   opacity: 0.4;
-  cursor: not-allowed;
+  cursor:  not-allowed;
   pointer-events: none;
 }
 
 /* ── Icon ───────────────────────────────────── */
 .iz-tabs-strip__icon {
-  font-size: var(--iz-font-size-md);
-  line-height: 1;
-  display: inline-flex;
+  display:     inline-flex;
   align-items: center;
+  line-height: 1;
 }
 
-/* ── Badge ──────────────────────────────────── */
+.iz-tabs-strip__label { min-width: 0; }
+
+/* ── Count badge ────────────────────────────── */
 .iz-tabs-strip__badge {
-  display: inline-flex;
-  align-items: center;
+  display:         inline-flex;
+  align-items:     center;
   justify-content: center;
-  min-width: 18px;
-  height: 18px;
-  padding: 0 var(--iz-spacing-1);
-  border-radius: var(--iz-radius-full);
+  min-width:       18px;
+  height:          18px;
+  padding:         0 var(--iz-spacing-1);
+  border-radius:   var(--iz-radius-full);
   background-color: var(--iz-bg-tertiary);
-  color: var(--iz-text-secondary);
-  font-size: var(--iz-font-size-xs);
-  font-weight: var(--iz-font-weight-bold);
-  line-height: 1;
-  transition: background-color var(--iz-transition-fast),
-              color var(--iz-transition-fast);
+  color:           var(--iz-text-secondary);
+  font-size:       var(--iz-font-size-xs);
+  font-weight:     var(--iz-font-weight-medium);
+  line-height:     1;
 }
 
 .iz-tabs-strip__badge--active {
   background-color: var(--iz-bg-brand-subtle);
-  color: var(--iz-brand-primary);
+  color:            var(--iz-brand-primary);
 }

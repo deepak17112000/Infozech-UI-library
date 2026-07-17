@@ -1,10 +1,10 @@
 import {
   ChangeDetectionStrategy,
   Component,
-  EventEmitter,
-  Input,
-  Output,
+  input,
+  output
 } from '@angular/core';
+import { IzIconComponent, IzIconName } from '../icon/iz-icon.component';
 
 /** A single toast notification item. */
 export interface IzToastItem {
@@ -35,16 +35,17 @@ export interface IzToastItem {
 @Component({
   selector: 'iz-toast',
   standalone: true,
+  imports: [IzIconComponent],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <div
-      class="iz-toast-container iz-toast-container--{{ position }}"
+      class="iz-toast-container iz-toast-container--{{ position() }}"
       aria-live="polite"
       aria-atomic="false"
     >
-      @for (toast of toasts; track toast.id) {
+      @for (toast of toasts(); track toast.id) {
         <div class="iz-toast iz-toast--{{ toast.variant }}" role="status">
-          <span class="iz-toast__icon" aria-hidden="true">{{ variantIcon(toast.variant) }}</span>
+          <span class="iz-toast__icon" aria-hidden="true"><iz-icon [name]="variantIcon(toast.variant)" [size]="18" /></span>
           <div class="iz-toast__body">
             @if (toast.title) {
               <p class="iz-toast__title">{{ toast.title }}</p>
@@ -56,7 +57,7 @@ export interface IzToastItem {
             type="button"
             [attr.aria-label]="'Dismiss: ' + toast.message"
             (click)="toastDismissed.emit(toast.id)"
-          >✕</button>
+          ><iz-icon name="close" [size]="16" /></button>
         </div>
       }
     </div>
@@ -65,21 +66,21 @@ export interface IzToastItem {
 })
 export class IzToastComponent {
   /** Array of toast items to display. */
-  @Input() toasts: IzToastItem[] = [];
+  readonly toasts = input<IzToastItem[]>([]);
 
   /** Screen corner where the toast stack appears. */
-  @Input() position: 'top-right' | 'top-left' | 'bottom-right' | 'bottom-left' = 'top-right';
+  readonly position = input<'top-right' | 'top-left' | 'bottom-right' | 'bottom-left'>('top-right');
 
   /** Emits the id of the toast the user dismissed. */
-  @Output() toastDismissed = new EventEmitter<string>();
+  readonly toastDismissed = output<string>();
 
-  /** Returns the default icon character for the given variant. */
-  variantIcon(variant: IzToastItem['variant']): string {
-    const icons: Record<IzToastItem['variant'], string> = {
-      info: 'ⓘ',
-      success: '✓',
-      warning: '!',
-      error: '✕',
+  /** Returns the icon for the given variant. */
+  variantIcon(variant: IzToastItem['variant']): IzIconName {
+    const icons: Record<IzToastItem['variant'], IzIconName> = {
+      info: 'info',
+      success: 'check-circle',
+      warning: 'alert-triangle',
+      error: 'x-circle',
     };
     return icons[variant];
   }

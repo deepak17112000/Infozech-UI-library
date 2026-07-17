@@ -7,21 +7,21 @@
   line-height: 1.4;
 }
 
-.iz-field__required { color: var(--iz-error-600); margin-left: 2px; }
+.iz-field__required { color: var(--iz-color-error-600); margin-left: 2px; }
 
 .iz-field__input-wrap {
   position: relative;
   display: flex;
   align-items: center;
-  border: 1px solid var(--iz-border-primary);
+  border: var(--iz-border-width) solid var(--iz-color-grey-300);   /* Figma: grey-300 */
   border-radius: var(--iz-radius-sm);
   background: var(--iz-bg-primary);
   transition: border-color var(--iz-transition-fast), box-shadow var(--iz-transition-fast);
 }
 
 .iz-field__input-wrap:focus-within {
-  border-color: var(--iz-brand-primary);
-  box-shadow: 0 0 0 3px color-mix(in srgb, var(--iz-brand-primary) 15%, transparent);
+  border-color: var(--iz-color-primary-300);                       /* Figma focus border */
+  box-shadow: 0 0 0 var(--iz-focus-ring-width) var(--iz-color-primary-100);
 }
 
 .iz-field__input-wrap--sm { height: 36px; }
@@ -36,7 +36,7 @@
   color: var(--iz-text-primary);
   font-family: var(--iz-font-family-sans);
   font-size: var(--iz-font-size-sm);
-  padding: 0 var(--iz-spacing-3);
+  padding: 0 var(--iz-spacing-7);
   width: 100%;
 }
 
@@ -59,16 +59,16 @@
 }
 
 .iz-field--error .iz-field__input-wrap {
-  border-color: var(--iz-error-400);
+  border-color: var(--iz-color-error-300);
 }
 .iz-field--error .iz-field__input-wrap:focus-within {
-  border-color: var(--iz-error-500);
-  box-shadow: 0 0 0 3px color-mix(in srgb, var(--iz-error-500) 15%, transparent);
+  border-color: var(--iz-color-error-400);
+  box-shadow: 0 0 0 var(--iz-focus-ring-width) var(--iz-color-error-100);
 }
-.iz-field--error .iz-field__hint--error { color: var(--iz-error-600); }
+.iz-field--error .iz-field__hint--error { color: var(--iz-color-error-600); }
 
-.iz-field--success .iz-field__input-wrap { border-color: var(--iz-success-400); }
-.iz-field--warning .iz-field__input-wrap { border-color: var(--iz-warning-400); }
+.iz-field--success .iz-field__input-wrap { border-color: var(--iz-color-success-400); }
+.iz-field--warning .iz-field__input-wrap { border-color: var(--iz-color-warning-400); }
 
 .iz-field--disabled .iz-field__input-wrap {
   background: var(--iz-bg-disabled, var(--iz-bg-secondary));

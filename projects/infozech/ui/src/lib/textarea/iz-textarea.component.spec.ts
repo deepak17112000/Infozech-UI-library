@@ -15,7 +15,7 @@ describe('IzTextareaComponent', () => {
   it('should create', () => expect(component).toBeTruthy());
 
   it('renders label', () => {
-    component.label = 'Notes';
+    fixture.componentRef.setInput('label', 'Notes');
     fixture.detectChanges();
     expect(fixture.nativeElement.querySelector('.iz-field__label')?.textContent).toContain('Notes');
   });
@@ -30,7 +30,7 @@ describe('IzTextareaComponent', () => {
   });
 
   it('shows error class on error state', () => {
-    component.state = 'error';
+    fixture.componentRef.setInput('state', 'error');
     fixture.detectChanges();
     expect(fixture.nativeElement.querySelector('.iz-field--error')).toBeTruthy();
   });

@@ -3,7 +3,7 @@
     <thead class="iz-exp-table__head">
       <tr>
         <th class="iz-exp-table__th iz-exp-table__th--toggle" aria-hidden="true"></th>
-        @for (col of columns; track col.key) {
+        @for (col of columns(); track col.key) {
           <th
             class="iz-exp-table__th"
             scope="col"
@@ -17,7 +17,7 @@
     </thead>
 
     <tbody class="iz-exp-table__body">
-      @for (row of rows; track $index) {
+      @for (row of rows(); track $index) {
         <tr
           class="iz-exp-table__row"
           [class.iz-exp-table__row--expanded]="isExpanded(row)"
@@ -31,10 +31,10 @@
               [attr.aria-label]="(isExpanded(row) ? 'Collapse' : 'Expand') + ' row details'"
               (click)="toggle(row)"
             >
-              <span class="iz-exp-table__chevron" aria-hidden="true">&#9658;</span>
+              <span class="iz-exp-table__chevron" aria-hidden="true"><iz-icon name="chevron-right" [size]="16" /></span>
             </button>
           </td>
-          @for (col of columns; track col.key) {
+          @for (col of columns(); track col.key) {
             <td class="iz-exp-table__td" [style.textAlign]="col.align || 'left'">
               {{ row[col.key] }}
             </td>
@@ -43,16 +43,16 @@
 
         @if (isExpanded(row)) {
           <tr class="iz-exp-row">
-            <td class="iz-exp-row__cell" [attr.colspan]="columns.length + 1">
+            <td class="iz-exp-row__cell" [attr.colspan]="columns().length + 1">
               <div class="iz-exp-row__content">{{ detailText(row) }}</div>
             </td>
           </tr>
         }
       }
 
-      @if (rows.length === 0) {
+      @if (rows().length === 0) {
         <tr>
-          <td class="iz-exp-table__empty" [attr.colspan]="columns.length + 1">No data</td>
+          <td class="iz-exp-table__empty" [attr.colspan]="columns().length + 1">No data</td>
         </tr>
       }
     </tbody>

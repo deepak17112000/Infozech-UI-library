@@ -20,26 +20,26 @@ describe('IzTableCellComponent', () => {
   });
 
   it('should render text type by default', () => {
-    component.value = 'Hello World';
+    fixture.componentRef.setInput('value', 'Hello World');
     fixture.detectChanges();
 
     const text = fixture.nativeElement.querySelector('.iz-table-cell__text') as HTMLElement;
-    expect(text.textContent.trim()).toBe('Hello World');
+    expect(text!.textContent!.trim()).toBe('Hello World');
   });
 
   it('should render badge element for badge type', () => {
-    component.type = 'badge';
-    component.value = 'Active';
+    fixture.componentRef.setInput('type', 'badge');
+    fixture.componentRef.setInput('value', 'Active');
     fixture.detectChanges();
 
     const badge = fixture.nativeElement.querySelector('.iz-table-cell__badge') as HTMLElement;
     expect(badge).toBeTruthy();
-    expect(badge.textContent.trim()).toBe('Active');
+    expect(badge!.textContent!.trim()).toBe('Active');
   });
 
   it('should render checkbox for checkbox type', () => {
-    component.type = 'checkbox';
-    component.value = true;
+    fixture.componentRef.setInput('type', 'checkbox');
+    fixture.componentRef.setInput('value', true);
     fixture.detectChanges();
 
     const checkbox = fixture.nativeElement.querySelector('.iz-table-cell__checkbox') as HTMLInputElement;
@@ -48,7 +48,7 @@ describe('IzTableCellComponent', () => {
   });
 
   it('should render actions slot for actions type', () => {
-    component.type = 'actions';
+    fixture.componentRef.setInput('type', 'actions');
     fixture.detectChanges();
 
     const actions = fixture.nativeElement.querySelector('.iz-table-cell__actions');
@@ -56,27 +56,27 @@ describe('IzTableCellComponent', () => {
   });
 
   it('should format number values with toLocaleString', () => {
-    component.type = 'number';
-    component.value = 1000000;
+    fixture.componentRef.setInput('type', 'number');
+    fixture.componentRef.setInput('value', 1000000);
     fixture.detectChanges();
 
     const text = fixture.nativeElement.querySelector('.iz-table-cell__text') as HTMLElement;
     // toLocaleString formatting varies by locale; just check it rendered something
-    expect(text.textContent.trim()).toBeTruthy();
+    expect(text!.textContent!.trim()).toBeTruthy();
   });
 
   it('should format date values via toLocaleDateString', () => {
-    component.type = 'date';
-    component.value = '2024-01-15';
+    fixture.componentRef.setInput('type', 'date');
+    fixture.componentRef.setInput('value', '2024-01-15');
     fixture.detectChanges();
 
     const text = fixture.nativeElement.querySelector('.iz-table-cell__text') as HTMLElement;
-    expect(text.textContent.trim()).toBeTruthy();
-    expect(text.textContent.trim()).not.toBe('2024-01-15'); // should be formatted
+    expect(text!.textContent!.trim()).toBeTruthy();
+    expect(text!.textContent!.trim()).not.toBe('2024-01-15'); // should be formatted
   });
 
   it('should show sort button when sortable is true', () => {
-    component.sortable = true;
+    fixture.componentRef.setInput('sortable', true);
     fixture.detectChanges();
 
     const sortBtn = fixture.nativeElement.querySelector('.iz-table-cell__sort-btn');
@@ -84,7 +84,7 @@ describe('IzTableCellComponent', () => {
   });
 
   it('should not show sort button when sortable is false', () => {
-    component.sortable = false;
+    fixture.componentRef.setInput('sortable', false);
     fixture.detectChanges();
 
     const sortBtn = fixture.nativeElement.querySelector('.iz-table-cell__sort-btn');
@@ -92,7 +92,7 @@ describe('IzTableCellComponent', () => {
   });
 
   it('should emit sort event when sort button is clicked', () => {
-    component.sortable = true;
+    fixture.componentRef.setInput('sortable', true);
     fixture.detectChanges();
 
     let emitted = false;
@@ -105,7 +105,7 @@ describe('IzTableCellComponent', () => {
   });
 
   it('should apply alignment class based on align input', () => {
-    component.align = 'right';
+    fixture.componentRef.setInput('align', 'right');
     fixture.detectChanges();
 
     const host = fixture.nativeElement.querySelector('.iz-table-cell') as HTMLElement;
@@ -113,7 +113,7 @@ describe('IzTableCellComponent', () => {
   });
 
   it('should apply type class', () => {
-    component.type = 'badge';
+    fixture.componentRef.setInput('type', 'badge');
     fixture.detectChanges();
 
     const host = fixture.nativeElement.querySelector('.iz-table-cell') as HTMLElement;
@@ -121,10 +121,10 @@ describe('IzTableCellComponent', () => {
   });
 
   it('should return empty string for null value', () => {
-    component.value = '' as unknown as string;
+    fixture.componentRef.setInput('value', '' as unknown as string);
     fixture.detectChanges();
 
     const text = fixture.nativeElement.querySelector('.iz-table-cell__text') as HTMLElement;
-    expect(text.textContent.trim()).toBe('');
+    expect(text!.textContent!.trim()).toBe('');
   });
 });

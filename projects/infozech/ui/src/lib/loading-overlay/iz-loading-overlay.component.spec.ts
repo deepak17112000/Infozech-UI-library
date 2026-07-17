@@ -15,19 +15,19 @@ describe('IzLoadingOverlayComponent', () => {
   it('should create', () => expect(component).toBeTruthy());
   it('hides when loading=false', () => expect(fixture.nativeElement.querySelector('.iz-loading-overlay')).toBeNull());
   it('shows when loading=true', () => {
-    component.loading = true;
+    fixture.componentRef.setInput('loading', true);
     fixture.detectChanges();
     expect(fixture.nativeElement.querySelector('.iz-loading-overlay')).toBeTruthy();
   });
   it('applies fullscreen class when fullscreen=true', () => {
-    component.loading = true;
-    component.fullscreen = true;
+    fixture.componentRef.setInput('loading', true);
+    fixture.componentRef.setInput('fullscreen', true);
     fixture.detectChanges();
     expect(fixture.nativeElement.querySelector('.iz-loading-overlay--fullscreen')).toBeTruthy();
   });
   it('shows label text', () => {
-    component.loading = true;
-    component.label = 'Processing...';
+    fixture.componentRef.setInput('loading', true);
+    fixture.componentRef.setInput('label', 'Processing...');
     fixture.detectChanges();
     expect(fixture.nativeElement.querySelector('.iz-loading-overlay__label')?.textContent).toContain('Processing...');
   });

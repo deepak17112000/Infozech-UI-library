@@ -19,7 +19,7 @@ describe('IzDashboardLayoutComponent', () => {
     expect(fixture.nativeElement.querySelector('.iz-dashboard__main')).toBeTruthy();
   });
   it('applies collapsed class when sidebarCollapsed=true', () => {
-    component.sidebarCollapsed = true;
+    fixture.componentRef.setInput('sidebarCollapsed', true);
     fixture.detectChanges();
     expect(fixture.nativeElement.querySelector('.iz-dashboard--sidebar-collapsed')).toBeTruthy();
   });

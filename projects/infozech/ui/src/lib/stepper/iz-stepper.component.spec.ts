@@ -18,7 +18,7 @@ describe('IzStepperComponent', () => {
 
     fixture = TestBed.createComponent(IzStepperComponent);
     component = fixture.componentInstance;
-    component.steps = mockSteps;
+    fixture.componentRef.setInput('steps', mockSteps);
     fixture.detectChanges();
   });
 
@@ -55,7 +55,7 @@ describe('IzStepperComponent', () => {
 
   it('should show checkmark icon for completed step', () => {
     const icons = fixture.nativeElement.querySelectorAll('.iz-stepper__icon');
-    expect(icons[0].textContent.trim()).toContain('✓');
+    expect(icons[0].querySelector('svg')).toBeTruthy();
   });
 
   it('should show number for pending step', () => {
@@ -74,9 +74,9 @@ describe('IzStepperComponent', () => {
   });
 
   it('should show error icon for error step', () => {
-    component.steps = [
+    fixture.componentRef.setInput('steps', [
       { label: 'Error Step', status: 'error' },
-    ];
+    ]);
     fixture.detectChanges();
     const icons = fixture.nativeElement.querySelectorAll('.iz-stepper__icon');
     expect(icons[0].textContent.trim()).toContain('!');
@@ -94,9 +94,9 @@ describe('IzStepperComponent', () => {
   });
 
   it('should render subtitles when provided', () => {
-    component.steps = [
+    fixture.componentRef.setInput('steps', [
       { label: 'Step One', subtitle: 'Subtitle text', status: 'pending' },
-    ];
+    ]);
     fixture.detectChanges();
     const subtitle = fixture.nativeElement.querySelector('.iz-stepper__subtitle');
     expect(subtitle).not.toBeNull();

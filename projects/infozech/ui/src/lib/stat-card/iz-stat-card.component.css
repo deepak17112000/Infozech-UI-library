@@ -1,73 +1,107 @@
+/* iz-stat-card — Figma node 9009:16901 ("Stats Cards"). Tokens only. */
+
 .iz-stat-card {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--iz-spacing-8);                 /* 16 */
+  padding: var(--iz-spacing-7);             /* 14 */
   background-color: var(--iz-bg-primary);
-  border: 1px solid var(--iz-border-primary);
-  border-radius: var(--iz-radius-lg);
-  padding: var(--iz-spacing-6);
+  border: var(--iz-border-width) solid transparent;
+  border-radius: var(--iz-radius-sm);       /* 4 */
+  font-family: var(--iz-font-family-sans);
+}
+
+.iz-stat-card--bordered {
+  border-color: var(--iz-border-primary);   /* grey-200 */
+}
+
+/* Overview = compact, inline rows */
+.iz-stat-card--overview {
+  gap: var(--iz-spacing-6);                  /* 12 */
+  align-items: center;
+  padding: var(--iz-spacing-6) var(--iz-spacing-7);
+}
+
+/* ── Circular icon badge ─────────────────────────── */
+.iz-stat-card__icon {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width:  var(--iz-size-component-md);       /* 40 */
+  height: var(--iz-size-component-md);
+  border-radius: var(--iz-radius-full);
+}
+.iz-stat-card__icon--teal    { background: var(--iz-color-teal-100);    color: var(--iz-color-teal-700); }
+.iz-stat-card__icon--primary { background: var(--iz-color-primary-100); color: var(--iz-color-primary-700); }
+.iz-stat-card__icon--success { background: var(--iz-color-success-100); color: var(--iz-color-success-700); }
+.iz-stat-card__icon--warning { background: var(--iz-color-warning-100); color: var(--iz-color-warning-700); }
+.iz-stat-card__icon--error   { background: var(--iz-color-error-100);   color: var(--iz-color-error-700); }
+.iz-stat-card__icon--info    { background: var(--iz-color-info-100);    color: var(--iz-color-info-700); }
+.iz-stat-card__icon--purple  { background: var(--iz-color-purple-100);  color: var(--iz-color-purple-700); }
+
+/* ── Body ────────────────────────────────────────── */
+.iz-stat-card__body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--iz-spacing-2);                  /* 4 */
+  min-width: 0;
+  flex: 1;
+}
+.iz-stat-card--overview .iz-stat-card__body { gap: var(--iz-spacing-4); } /* 8 */
+
+.iz-stat-card__title {
+  display: flex;
+  flex-direction: column;
+  gap: var(--iz-spacing-1);                  /* 2 */
+}
+.iz-stat-card__heading {
+  font-size: var(--iz-font-size-md);         /* 16 */
+  font-weight: var(--iz-font-weight-semibold);
+  line-height: var(--iz-line-height-tight);
+  color: var(--iz-text-primary);
+}
+.iz-stat-card__subheading {
+  font-size: var(--iz-font-size-sm);         /* 14 */
+  font-weight: var(--iz-font-weight-regular);
+  line-height: var(--iz-line-height-tight);
+  color: var(--iz-color-grey-500);
+}
+
+/* ── Rows ────────────────────────────────────────── */
+.iz-stat-card__rows {
   display: flex;
   flex-direction: column;
 }
+.iz-stat-card--overview .iz-stat-card__rows {
+  flex-direction: row;
+  flex-wrap: wrap;
+  column-gap: var(--iz-spacing-12);          /* 24 ≈ Figma 28 */
+  row-gap: var(--iz-spacing-1);
+}
 
-/* Header row */
-.iz-stat-card__header {
+.iz-stat-card__row {
   display: flex;
   align-items: center;
+  justify-content: space-between;
+  gap: var(--iz-spacing-4);
+  padding: var(--iz-spacing-1) 0;
+}
+.iz-stat-card--overview .iz-stat-card__row {
+  justify-content: flex-start;
   gap: var(--iz-spacing-2);
-  margin-bottom: var(--iz-spacing-2);
+  padding: 0;
 }
 
-/* Icon */
-.iz-stat-card__icon {
-  width: 40px;
-  height: 40px;
-  background-color: var(--iz-bg-secondary);
-  border-radius: var(--iz-radius-md);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: var(--iz-font-size-xl);
-  flex-shrink: 0;
-}
-
-/* Label */
-.iz-stat-card__label {
+.iz-stat-card__row-label {
   font-size: var(--iz-font-size-sm);
-  color: var(--iz-text-secondary);
+  font-weight: var(--iz-font-weight-regular);
+  line-height: var(--iz-line-height-tight);
+  color: var(--iz-color-grey-500);
 }
-
-/* Value */
-.iz-stat-card__value {
-  font-size: var(--iz-font-size-3xl, 1.875rem);
-  font-weight: var(--iz-font-weight-bold, 700);
+.iz-stat-card__row-value {
+  font-size: var(--iz-font-size-sm);
+  font-weight: var(--iz-font-weight-semibold);
+  line-height: var(--iz-line-height-tight);
   color: var(--iz-text-primary);
-  line-height: var(--iz-line-height-tight, 1.25);
-  margin-bottom: var(--iz-spacing-2);
-}
-
-/* Trend row */
-.iz-stat-card__trend {
-  display: flex;
-  align-items: center;
-  gap: var(--iz-spacing-1);
-  font-size: var(--iz-font-size-sm);
-  font-weight: var(--iz-font-weight-medium, 500);
-  margin-top: var(--iz-spacing-2);
-}
-
-.iz-stat-card__trend--up {
-  color: var(--iz-success-600);
-}
-
-.iz-stat-card__trend--down {
-  color: var(--iz-error-600);
-}
-
-.iz-stat-card__trend--neutral {
-  color: var(--iz-text-tertiary);
-}
-
-/* Change label */
-.iz-stat-card__change-label {
-  color: var(--iz-text-tertiary);
-  font-size: var(--iz-font-size-xs);
-  font-weight: var(--iz-font-weight-normal, 400);
 }

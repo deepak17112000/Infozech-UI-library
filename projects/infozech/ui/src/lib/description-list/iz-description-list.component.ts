@@ -2,10 +2,11 @@ import {
   ChangeDetectionStrategy,
   ChangeDetectorRef,
   Component,
-  Input,
   inject,
+  input
 } from '@angular/core';
 import { CommonModule } from '@angular/common';
+import { IzIconComponent } from '../icon/iz-icon.component';
 
 /**
  * DescriptionList component — label/value pair display with optional copy.
@@ -27,16 +28,16 @@ export interface DescriptionListItem {
 @Component({
   selector: 'iz-description-list',
   standalone: true,
-  imports: [CommonModule],
+  imports: [CommonModule, IzIconComponent],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <dl
       class="iz-description-list"
-      [class.iz-description-list--horizontal]="layout === 'horizontal'"
-      [class.iz-description-list--vertical]="layout === 'vertical'"
-      [style.--iz-dl-columns]="columns"
+      [class.iz-description-list--horizontal]="layout() === 'horizontal'"
+      [class.iz-description-list--vertical]="layout() === 'vertical'"
+      [style.--iz-dl-columns]="columns()"
     >
-      @for (item of items; track item.label) {
+      @for (item of items(); track item.label) {
         <div class="iz-description-list__item">
           <dt class="iz-description-list__label">{{ item.label }}</dt>
           <dd class="iz-description-list__value">
@@ -50,14 +51,9 @@ export interface DescriptionListItem {
                 (click)="copyValue(item)"
               >
                 @if (copiedLabel === item.label) {
-                  <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
-                    <path d="M2 7L5.5 10.5L12 3.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
-                  </svg>
+                  <iz-icon name="check" [size]="14" />
                 } @else {
-                  <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
-                    <rect x="5" y="1" width="8" height="8" rx="1.5" stroke="currentColor" stroke-width="1.25"/>
-                    <path d="M9 9V11.5C9 12.052 8.552 12.5 8 12.5H2C1.448 12.5 1 12.052 1 11.5V5.5C1 4.948 1.448 4.5 2 4.5H4.5" stroke="currentColor" stroke-width="1.25"/>
-                  </svg>
+                  <iz-icon name="copy" [size]="14" />
                 }
               </button>
             }
@@ -72,13 +68,13 @@ export class IzDescriptionListComponent {
   private readonly cdr = inject(ChangeDetectorRef);
 
   /** List of label/value pairs. */
-  @Input() items: DescriptionListItem[] = [];
+  readonly items = input<DescriptionListItem[]>([]);
 
   /** Whether items flow horizontally or vertically. */
-  @Input() layout: DescriptionListLayout = 'horizontal';
+  readonly layout = input<DescriptionListLayout>('horizontal');
 
   /** Number of columns in horizontal layout. */
-  @Input() columns = 2;
+  readonly columns = input(2);
 
   protected copiedLabel: string | null = null;
   private copyTimer: ReturnType<typeof setTimeout> | null = null;

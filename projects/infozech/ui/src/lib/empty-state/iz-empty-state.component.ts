@@ -1,23 +1,25 @@
-import { ChangeDetectionStrategy, Component, EventEmitter, Input, Output, booleanAttribute } from '@angular/core';
+import { ChangeDetectionStrategy, Component, booleanAttribute, input, output } from '@angular/core';
+import { IzIconComponent, IzIconName } from '../icon/iz-icon.component';
 
 @Component({
   selector: 'iz-empty-state',
   standalone: true,
+  imports: [IzIconComponent],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <div class="iz-empty" [class.iz-empty--compact]="compact">
-      @if (icon) {
-        <span class="iz-empty__icon" aria-hidden="true">{{ icon }}</span>
+    <div class="iz-empty" [class.iz-empty--compact]="compact()">
+      @if (icon()) {
+        <span class="iz-empty__icon" aria-hidden="true"><iz-icon [name]="$any(icon())" [size]="compact() ? 28 : 40" /></span>
       }
       <div class="iz-empty__text">
-        <h3 class="iz-empty__title">{{ title }}</h3>
-        @if (description) {
-          <p class="iz-empty__description">{{ description }}</p>
+        <h3 class="iz-empty__title">{{ title() }}</h3>
+        @if (description()) {
+          <p class="iz-empty__description">{{ description() }}</p>
         }
       </div>
-      @if (actionLabel) {
+      @if (actionLabel()) {
         <button class="iz-empty__action" type="button" (click)="actionClick.emit()">
-          {{ actionLabel }}
+          {{ actionLabel() }}
         </button>
       }
       <ng-content></ng-content>
@@ -26,11 +28,11 @@ import { ChangeDetectionStrategy, Component, EventEmitter, Input, Output, boolea
   styleUrl: './iz-empty-state.component.css',
 })
 export class IzEmptyStateComponent {
-  @Input() title = 'No data found';
-  @Input() description = '';
-  @Input() icon = '';
-  @Input() actionLabel = '';
-  @Input({ transform: booleanAttribute }) compact = false;
+  readonly title = input('No data found');
+  readonly description = input('');
+  readonly icon = input<IzIconName | ''>('');
+  readonly actionLabel = input('');
+  readonly compact = input(false, { transform: booleanAttribute });
 
-  @Output() readonly actionClick = new EventEmitter<void>();
+  readonly actionClick = output<void>();
 }

@@ -19,7 +19,7 @@ describe('IzRadioGroupComponent', () => {
 
     fixture = TestBed.createComponent(IzRadioGroupComponent);
     component = fixture.componentInstance;
-    component.options = mockOptions;
+    fixture.componentRef.setInput('options', mockOptions);
     fixture.detectChanges();
   });
 
@@ -34,29 +34,29 @@ describe('IzRadioGroupComponent', () => {
 
   it('should select an option and emit valueChange', () => {
     const emitted: string[] = [];
-    component.valueChange.subscribe((v: string) => emitted.push(v));
+    component.value.subscribe((v: string) => emitted.push(v));
 
     component.select('b');
     fixture.detectChanges();
 
-    expect(component.value).toBe('b');
+    expect(component.value()).toBe('b');
     expect(emitted).toEqual(['b']);
   });
 
   it('should NOT select when disabled', () => {
-    component.disabled = true;
+    fixture.componentRef.setInput('disabled', true);
     const emitted: string[] = [];
-    component.valueChange.subscribe((v: string) => emitted.push(v));
+    component.value.subscribe((v: string) => emitted.push(v));
 
     component.select('a');
     fixture.detectChanges();
 
-    expect(component.value).toBe('');
+    expect(component.value()).toBe('');
     expect(emitted.length).toBe(0);
   });
 
   it('should apply selected class to the selected option', () => {
-    component.value = 'c';
+    fixture.componentRef.setInput('value', 'c');
     fixture.detectChanges();
     const options = fixture.debugElement.queryAll(By.css('.iz-radio-option'));
     expect(options[2].nativeElement.classList).toContain('iz-radio-option--selected');
@@ -65,13 +65,13 @@ describe('IzRadioGroupComponent', () => {
   it('should implement writeValue from ControlValueAccessor', () => {
     component.writeValue('b');
     fixture.detectChanges();
-    expect(component.value).toBe('b');
+    expect(component.value()).toBe('b');
   });
 
   it('should set disabled state via setDisabledState', () => {
     component.setDisabledState(true);
     fixture.detectChanges();
-    expect(component.disabled).toBeTrue();
+    expect(component.disabled()).toBeTrue();
     const group = fixture.debugElement.query(By.css('.iz-radio-group'));
     expect(group.nativeElement.classList).toContain('iz-radio-group--disabled');
   });

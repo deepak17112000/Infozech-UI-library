@@ -1,4 +1,29 @@
-# InfozechDesignSystem
+# Infozech Design System — `@deepak17112000/ui`
+
+Angular 19 standalone component library (87 components + design tokens, light/dark).
+This repo is the **library workspace**; the publishable package lives in
+[`projects/infozech/ui`](projects/infozech/ui).
+
+- 📦 **Consumer guide (install / usage / upgrade):** [`projects/infozech/ui/README.md`](projects/infozech/ui/README.md)
+- 📝 **Changelog & semver policy:** [`CHANGELOG.md`](CHANGELOG.md)
+- ⬆️ **Migration / `ng update` guide:** [`MIGRATION.md`](MIGRATION.md)
+- 🎨 **Figma source of truth:** [Infozech Design System](https://www.figma.com/design/4Fh4reuBwTB73eoF9p5ZOP/Infozech-Design-System--Copy-)
+
+### Quick start (maintainers)
+
+```bash
+npm install
+npm run build:lib     # ng build @infozech/ui  → dist/infozech/ui
+npm run test:lib      # headless unit tests
+```
+
+Release: `npm run release:patch | release:minor | release:major` (see CHANGELOG for the
+rules on which to use). Consumers can detect new versions with
+[`scripts/check-updates.sh`](scripts/check-updates.sh).
+
+---
+
+## Angular CLI reference
 
 This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 19.2.27.
 

@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, Input } from '@angular/core';
+import { ChangeDetectionStrategy, Component, input } from '@angular/core';
 
 export type IzContainerMaxWidth = 'sm' | 'md' | 'lg' | 'xl' | '2xl' | 'full';
 
@@ -7,13 +7,13 @@ export type IzContainerMaxWidth = 'sm' | 'md' | 'lg' | 'xl' | '2xl' | 'full';
   standalone: true,
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <div class="iz-container" [class]="'iz-container--' + maxWidth" [class.iz-container--centered]="centered">
+    <div class="iz-container" [class]="'iz-container--' + maxWidth()" [class.iz-container--centered]="centered()">
       <ng-content></ng-content>
     </div>
   `,
   styleUrl: './iz-container.component.css',
 })
 export class IzContainerComponent {
-  @Input() maxWidth: IzContainerMaxWidth = 'xl';
-  @Input() centered = true;
+  readonly maxWidth = input<IzContainerMaxWidth>('xl');
+  readonly centered = input(true);
 }

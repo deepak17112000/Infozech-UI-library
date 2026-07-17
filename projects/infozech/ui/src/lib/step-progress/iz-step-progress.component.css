@@ -6,12 +6,30 @@
 .iz-step-progress__name { color: var(--iz-text-secondary); margin-left: var(--iz-spacing-1); }
 
 .iz-step-progress__track {
-  display: flex; gap: 4px; height: 6px;
+  display: flex; gap: 4px; height: 8px;
 }
 .iz-step-progress__segment {
-  flex: 1; background: var(--iz-bg-tertiary);
+  flex: 1; background: var(--iz-color-grey-200);   /* Figma unfilled #E4E7EC */
   border-radius: var(--iz-radius-full);
   transition: background var(--iz-transition-fast);
 }
-.iz-step-progress__segment--complete { background: var(--iz-brand-primary); opacity: 0.5; }
-.iz-step-progress__segment--active   { background: var(--iz-brand-primary); }
+
+/* Filled segments — colour depends on status */
+.iz-step-progress__segment--complete,
+.iz-step-progress__segment--active { background: var(--iz-brand-primary); }
+.iz-step-progress__segment--complete { opacity: 0.5; }
+
+.iz-step-progress--ontrack .iz-step-progress__segment--complete,
+.iz-step-progress--ontrack .iz-step-progress__segment--active { background: var(--iz-color-success-500); }
+
+.iz-step-progress--error .iz-step-progress__segment--complete,
+.iz-step-progress--error .iz-step-progress__segment--active { background: var(--iz-color-error-500); }
+
+/* Inactive: no fill — every segment stays grey */
+.iz-step-progress--inactive .iz-step-progress__segment--complete,
+.iz-step-progress--inactive .iz-step-progress__segment--active { background: var(--iz-color-grey-200); opacity: 1; }
+
+/* Status-coloured "current" label */
+.iz-step-progress--ontrack .iz-step-progress__current { color: var(--iz-color-success-700); }
+.iz-step-progress--error   .iz-step-progress__current { color: var(--iz-color-error-700); }
+.iz-step-progress--inactive .iz-step-progress__current { color: var(--iz-text-tertiary); }

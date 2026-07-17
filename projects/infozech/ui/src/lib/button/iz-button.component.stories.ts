@@ -34,5 +34,5 @@ export const Small: Story = { args: { size: 'small' } };
 export const Large: Story = { args: { size: 'large' } };
 
 export const WithLeadingIcon: Story = {
-  args: { iconLeading: '★', iconPosition: 'leading' },
+  args: { iconLeading: 'plus', iconPosition: 'leading' },
 };

@@ -1,51 +1,43 @@
 import {
   ChangeDetectionStrategy,
   Component,
-  EventEmitter,
-  Input,
-  Output,
   booleanAttribute,
+  input,
+  output,
 } from '@angular/core';
-import { CommonModule } from '@angular/common';
+import { IzIconComponent, IzIconName } from '../icon/iz-icon.component';
 
-export type IzTagVariant = 'default' | 'primary' | 'success' | 'warning' | 'error';
+export type IzTagVariant =
+  | 'default' | 'primary' | 'success' | 'warning' | 'error' | 'info'
+  | 'bluegray' | 'blue' | 'indigo' | 'purple' | 'pink' | 'orange';
 export type IzTagSize = 'sm' | 'md';
 
 /**
- * Tag / Chip component for labelling items, displaying filters, and
- * user-dismissible selections.
+ * Tag / Chip — labels, filters, and dismissible selections.
  *
- * Figma node: 9009:16905
+ * Figma: node 9009:16905. Soft `color-50` fill + `color-700` text, radius-sm,
+ * optional leading icon and a remove (×) button.
  *
  * @example
- * <iz-tag variant="primary" [removable]="true" (removed)="onRemove()">Design System</iz-tag>
+ * <iz-tag variant="primary" icon="filter" [removable]="true" (removed)="onRemove()">Active</iz-tag>
  */
 @Component({
   selector: 'iz-tag',
   standalone: true,
-  imports: [CommonModule],
+  imports: [IzIconComponent],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './iz-tag.component.html',
   styleUrls: ['./iz-tag.component.css'],
 })
 export class IzTagComponent {
-  /**
-   * Visual variant controlling color scheme.
-   */
-  @Input() variant: IzTagVariant = 'default';
-
-  /**
-   * When true, renders a remove (×) button inside the tag.
-   */
-  @Input({ transform: booleanAttribute }) removable: boolean = false;
-
-  /**
-   * Size of the tag.
-   */
-  @Input() size: IzTagSize = 'md';
-
-  /**
-   * Emitted when the user clicks the remove button.
-   */
-  @Output() removed = new EventEmitter<void>();
+  /** Color variant. */
+  readonly variant = input<IzTagVariant>('default');
+  /** Optional leading icon from the bundled set. */
+  readonly icon = input<IzIconName | ''>('');
+  /** Render a remove (×) button. */
+  readonly removable = input(false, { transform: booleanAttribute });
+  /** Size of the tag. */
+  readonly size = input<IzTagSize>('md');
+  /** Emitted when the remove button is clicked. */
+  readonly removed = output<void>();
 }

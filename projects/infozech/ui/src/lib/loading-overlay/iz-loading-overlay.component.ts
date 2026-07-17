@@ -1,17 +1,17 @@
-import { ChangeDetectionStrategy, Component, Input, booleanAttribute } from '@angular/core';
+import { ChangeDetectionStrategy, Component, booleanAttribute, input } from '@angular/core';
 
 @Component({
   selector: 'iz-loading-overlay',
   standalone: true,
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    @if (loading) {
+    @if (loading()) {
       <div
         class="iz-loading-overlay"
-        [class.iz-loading-overlay--fullscreen]="fullscreen"
-        [class.iz-loading-overlay--blur]="blur"
+        [class.iz-loading-overlay--fullscreen]="fullscreen()"
+        [class.iz-loading-overlay--blur]="blur()"
         role="status"
-        [attr.aria-label]="label"
+        [attr.aria-label]="label()"
         aria-live="polite"
         aria-busy="true"
       >
@@ -22,7 +22,7 @@ import { ChangeDetectionStrategy, Component, Input, booleanAttribute } from '@an
               <circle class="iz-loading-overlay__arc" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
             </svg>
           </span>
-          @if (label) { <p class="iz-loading-overlay__label">{{ label }}</p> }
+          @if (label()) { <p class="iz-loading-overlay__label">{{ label() }}</p> }
         </div>
       </div>
     }
@@ -30,8 +30,8 @@ import { ChangeDetectionStrategy, Component, Input, booleanAttribute } from '@an
   styleUrl: './iz-loading-overlay.component.css',
 })
 export class IzLoadingOverlayComponent {
-  @Input({ transform: booleanAttribute }) loading = false;
-  @Input({ transform: booleanAttribute }) fullscreen = false;
-  @Input({ transform: booleanAttribute }) blur = false;
-  @Input() label = 'Loading...';
+  readonly loading = input(false, { transform: booleanAttribute });
+  readonly fullscreen = input(false, { transform: booleanAttribute });
+  readonly blur = input(false, { transform: booleanAttribute });
+  readonly label = input('Loading...');
 }

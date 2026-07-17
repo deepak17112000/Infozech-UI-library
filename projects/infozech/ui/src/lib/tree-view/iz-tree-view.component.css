@@ -5,7 +5,7 @@
   margin: 0;
   padding: 0;
   font-size: var(--iz-font-size-sm);
-  color: var(--iz-color-text-primary);
+  color: var(--iz-text-primary);
 }
 
 /* ── Tree item ── */
@@ -32,7 +32,7 @@
 }
 
 .iz-tree__row:hover:not(.iz-tree__row--disabled) {
-  background: var(--iz-color-surface-hover);
+  background: var(--iz-bg-secondary);
 }
 
 .iz-tree__row:focus-visible {
@@ -63,7 +63,7 @@
   height: 1.25rem;
   border: none;
   background: transparent;
-  color: var(--iz-color-text-secondary);
+  color: var(--iz-text-secondary);
   border-radius: var(--iz-radius-sm);
   cursor: pointer;
   flex-shrink: 0;
@@ -78,6 +78,8 @@
 
 /* ── Chevron icon ── */
 .iz-tree__chevron {
+  display: inline-flex;
+  align-items: center;
   transition: transform var(--iz-duration-fast) var(--iz-easing-default);
   flex-shrink: 0;
 }
@@ -90,7 +92,7 @@
 .iz-tree__icon {
   display: inline-flex;
   align-items: center;
-  font-size: var(--iz-font-size-base);
+  font-size: var(--iz-font-size-md);
   flex-shrink: 0;
 }
 

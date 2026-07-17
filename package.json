@@ -6,7 +6,13 @@
     "start": "ng serve",
     "build": "ng build",
     "watch": "ng build --watch --configuration development",
-    "test": "ng test"
+    "test": "ng test",
+    "build:lib": "ng build @infozech/ui",
+    "test:lib": "ng test @infozech/ui --watch=false --browsers=ChromeHeadless",
+    "release:patch": "npm version patch --prefix projects/infozech/ui && npm run build:lib && git push && git push --tags",
+    "release:minor": "npm version minor --prefix projects/infozech/ui && npm run build:lib && git push && git push --tags",
+    "release:major": "npm version major --prefix projects/infozech/ui && npm run build:lib && git push && git push --tags",
+    "publish:lib": "npm publish dist/infozech/ui"
   },
   "private": true,
   "dependencies": {

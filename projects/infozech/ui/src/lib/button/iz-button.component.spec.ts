@@ -18,12 +18,13 @@ describe('IzButtonComponent', () => {
   it('should create', () => expect(component).toBeTruthy());
 
   it('defaults to primary type and medium size', () => {
-    expect(component.type).toBe('primary');
-    expect(component.size).toBe('medium');
+    expect(component.type()).toBe('primary');
+    expect(component.size()).toBe('medium');
   });
 
   it('does not emit clicked when disabled', () => {
-    component.disabled = true;
+    fixture.componentRef.setInput('disabled', true);
+    fixture.detectChanges();
     const spy = jasmine.createSpy();
     component.clicked.subscribe(spy);
     fixture.debugElement.nativeElement.querySelector('button').click();
@@ -39,7 +40,7 @@ describe('IzButtonComponent', () => {
 
   it('applies correct CSS class for each type', () => {
     (['primary', 'secondary', 'tertiary', 'tonal'] as const).forEach((t) => {
-      component.type = t;
+      fixture.componentRef.setInput('type', t);
       fixture.detectChanges();
       const btn = fixture.debugElement.nativeElement.querySelector('button');
       expect(btn.classList).toContain(`iz-btn--${t}`);

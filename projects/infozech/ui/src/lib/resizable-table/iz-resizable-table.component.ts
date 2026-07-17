@@ -2,8 +2,8 @@ import {
   ChangeDetectionStrategy,
   Component,
   HostListener,
-  Input,
   OnChanges,
+  input
 } from '@angular/core';
 
 /**
@@ -37,17 +37,18 @@ interface ResizingState {
 })
 export class IzResizableTableComponent implements OnChanges {
   /** Column definitions with initial pixel widths. */
-  @Input() columns: IzResizableColumn[] = [];
+  readonly columns = input<IzResizableColumn[]>([]);
 
   /** Row data objects keyed by column key. */
-  @Input() rows: Record<string, unknown>[] = [];
+  readonly rows = input<Record<string, unknown>[]>([]);
 
   protected colWidths: number[] = [];
   protected resizing: ResizingState | null = null;
 
   ngOnChanges(): void {
-    if (this.colWidths.length !== this.columns.length) {
-      this.colWidths = this.columns.map((c) => c.width);
+    const columns = this.columns();
+    if (this.colWidths.length !== columns.length) {
+      this.colWidths = columns.map((c) => c.width);
     }
   }
 

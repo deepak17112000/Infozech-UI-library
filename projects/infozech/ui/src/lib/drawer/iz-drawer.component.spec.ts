@@ -19,13 +19,13 @@ describe('IzDrawerComponent', () => {
   });
 
   it('shows drawer when open=true', () => {
-    component.open = true;
+    fixture.componentRef.setInput('open', true);
     fixture.detectChanges();
     expect(fixture.nativeElement.querySelector('.iz-drawer-backdrop')).toBeTruthy();
   });
 
   it('emits closed on close button click', () => {
-    component.open = true;
+    fixture.componentRef.setInput('open', true);
     fixture.detectChanges();
     const spy = jasmine.createSpy();
     component.closed.subscribe(spy);
@@ -34,8 +34,8 @@ describe('IzDrawerComponent', () => {
   });
 
   it('applies placement class', () => {
-    component.open = true;
-    component.placement = 'left';
+    fixture.componentRef.setInput('open', true);
+    fixture.componentRef.setInput('placement', 'left');
     fixture.detectChanges();
     expect(fixture.nativeElement.querySelector('.iz-drawer--left')).toBeTruthy();
   });

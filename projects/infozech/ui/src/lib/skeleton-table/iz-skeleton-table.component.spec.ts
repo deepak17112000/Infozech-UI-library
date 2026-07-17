@@ -9,8 +9,8 @@ describe('IzSkeletonTableComponent', () => {
     await TestBed.configureTestingModule({ imports: [IzSkeletonTableComponent] }).compileComponents();
     fixture = TestBed.createComponent(IzSkeletonTableComponent);
     component = fixture.componentInstance;
-    component.rows = 3;
-    component.columns = 4;
+    fixture.componentRef.setInput('rows', 3);
+    fixture.componentRef.setInput('columns', 4);
     fixture.detectChanges();
   });
 

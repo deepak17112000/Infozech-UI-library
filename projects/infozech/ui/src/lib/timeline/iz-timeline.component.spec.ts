@@ -19,7 +19,7 @@ describe('IzTimelineComponent', () => {
 
     fixture = TestBed.createComponent(IzTimelineComponent);
     component = fixture.componentInstance;
-    component.items = MOCK_ITEMS;
+    fixture.componentRef.setInput('items', MOCK_ITEMS);
     fixture.detectChanges();
   });
 
@@ -33,13 +33,13 @@ describe('IzTimelineComponent', () => {
   });
 
   it('should default to vertical orientation', () => {
-    expect(component.orientation).toBe('vertical');
+    expect(component.orientation()).toBe('vertical');
     const host = fixture.nativeElement.querySelector('.iz-timeline--vertical');
     expect(host).toBeTruthy();
   });
 
   it('should apply horizontal class when orientation is horizontal', () => {
-    component.orientation = 'horizontal';
+    fixture.componentRef.setInput('orientation', 'horizontal');
     fixture.detectChanges();
     const host = fixture.nativeElement.querySelector('.iz-timeline--horizontal');
     expect(host).toBeTruthy();

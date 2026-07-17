@@ -1,0 +1,64 @@
+<nav class="iz-top-nav" [class.iz-top-nav--elevated]="elevated()" role="navigation" aria-label="Top navigation">
+  <div class="iz-top-nav__left">
+    @if (showBack()) {
+      <button class="iz-top-nav__icon-btn" type="button" [attr.aria-label]="backLabel()" (click)="back.emit()">
+        <iz-icon name="arrow-left" [size]="20" />
+      </button>
+    }
+    @if (title()) {
+      <h1 class="iz-top-nav__title">{{ title() }}</h1>
+    }
+    <ng-content select="[topNavStart]" />
+  </div>
+
+  <div class="iz-top-nav__right">
+    <ng-content select="[topNavActions]" />
+
+    @if (showApps()) {
+      <button class="iz-top-nav__icon-btn" type="button" aria-label="Apps" (click)="appsClick.emit()">
+        <iz-icon name="grid" [size]="20" />
+      </button>
+    }
+
+    @if (showNotifications()) {
+      <button class="iz-top-nav__icon-btn" type="button" aria-label="Notifications" (click)="notificationsClick.emit()">
+        <iz-icon name="bell" [size]="20" />
+        @if (notificationCount() > 0) {
+          <span class="iz-top-nav__dot" aria-hidden="true"></span>
+        }
+      </button>
+    }
+
+    @if (user(); as u) {
+      <div class="iz-top-nav__user">
+        <button
+          class="iz-top-nav__user-btn"
+          type="button"
+          [attr.aria-expanded]="userMenuOpen"
+          aria-haspopup="menu"
+          [attr.aria-label]="'Account menu for ' + u.name"
+          (click)="toggleUserMenu()"
+        >
+          @if (u.avatar) {
+            <img class="iz-top-nav__avatar" [src]="u.avatar" [alt]="u.name" />
+          } @else {
+            <span class="iz-top-nav__avatar iz-top-nav__avatar--initials" aria-hidden="true">{{ getInitials(u.name) }}</span>
+          }
+          <span class="iz-top-nav__user-name">{{ u.name }}</span>
+          <iz-icon class="iz-top-nav__chevron" name="chevron-down" [size]="16" />
+        </button>
+
+        @if (userMenuOpen) {
+          <div class="iz-top-nav__user-menu" role="menu" aria-label="Account menu">
+            <div class="iz-top-nav__user-info">
+              <span class="iz-top-nav__user-fullname">{{ u.name }}</span>
+              <span class="iz-top-nav__user-email">{{ u.email }}</span>
+            </div>
+            <div class="iz-top-nav__menu-divider" role="separator"></div>
+            <ng-content select="[userMenuItems]" />
+          </div>
+        }
+      </div>
+    }
+  </div>
+</nav>

@@ -1,44 +1,50 @@
-import { ChangeDetectionStrategy, Component, EventEmitter, Input, Output, booleanAttribute } from '@angular/core';
+import { ChangeDetectionStrategy, Component, input, model } from '@angular/core';
 import { CommonModule } from '@angular/common';
+import { IzIconComponent, IzIconName } from '../icon/iz-icon.component';
 
 /**
  * Button Group / Switch Button — segmented control for mutually exclusive options.
  *
- * Figma: node 9038:22335 | Selector: iz-button-group
+ * Figma: node 9038:22335 ("Switch / Split Button") | Selectors: iz-button-group, iz-split-button
+ * The Figma node is a segmented "switch" (COMPONENT_SET "Button Group" with
+ * State=Selected/Unselected × Size=Medium/Small) — this component is its 1:1
+ * implementation. `iz-split-button` is provided as an alias selector to match the
+ * design-system component index; both selectors render this same component.
  * Annotation: View toggles (List/Grid/Map), filter mode switching, display density.
  * States: Selected / Unselected × Size: Medium(40px) / Small(36px)
  *
  * @example
  * <iz-button-group [options]="views" [value]="activeView" (valueChange)="activeView=$event" />
+ * <iz-split-button [options]="views" [(value)]="activeView" />
  */
 
 export interface IzButtonGroupOption {
   label: string;
   value: string;
-  icon?: string;
+  icon?: IzIconName;
   disabled?: boolean;
 }
 
 export type IzButtonGroupSize = 'small' | 'medium';
 
 @Component({
-  selector: 'iz-button-group',
+  selector: 'iz-button-group, iz-split-button',
   standalone: true,
-  imports: [CommonModule],
+  imports: [CommonModule, IzIconComponent],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <div class="iz-btn-group" [class]="'iz-btn-group--' + size" role="group" [attr.aria-label]="ariaLabel">
-      @for (opt of options; track opt.value) {
+    <div class="iz-btn-group" [class]="'iz-btn-group--' + size()" role="group" [attr.aria-label]="ariaLabel()">
+      @for (opt of options(); track opt.value) {
         <button
           class="iz-btn-group__btn"
-          [class.iz-btn-group__btn--selected]="opt.value === value"
+          [class.iz-btn-group__btn--selected]="opt.value === value()"
           [disabled]="opt.disabled || null"
-          [attr.aria-pressed]="opt.value === value"
+          [attr.aria-pressed]="opt.value === value()"
           (click)="select(opt.value)"
         >
           @if (opt.icon) {
             <span class="iz-btn-group__icon" aria-hidden="true">
-              <i class="iz-icon">{{ opt.icon }}</i>
+              <iz-icon [name]="opt.icon" [size]="16" />
             </span>
           }
           @if (opt.label) {
@@ -52,24 +58,20 @@ export type IzButtonGroupSize = 'small' | 'medium';
 })
 export class IzButtonGroupComponent {
   /** List of toggle options. */
-  @Input() options: IzButtonGroupOption[] = [];
+  readonly options = input<IzButtonGroupOption[]>([]);
 
-  /** Currently selected value. */
-  @Input() value = '';
+  /** Currently selected value. Two-way bindable; emits `valueChange`. */
+  readonly value = model('');
 
   /** Size variant — medium (40px) or small (36px). */
-  @Input() size: IzButtonGroupSize = 'medium';
+  readonly size = input<IzButtonGroupSize>('medium');
 
   /** Accessible label for the group element. */
-  @Input() ariaLabel = 'Button group';
-
-  /** Emits the newly selected value on change. */
-  @Output() readonly valueChange = new EventEmitter<string>();
+  readonly ariaLabel = input('Button group');
 
   protected select(val: string): void {
-    if (val !== this.value) {
-      this.value = val;
-      this.valueChange.emit(val);
+    if (val !== this.value()) {
+      this.value.set(val);
     }
   }
 }

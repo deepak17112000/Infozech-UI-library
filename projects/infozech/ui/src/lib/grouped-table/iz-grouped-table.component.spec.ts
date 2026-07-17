@@ -26,9 +26,9 @@ describe('IzGroupedTableComponent', () => {
 
     fixture = TestBed.createComponent(IzGroupedTableComponent);
     component = fixture.componentInstance;
-    component.columns = COLUMNS;
-    component.rows = ROWS;
-    component.groupBy = 'dept';
+    fixture.componentRef.setInput('columns', COLUMNS);
+    fixture.componentRef.setInput('rows', ROWS);
+    fixture.componentRef.setInput('groupBy', 'dept');
     fixture.detectChanges();
   });
 
@@ -37,13 +37,13 @@ describe('IzGroupedTableComponent', () => {
   });
 
   it('should create 3 groups from dept column', () => {
-    const groups = component['groups']();
+    const groups = (component as any).groups();
     expect(groups.length).toBe(3);
   });
 
   it('should group rows correctly', () => {
-    const groups = component['groups']();
-    const engGroup = groups.find((g) => g.key === 'Engineering');
+    const groups = (component as any).groups();
+    const engGroup = groups.find((g: { key: string }) => g.key === 'Engineering');
     expect(engGroup?.rows.length).toBe(2);
   });
 
@@ -54,7 +54,7 @@ describe('IzGroupedTableComponent', () => {
 
   it('should render group count badge', () => {
     const firstCount = fixture.nativeElement.querySelector('.iz-grouped-table__group-count') as HTMLElement;
-    expect(firstCount.textContent.trim()).toContain('2');
+    expect(firstCount!.textContent!.trim()).toContain('2');
   });
 
   it('should collapse a group when toggle button is clicked', () => {
@@ -62,7 +62,7 @@ describe('IzGroupedTableComponent', () => {
     toggleBtn.click();
     fixture.detectChanges();
 
-    const groups = component['groups']();
+    const groups = (component as any).groups();
     expect(groups[0].collapsed).toBeTrue();
   });
 
@@ -83,22 +83,22 @@ describe('IzGroupedTableComponent', () => {
     toggleBtn.click();
     fixture.detectChanges();
 
-    const groups = component['groups']();
+    const groups = (component as any).groups();
     expect(groups[0].collapsed).toBeFalse();
   });
 
   it('should show all rows grouped under "All" when no groupBy key', () => {
-    component.groupBy = '';
+    fixture.componentRef.setInput('groupBy', '');
     fixture.detectChanges();
 
-    const groups = component['groups']();
+    const groups = (component as any).groups();
     expect(groups.length).toBe(1);
     expect(groups[0].key).toBe('All');
     expect(groups[0].rows.length).toBe(5);
   });
 
   it('should show empty state when rows is empty', () => {
-    component.rows = [];
+    fixture.componentRef.setInput('rows', []);
     fixture.detectChanges();
 
     const empty = fixture.nativeElement.querySelector('.iz-grouped-table__empty');
@@ -106,7 +106,7 @@ describe('IzGroupedTableComponent', () => {
   });
 
   it('should show loading spinner when loading is true', () => {
-    component.loading = true;
+    fixture.componentRef.setInput('loading', true);
     fixture.detectChanges();
 
     const spinner = fixture.nativeElement.querySelector('.iz-grouped-table__spinner');
@@ -114,7 +114,7 @@ describe('IzGroupedTableComponent', () => {
   });
 
   it('should not show toggle buttons when groupCollapsible is false', () => {
-    component.groupCollapsible = false;
+    fixture.componentRef.setInput('groupCollapsible', false);
     fixture.detectChanges();
 
     const toggleBtns = fixture.nativeElement.querySelectorAll('.iz-grouped-table__toggle-btn');

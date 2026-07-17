@@ -1,7 +1,7 @@
 import {
   Component,
   ChangeDetectionStrategy,
-  Input,
+  input
 } from '@angular/core';
 
 export interface AvatarItem {
@@ -15,11 +15,11 @@ export interface AvatarItem {
   standalone: true,
   imports: [],
   template: `
-    <div class="iz-avatar-group" [class]="'iz-avatar-group--' + size">
+    <div class="iz-avatar-group" [class]="'iz-avatar-group--' + size()">
       @for (avatar of visibleAvatars; track avatar.name; let i = $index) {
         <div
           class="iz-avatar"
-          [class]="'iz-avatar--' + size"
+          [class]="'iz-avatar--' + size()"
           [title]="avatar.name"
         >
           @if (avatar.src) {
@@ -33,7 +33,7 @@ export interface AvatarItem {
         </div>
       }
       @if (overflowCount > 0) {
-        <div class="iz-avatar iz-avatar--overflow" [class]="'iz-avatar--' + size">
+        <div class="iz-avatar iz-avatar--overflow" [class]="'iz-avatar--' + size()">
           <span class="iz-avatar__overflow-label">+{{ overflowCount }}</span>
         </div>
       }
@@ -43,16 +43,16 @@ export interface AvatarItem {
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class IzAvatarGroupComponent {
-  @Input() avatars: AvatarItem[] = [];
-  @Input() max: number = 5;
-  @Input() size: 'xs' | 'sm' | 'md' | 'lg' = 'md';
+  readonly avatars = input<AvatarItem[]>([]);
+  readonly max = input<number>(5);
+  readonly size = input<'xs' | 'sm' | 'md' | 'lg' | 'xl'>('md');
 
   get visibleAvatars(): AvatarItem[] {
-    return this.avatars.slice(0, this.max);
+    return this.avatars().slice(0, this.max());
   }
 
   get overflowCount(): number {
-    return Math.max(0, this.avatars.length - this.max);
+    return Math.max(0, this.avatars().length - this.max());
   }
 
   getInitials(name: string): string {

@@ -18,7 +18,7 @@ describe('IzDescriptionListComponent', () => {
 
     fixture = TestBed.createComponent(IzDescriptionListComponent);
     component = fixture.componentInstance;
-    component.items = MOCK_ITEMS;
+    fixture.componentRef.setInput('items', MOCK_ITEMS);
     fixture.detectChanges();
   });
 
@@ -49,7 +49,7 @@ describe('IzDescriptionListComponent', () => {
   });
 
   it('should apply vertical layout class when layout is vertical', () => {
-    component.layout = 'vertical';
+    fixture.componentRef.setInput('layout', 'vertical');
     fixture.detectChanges();
     const dl = fixture.nativeElement.querySelector('.iz-description-list');
     expect(dl.classList).toContain('iz-description-list--vertical');
@@ -63,7 +63,7 @@ describe('IzDescriptionListComponent', () => {
   });
 
   it('should set column count via CSS variable', () => {
-    component.columns = 3;
+    fixture.componentRef.setInput('columns', 3);
     fixture.detectChanges();
     const dl = fixture.nativeElement.querySelector('.iz-description-list') as HTMLElement;
     expect(dl.style.getPropertyValue('--iz-dl-columns')).toBe('3');

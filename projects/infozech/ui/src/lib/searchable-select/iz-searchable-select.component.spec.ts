@@ -1,3 +1,4 @@
+import { ChangeDetectionStrategy } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { IzSearchableSelectComponent } from './iz-searchable-select.component';
 
@@ -12,10 +13,12 @@ describe('IzSearchableSelectComponent', () => {
   let component: IzSearchableSelectComponent;
 
   beforeEach(async () => {
-    await TestBed.configureTestingModule({ imports: [IzSearchableSelectComponent] }).compileComponents();
+    await TestBed.configureTestingModule({ imports: [IzSearchableSelectComponent] })
+      .overrideComponent(IzSearchableSelectComponent, { set: { changeDetection: ChangeDetectionStrategy.Default } })
+      .compileComponents();
     fixture = TestBed.createComponent(IzSearchableSelectComponent);
     component = fixture.componentInstance;
-    component.options = OPTIONS;
+    fixture.componentRef.setInput('options', OPTIONS);
     fixture.detectChanges();
   });
 

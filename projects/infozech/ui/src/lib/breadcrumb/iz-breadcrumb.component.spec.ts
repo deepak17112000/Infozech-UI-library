@@ -19,7 +19,7 @@ describe('IzBreadcrumbComponent', () => {
 
     fixture   = TestBed.createComponent(IzBreadcrumbComponent);
     component = fixture.componentInstance;
-    component.items = crumbs;
+    fixture.componentRef.setInput('items', crumbs);
     fixture.detectChanges();
   });
 
@@ -43,30 +43,30 @@ describe('IzBreadcrumbComponent', () => {
   });
 
   it('collapses middle items when maxVisible is set', () => {
-    component.items = [
+    fixture.componentRef.setInput('items', [
       { label: 'A', route: '/a' },
       { label: 'B', route: '/b' },
       { label: 'C', route: '/c' },
       { label: 'D', route: '/d' },
       { label: 'E' },
-    ];
-    component.maxVisible = 3;
+    ]);
+    fixture.componentRef.setInput('maxVisible', 3);
     fixture.detectChanges();
     const ellipsis = fixture.nativeElement.querySelector('.iz-breadcrumb__ellipsis');
     expect(ellipsis).toBeTruthy();
   });
 
   it('expands all items after clicking ellipsis', () => {
-    component.items = [
+    fixture.componentRef.setInput('items', [
       { label: 'A', route: '/a' },
       { label: 'B', route: '/b' },
       { label: 'C', route: '/c' },
       { label: 'D', route: '/d' },
       { label: 'E' },
-    ];
-    component.maxVisible = 3;
+    ]);
+    fixture.componentRef.setInput('maxVisible', 3);
     fixture.detectChanges();
-    const ellipsis: HTMLElement = fixture.nativeElement.querySelector('.iz-breadcrumb__ellipsis');
+    const ellipsis: HTMLElement = fixture.nativeElement.querySelector('.iz-breadcrumb__ellipsis')!;
     ellipsis.click();
     fixture.detectChanges();
     const items = fixture.nativeElement.querySelectorAll('.iz-breadcrumb__item');

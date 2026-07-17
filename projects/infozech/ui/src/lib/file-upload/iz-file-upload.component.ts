@@ -3,13 +3,13 @@ import {
   ChangeDetectorRef,
   Component,
   ElementRef,
-  EventEmitter,
   inject,
-  Input,
-  Output,
   ViewChild,
   booleanAttribute,
+  input,
+  output
 } from '@angular/core';
+import { IzIconComponent } from '../icon/iz-icon.component';
 
 /**
  * File Upload component — drag-and-drop zone with click-to-select fallback.
@@ -24,21 +24,21 @@ import {
 @Component({
   selector: 'iz-file-upload',
   standalone: true,
-  imports: [],
+  imports: [IzIconComponent],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    @if (label) {
-      <span class="iz-file-upload__label">{{ label }}</span>
+    @if (label()) {
+      <span class="iz-file-upload__label">{{ label() }}</span>
     }
 
     <div
       class="iz-file-upload__zone"
       [class.iz-file-upload__zone--drag-over]="isDragOver"
-      [class.iz-file-upload__zone--disabled]="disabled"
+      [class.iz-file-upload__zone--disabled]="disabled()"
       [class.iz-file-upload__zone--has-files]="selectedFiles.length > 0"
-      [attr.aria-disabled]="disabled"
+      [attr.aria-disabled]="disabled()"
       role="button"
-      tabindex="{{ disabled ? -1 : 0 }}"
+      tabindex="{{ disabled() ? -1 : 0 }}"
       aria-label="Drop files here or click to browse"
       (click)="openFilePicker()"
       (keydown.enter)="openFilePicker()"
@@ -51,16 +51,16 @@ import {
         #fileInput
         type="file"
         class="iz-file-upload__native"
-        [accept]="accept"
-        [multiple]="multiple || null"
-        [disabled]="disabled || null"
+        [accept]="accept()"
+        [multiple]="multiple() || null"
+        [disabled]="disabled() || null"
         aria-hidden="true"
         tabindex="-1"
         (change)="onFileInputChange($event)"
       />
 
       <span class="iz-file-upload__icon" aria-hidden="true">
-        <i class="iz-icon">cloud_upload</i>
+        <iz-icon name="upload" [size]="24" />
       </span>
 
       <span class="iz-file-upload__cta">
@@ -69,10 +69,10 @@ import {
       </span>
 
       <span class="iz-file-upload__meta">
-        @if (accept !== '*') {
-          {{ accept }}&nbsp;&bull;&nbsp;
+        @if (accept() !== '*') {
+          {{ accept() }}&nbsp;&bull;&nbsp;
         }
-        Max {{ maxSizeMb }} MB{{ multiple ? ' per file' : '' }}
+        Max {{ maxSizeMb() }} MB{{ multiple() ? ' per file' : '' }}
       </span>
     </div>
 
@@ -80,7 +80,7 @@ import {
       <div class="iz-file-upload__errors" role="alert">
         @for (err of sizeErrors; track err) {
           <span class="iz-file-upload__error-item">
-            <i class="iz-icon" aria-hidden="true">error</i>
+            <iz-icon name="alert-circle" [size]="14" />
             {{ err }}
           </span>
         }
@@ -92,7 +92,7 @@ import {
         @for (file of selectedFiles; track file.name) {
           <li class="iz-file-upload__file-item">
             <span class="iz-file-upload__file-icon" aria-hidden="true">
-              <i class="iz-icon">insert_drive_file</i>
+              <iz-icon name="file" [size]="18" />
             </span>
             <span class="iz-file-upload__file-name">{{ file.name }}</span>
             <span class="iz-file-upload__file-size">{{ formatSize(file.size) }}</span>
@@ -102,40 +102,40 @@ import {
               [attr.aria-label]="'Remove ' + file.name"
               (click)="removeFile(file); $event.stopPropagation()"
             >
-              <i class="iz-icon" aria-hidden="true">close</i>
+              <iz-icon name="close" [size]="16" />
             </button>
           </li>
         }
       </ul>
     }
 
-    @if (hint && sizeErrors.length === 0) {
-      <span class="iz-file-upload__hint">{{ hint }}</span>
+    @if (hint() && sizeErrors.length === 0) {
+      <span class="iz-file-upload__hint">{{ hint() }}</span>
     }
   `,
   styleUrl: './iz-file-upload.component.css',
 })
 export class IzFileUploadComponent {
   /** Accepted file types (MIME types or extensions, comma-separated). */
-  @Input() accept = '*';
+  readonly accept = input('*');
 
   /** Allow selecting multiple files. */
-  @Input({ transform: booleanAttribute }) multiple = false;
+  readonly multiple = input(false, { transform: booleanAttribute });
 
   /** Maximum file size in megabytes. Files exceeding this are rejected. */
-  @Input() maxSizeMb = 10;
+  readonly maxSizeMb = input(10);
 
   /** Label shown above the drop zone. */
-  @Input() label = '';
+  readonly label = input('');
 
   /** Hint text shown below the drop zone. */
-  @Input() hint = '';
+  readonly hint = input('');
 
   /** Disables the upload zone. */
-  @Input({ transform: booleanAttribute }) disabled = false;
+  readonly disabled = input(false, { transform: booleanAttribute });
 
   /** Emits the list of valid selected files. */
-  @Output() readonly filesSelected = new EventEmitter<File[]>();
+  readonly filesSelected = output<File[]>();
 
   @ViewChild('fileInput') private readonly fileInput!: ElementRef<HTMLInputElement>;
 
@@ -146,12 +146,12 @@ export class IzFileUploadComponent {
   private readonly cdr = inject(ChangeDetectorRef);
 
   protected openFilePicker(): void {
-    if (this.disabled) return;
+    if (this.disabled()) return;
     this.fileInput.nativeElement.click();
   }
 
   protected onDragOver(event: DragEvent): void {
-    if (this.disabled) return;
+    if (this.disabled()) return;
     event.preventDefault();
     event.stopPropagation();
     this.isDragOver = true;
@@ -164,7 +164,7 @@ export class IzFileUploadComponent {
   }
 
   protected onDrop(event: DragEvent): void {
-    if (this.disabled) return;
+    if (this.disabled()) return;
     event.preventDefault();
     event.stopPropagation();
     this.isDragOver = false;
@@ -182,13 +182,13 @@ export class IzFileUploadComponent {
   }
 
   private processFiles(files: File[]): void {
-    const maxBytes = this.maxSizeMb * 1024 * 1024;
+    const maxBytes = this.maxSizeMb() * 1024 * 1024;
     const errors: string[] = [];
     const valid: File[] = [];
 
     for (const file of files) {
       if (file.size > maxBytes) {
-        errors.push(`"${file.name}" exceeds the ${this.maxSizeMb} MB limit.`);
+        errors.push(`"${file.name}" exceeds the ${this.maxSizeMb()} MB limit.`);
       } else {
         valid.push(file);
       }
@@ -197,7 +197,7 @@ export class IzFileUploadComponent {
     this.sizeErrors = errors;
 
     if (valid.length > 0) {
-      this.selectedFiles = this.multiple
+      this.selectedFiles = this.multiple()
         ? [...this.selectedFiles, ...valid]
         : valid;
       this.filesSelected.emit([...this.selectedFiles]);

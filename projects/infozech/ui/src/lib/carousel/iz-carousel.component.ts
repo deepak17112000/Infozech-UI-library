@@ -6,13 +6,14 @@ import {
   Component,
   ContentChildren,
   ElementRef,
-  Input,
   OnDestroy,
   QueryList,
   booleanAttribute,
   inject,
+  input
 } from '@angular/core';
 import { CommonModule } from '@angular/common';
+import { IzIconComponent } from '../icon/iz-icon.component';
 
 /**
  * Carousel component — slides via ng-content with navigation and auto-play.
@@ -37,7 +38,7 @@ export class IzCarouselSlideComponent {}
 @Component({
   selector: 'iz-carousel',
   standalone: true,
-  imports: [CommonModule],
+  imports: [CommonModule, IzIconComponent],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <div
@@ -49,13 +50,13 @@ export class IzCarouselSlideComponent {}
         <div
           class="iz-carousel__track"
           [style.transform]="'translateX(-' + currentIndex * 100 + '%)'"
-          [attr.aria-live]="autoPlay ? 'off' : 'polite'"
+          [attr.aria-live]="autoPlay() ? 'off' : 'polite'"
         >
           <ng-content />
         </div>
       </div>
 
-      @if (showArrows && slideCount > 1) {
+      @if (showArrows() && slideCount > 1) {
         <button
           class="iz-carousel__arrow iz-carousel__arrow--prev"
           type="button"
@@ -63,9 +64,7 @@ export class IzCarouselSlideComponent {}
           [disabled]="currentIndex === 0 || null"
           (click)="prev()"
         >
-          <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
-            <path d="M12 5L7 10L12 15" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
-          </svg>
+          <iz-icon name="chevron-left" [size]="20" />
         </button>
 
         <button
@@ -75,13 +74,11 @@ export class IzCarouselSlideComponent {}
           [disabled]="currentIndex === slideCount - 1 || null"
           (click)="next()"
         >
-          <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
-            <path d="M8 5L13 10L8 15" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
-          </svg>
+          <iz-icon name="chevron-right" [size]="20" />
         </button>
       }
 
-      @if (showDots && slideCount > 1) {
+      @if (showDots() && slideCount > 1) {
         <div class="iz-carousel__dots" role="tablist" [attr.aria-label]="'Slide navigation'">
           @for (dot of dotArray; track $index) {
             <button
@@ -104,16 +101,16 @@ export class IzCarouselComponent implements AfterContentInit, OnDestroy {
   private readonly cdr = inject(ChangeDetectorRef);
 
   /** Automatically advance slides. */
-  @Input({ transform: booleanAttribute }) autoPlay = false;
+  readonly autoPlay = input(false, { transform: booleanAttribute });
 
   /** Auto-play interval in milliseconds. */
-  @Input() interval = 3000;
+  readonly interval = input(3000);
 
   /** Show dot indicators. */
-  @Input({ transform: booleanAttribute }) showDots = true;
+  readonly showDots = input(true, { transform: booleanAttribute });
 
   /** Show previous/next arrow buttons. */
-  @Input({ transform: booleanAttribute }) showArrows = true;
+  readonly showArrows = input(true, { transform: booleanAttribute });
 
   @ContentChildren(IzCarouselSlideComponent) private slides!: QueryList<IzCarouselSlideComponent>;
 
@@ -135,7 +132,7 @@ export class IzCarouselComponent implements AfterContentInit, OnDestroy {
       this.cdr.markForCheck();
     });
 
-    if (this.autoPlay && this.slideCount > 1) {
+    if (this.autoPlay() && this.slideCount > 1) {
       this.startAutoPlay();
     }
   }
@@ -186,7 +183,7 @@ export class IzCarouselComponent implements AfterContentInit, OnDestroy {
         this.currentIndex = 0;
       }
       this.cdr.markForCheck();
-    }, this.interval);
+    }, this.interval());
   }
 
   private stopAutoPlay(): void {

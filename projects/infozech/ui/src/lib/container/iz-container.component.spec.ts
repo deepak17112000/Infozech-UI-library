@@ -14,7 +14,7 @@ describe('IzContainerComponent', () => {
 
   it('should create', () => expect(component).toBeTruthy());
   it('applies maxWidth class', () => {
-    component.maxWidth = 'lg';
+    fixture.componentRef.setInput('maxWidth', 'lg');
     fixture.detectChanges();
     expect(fixture.nativeElement.querySelector('.iz-container--lg')).toBeTruthy();
   });

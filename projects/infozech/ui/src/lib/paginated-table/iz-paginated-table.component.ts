@@ -1,9 +1,10 @@
 import {
   ChangeDetectionStrategy,
   Component,
-  Input,
   booleanAttribute,
+  input
 } from '@angular/core';
+import { IzIconComponent } from '../icon/iz-icon.component';
 
 /**
  * Paginated Table component — wraps a basic table with built-in client-side pagination controls.
@@ -25,32 +26,33 @@ export interface IzTableColumn {
 @Component({
   selector: 'iz-paginated-table',
   standalone: true,
+  imports: [IzIconComponent],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './iz-paginated-table.component.html',
   styleUrl: './iz-paginated-table.component.css',
 })
 export class IzPaginatedTableComponent {
   /** Column definitions. */
-  @Input() columns: IzTableColumn[] = [];
+  readonly columns = input<IzTableColumn[]>([]);
 
   /** Full dataset — sliced internally per page. */
-  @Input() rows: Record<string, unknown>[] = [];
+  readonly rows = input<Record<string, unknown>[]>([]);
 
   /** Number of rows to show per page. */
-  @Input() pageSize = 10;
+  readonly pageSize = input(10);
 
   /** Displays a loading state on the table when true. */
-  @Input({ transform: booleanAttribute }) loading = false;
+  readonly loading = input(false, { transform: booleanAttribute });
 
   protected page = 1;
 
   get pagedRows(): Record<string, unknown>[] {
-    const start = (this.page - 1) * this.pageSize;
-    return this.rows.slice(start, start + this.pageSize);
+    const start = (this.page - 1) * this.pageSize();
+    return this.rows().slice(start, start + this.pageSize());
   }
 
   get totalPages(): number {
-    return Math.max(1, Math.ceil(this.rows.length / this.pageSize));
+    return Math.max(1, Math.ceil(this.rows().length / this.pageSize()));
   }
 
   protected prevPage(): void {

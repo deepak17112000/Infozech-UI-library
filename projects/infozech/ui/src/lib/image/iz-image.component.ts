@@ -1,12 +1,12 @@
 import {
   ChangeDetectionStrategy,
   Component,
-  Input,
-  Output,
-  EventEmitter,
   booleanAttribute,
+  input,
+  output
 } from '@angular/core';
 import { CommonModule } from '@angular/common';
+import { IzIconComponent } from '../icon/iz-icon.component';
 
 /**
  * Image component — responsive image with aspect-ratio container and fallback support.
@@ -24,29 +24,29 @@ export type IzImageObjectFit = 'cover' | 'contain';
 @Component({
   selector: 'iz-image',
   standalone: true,
-  imports: [CommonModule],
+  imports: [CommonModule, IzIconComponent],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <div [class]="wrapperClasses" [style]="wrapperStyle">
       @if (!hasError) {
         <img
           [class]="imageClasses"
-          [src]="src"
-          [alt]="alt"
-          [loading]="lazy ? 'lazy' : 'eager'"
+          [src]="src()"
+          [alt]="alt()"
+          [loading]="lazy() ? 'lazy' : 'eager'"
           (error)="onError()"
           (load)="onLoad()"
         />
-      } @else if (fallback) {
+      } @else if (fallback()) {
         <img
           [class]="imageClasses"
-          [src]="fallback"
-          [alt]="alt"
+          [src]="fallback()"
+          [alt]="alt()"
           loading="eager"
         />
       } @else {
-        <div class="iz-image__placeholder" role="img" [attr.aria-label]="alt || 'Image unavailable'">
-          <span class="iz-image__placeholder-icon" aria-hidden="true">⬜</span>
+        <div class="iz-image__placeholder" role="img" [attr.aria-label]="alt() || 'Image unavailable'">
+          <span class="iz-image__placeholder-icon" aria-hidden="true"><iz-icon name="image" [size]="32" /></span>
         </div>
       }
     </div>
@@ -55,28 +55,28 @@ export type IzImageObjectFit = 'cover' | 'contain';
 })
 export class IzImageComponent {
   /** URL of the image to display. */
-  @Input() src = '';
+  readonly src = input('');
 
   /** Accessible description of the image. */
-  @Input() alt = '';
+  readonly alt = input('');
 
   /** Aspect ratio for the container. 'auto' uses natural dimensions. */
-  @Input() ratio: IzImageRatio = 'auto';
+  readonly ratio = input<IzImageRatio>('auto');
 
   /** CSS object-fit strategy for the image within its container. */
-  @Input() objectFit: IzImageObjectFit = 'cover';
+  readonly objectFit = input<IzImageObjectFit>('cover');
 
   /** Enables native lazy loading via the loading attribute. */
-  @Input({ transform: booleanAttribute }) lazy = true;
+  readonly lazy = input(true, { transform: booleanAttribute });
 
   /** Fallback image URL shown when the primary src fails to load. */
-  @Input() fallback = '';
+  readonly fallback = input('');
 
   /** Emits when the image fails to load. */
-  @Output() readonly imageError = new EventEmitter<void>();
+  readonly imageError = output<void>();
 
   /** Emits when the image has successfully loaded. */
-  @Output() readonly imageLoad = new EventEmitter<void>();
+  readonly imageLoad = output<void>();
 
   protected hasError = false;
 
@@ -88,16 +88,16 @@ export class IzImageComponent {
   };
 
   protected get wrapperClasses(): string {
-    return ['iz-image', `iz-image--ratio-${this.ratio.replace(':', 'x')}`].join(' ');
+    return ['iz-image', `iz-image--ratio-${this.ratio().replace(':', 'x')}`].join(' ');
   }
 
   protected get wrapperStyle(): Record<string, string> {
-    const aspectRatio = IzImageComponent.RATIO_MAP[this.ratio];
+    const aspectRatio = IzImageComponent.RATIO_MAP[this.ratio()];
     return aspectRatio ? { 'aspect-ratio': aspectRatio } : {};
   }
 
   protected get imageClasses(): string {
-    return ['iz-image__img', `iz-image__img--${this.objectFit}`].join(' ');
+    return ['iz-image__img', `iz-image__img--${this.objectFit()}`].join(' ');
   }
 
   protected onError(): void {

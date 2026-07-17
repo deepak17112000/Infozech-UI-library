@@ -26,66 +26,66 @@ describe('IzNotificationCenterComponent', () => {
   });
 
   it('should not render the panel when open is false', () => {
-    component.open = false;
+    fixture.componentRef.setInput('open', false);
     fixture.detectChanges();
     const panel = fixture.nativeElement.querySelector('.iz-notif-panel');
     expect(panel).toBeNull();
   });
 
   it('should render the panel when open is true', () => {
-    component.open = true;
+    fixture.componentRef.setInput('open', true);
     fixture.detectChanges();
     const panel = fixture.nativeElement.querySelector('.iz-notif-panel');
     expect(panel).not.toBeNull();
   });
 
   it('should emit notificationRead with the correct id on click', () => {
-    component.open = true;
-    component.notifications = MOCK_NOTIFICATIONS;
+    fixture.componentRef.setInput('open', true);
+    fixture.componentRef.setInput('notifications', MOCK_NOTIFICATIONS);
     fixture.detectChanges();
-    const spy = jest.spyOn(component.notificationRead, 'emit');
+    const spy = spyOn(component.notificationRead, 'emit');
     const items = fixture.nativeElement.querySelectorAll('.iz-notif');
     items[0].click();
     expect(spy).toHaveBeenCalledWith('1');
   });
 
   it('should emit allRead when mark all is clicked', () => {
-    component.open = true;
+    fixture.componentRef.setInput('open', true);
     fixture.detectChanges();
-    const spy = jest.spyOn(component.allRead, 'emit');
+    const spy = spyOn(component.allRead, 'emit');
     const btn = fixture.nativeElement.querySelector('.iz-notif-panel__mark-all');
     btn.click();
     expect(spy).toHaveBeenCalledTimes(1);
   });
 
   it('should emit closed when close button is clicked', () => {
-    component.open = true;
+    fixture.componentRef.setInput('open', true);
     fixture.detectChanges();
-    const spy = jest.spyOn(component.closed, 'emit');
+    const spy = spyOn(component.closed, 'emit');
     const btn = fixture.nativeElement.querySelector('.iz-notif-panel__close');
     btn.click();
     expect(spy).toHaveBeenCalledTimes(1);
   });
 
   it('should show empty state when notifications array is empty', () => {
-    component.open = true;
-    component.notifications = [];
+    fixture.componentRef.setInput('open', true);
+    fixture.componentRef.setInput('notifications', []);
     fixture.detectChanges();
     const empty = fixture.nativeElement.querySelector('.iz-notif-panel__empty');
     expect(empty).not.toBeNull();
   });
 
   it('should render all notification items', () => {
-    component.open = true;
-    component.notifications = MOCK_NOTIFICATIONS;
+    fixture.componentRef.setInput('open', true);
+    fixture.componentRef.setInput('notifications', MOCK_NOTIFICATIONS);
     fixture.detectChanges();
     const items = fixture.nativeElement.querySelectorAll('.iz-notif');
     expect(items.length).toBe(3);
   });
 
   it('should apply unread class to unread notifications', () => {
-    component.open = true;
-    component.notifications = MOCK_NOTIFICATIONS;
+    fixture.componentRef.setInput('open', true);
+    fixture.componentRef.setInput('notifications', MOCK_NOTIFICATIONS);
     fixture.detectChanges();
     const items = fixture.nativeElement.querySelectorAll('.iz-notif');
     expect(items[0].classList.contains('iz-notif--unread')).toBe(true);

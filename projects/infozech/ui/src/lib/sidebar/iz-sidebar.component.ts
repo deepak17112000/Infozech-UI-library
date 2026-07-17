@@ -1,87 +1,62 @@
 import {
   ChangeDetectionStrategy,
   Component,
-  EventEmitter,
-  Input,
-  Output,
-  booleanAttribute,
+  input,
+  model,
+  output,
 } from '@angular/core';
-import { CommonModule } from '@angular/common';
+import { IzIconComponent, IzIconName } from '../icon/iz-icon.component';
+
+/** A navigation entry in the sidebar. */
+export interface IzSidebarItem {
+  id: string;
+  label: string;
+  icon: IzIconName;
+  badge?: string | number;
+}
 
 /**
- * IzSidebarComponent
+ * Sidebar / Left Nav — collapsible vertical navigation.
  *
- * Collapsible vertical navigation sidebar. Supports programmatic control
- * via the `collapsed` input and emits `collapsedChange` for two-way binding.
- *
- * Figma node: 9009:16887
+ * Figma: node 9009:16887. Provide `items` for the built-in nav (icon + label rows,
+ * brand active state, collapsed → icon-only), or project custom content. White
+ * surface, right border. Use `[sidebarLogo]` / `[sidebarFooter]` slots for branding.
  *
  * @example
- * ```html
- * <iz-sidebar [(collapsed)]="sidebarCollapsed" width="280px">
- *   <nav>Navigation items here</nav>
+ * <iz-sidebar [items]="nav" [(activeId)]="active" [(collapsed)]="collapsed"
+ *             (itemSelect)="go($event)">
+ *   <img sidebarLogo src="logo.svg" alt="Brand" />
  * </iz-sidebar>
- * ```
  */
 @Component({
   selector: 'iz-sidebar',
   standalone: true,
-  imports: [CommonModule],
+  imports: [IzIconComponent],
   changeDetection: ChangeDetectionStrategy.OnPush,
-  template: `
-    <aside
-      class="iz-sidebar"
-      [class.iz-sidebar--collapsed]="collapsed"
-      [style.width]="collapsed ? collapsedWidth : width"
-      [attr.aria-expanded]="!collapsed"
-      aria-label="Sidebar navigation"
-    >
-      <button
-        class="iz-sidebar__toggle"
-        type="button"
-        [attr.aria-label]="collapsed ? 'Expand sidebar' : 'Collapse sidebar'"
-        (click)="toggle()"
-      >
-        <span class="iz-sidebar__toggle-icon" aria-hidden="true">
-          {{ collapsed ? '›' : '‹' }}
-        </span>
-      </button>
-      <div class="iz-sidebar__content">
-        <ng-content></ng-content>
-      </div>
-    </aside>
-  `,
+  templateUrl: './iz-sidebar.component.html',
   styleUrl: './iz-sidebar.component.css',
 })
 export class IzSidebarComponent {
-  /**
-   * Whether the sidebar is in collapsed state.
-   * Supports two-way binding via [(collapsed)].
-   */
-  @Input({ transform: booleanAttribute }) collapsed: boolean = false;
+  /** Navigation items; omit to project custom content via `<ng-content>`. */
+  readonly items = input<IzSidebarItem[]>([]);
+  /** Id of the active item (two-way bindable). */
+  readonly activeId = model<string>('');
+  /** Reserved for a future collapsed variant (not rendered yet). */
+  readonly collapsed = model<boolean>(false);
+  /** Reserved width input (the rail is currently a fixed 80px). */
+  readonly width = input<string>('80px');
+  /** Reserved collapsed width (unused until the collapsed variant returns). */
+  readonly collapsedWidth = input<string>('64px');
 
-  /**
-   * Width of the sidebar when expanded.
-   * @default '240px'
-   */
-  @Input() width: string = '240px';
+  /** Emitted with the selected item. */
+  readonly itemSelect = output<IzSidebarItem>();
 
-  /**
-   * Width of the sidebar when collapsed.
-   * @default '64px'
-   */
-  @Input() collapsedWidth: string = '64px';
+  protected select(item: IzSidebarItem): void {
+    this.activeId.set(item.id);
+    this.itemSelect.emit(item);
+  }
 
-  /**
-   * Emits the new collapsed state whenever the toggle button is clicked.
-   */
-  @Output() collapsedChange = new EventEmitter<boolean>();
-
-  /**
-   * Toggles the sidebar between collapsed and expanded states.
-   */
   toggle(): void {
-    this.collapsed = !this.collapsed;
-    this.collapsedChange.emit(this.collapsed);
+    this.collapsed.set(!this.collapsed());
   }
 }

@@ -1,3 +1,4 @@
+import { ChangeDetectionStrategy } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { IzTooltipComponent } from './iz-tooltip.component';
 
@@ -8,11 +9,13 @@ describe('IzTooltipComponent', () => {
   beforeEach(async () => {
     await TestBed.configureTestingModule({
       imports: [IzTooltipComponent],
-    }).compileComponents();
+    })
+      .overrideComponent(IzTooltipComponent, { set: { changeDetection: ChangeDetectionStrategy.Default } })
+      .compileComponents();
 
     fixture = TestBed.createComponent(IzTooltipComponent);
     component = fixture.componentInstance;
-    component.content = 'Tooltip text';
+    fixture.componentRef.setInput('content', 'Tooltip text');
     fixture.detectChanges();
   });
 
@@ -63,7 +66,7 @@ describe('IzTooltipComponent', () => {
   });
 
   it('should not show bubble when disabled is true', () => {
-    component.disabled = true;
+    fixture.componentRef.setInput('disabled', true);
     fixture.detectChanges();
     const wrap: HTMLElement = fixture.nativeElement.querySelector('.iz-tooltip-wrap');
     wrap.dispatchEvent(new MouseEvent('mouseenter'));
@@ -73,7 +76,7 @@ describe('IzTooltipComponent', () => {
   });
 
   it('should apply placement class', () => {
-    component.placement = 'bottom';
+    fixture.componentRef.setInput('placement', 'bottom');
     fixture.detectChanges();
     component.show();
     fixture.detectChanges();

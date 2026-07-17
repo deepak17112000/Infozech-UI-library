@@ -1,16 +1,16 @@
 <div
   class="iz-card"
-  [class]="'iz-card--' + variant + ' iz-card--pad-' + padding"
-  [class.iz-card--clickable]="clickable"
-  [attr.tabindex]="clickable ? 0 : null"
-  [attr.role]="clickable ? 'button' : null"
+  [class]="'iz-card--' + variant() + ' iz-card--pad-' + padding() + ' iz-card--tone-' + tone()"
+  [class.iz-card--clickable]="clickable()"
+  [attr.tabindex]="clickable() ? 0 : null"
+  [attr.role]="clickable() ? 'button' : null"
 >
-  @if (title) {
+  @if (title()) {
     <div class="iz-card__header">
       <ng-content select="[izCardHeader]"></ng-content>
-      <h3 class="iz-card__title">{{ title }}</h3>
-      @if (subtitle) {
-        <p class="iz-card__subtitle">{{ subtitle }}</p>
+      <h3 class="iz-card__title">{{ title() }}</h3>
+      @if (subtitle()) {
+        <p class="iz-card__subtitle">{{ subtitle() }}</p>
       }
     </div>
   } @else {

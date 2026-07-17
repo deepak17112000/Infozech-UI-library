@@ -1,11 +1,11 @@
-import { ChangeDetectionStrategy, Component, Input, booleanAttribute } from '@angular/core';
+import { ChangeDetectionStrategy, Component, booleanAttribute, input } from '@angular/core';
 
 @Component({
   selector: 'iz-dashboard-layout',
   standalone: true,
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <div class="iz-dashboard" [class.iz-dashboard--sidebar-collapsed]="sidebarCollapsed">
+    <div class="iz-dashboard" [class.iz-dashboard--sidebar-collapsed]="sidebarCollapsed()">
       <aside class="iz-dashboard__sidebar">
         <ng-content select="[izDashboardSidebar]"></ng-content>
       </aside>
@@ -22,6 +22,6 @@ import { ChangeDetectionStrategy, Component, Input, booleanAttribute } from '@an
   styleUrl: './iz-dashboard-layout.component.css',
 })
 export class IzDashboardLayoutComponent {
-  @Input() sidebarWidth = '240px';
-  @Input({ transform: booleanAttribute }) sidebarCollapsed = false;
+  readonly sidebarWidth = input('240px');
+  readonly sidebarCollapsed = input(false, { transform: booleanAttribute });
 }

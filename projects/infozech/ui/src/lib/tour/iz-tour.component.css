@@ -1,7 +1,7 @@
 .iz-tour-overlay {
   position: fixed;
   inset: 0;
-  background-color: rgba(0, 0, 0, 0.5);
+  background-color: var(--iz-bg-overlay);
   z-index: var(--iz-z-modal, 400);
   display: flex;
   align-items: center;
@@ -48,7 +48,7 @@
 }
 
 .iz-tour-card__skip:focus-visible {
-  outline: 2px solid var(--iz-brand-primary);
+  outline: var(--iz-focus-ring-width) solid var(--iz-focus-ring-color);
   outline-offset: 2px;
   border-radius: var(--iz-radius-sm);
 }
@@ -109,7 +109,7 @@
 }
 
 .iz-btn:focus-visible {
-  outline: 2px solid var(--iz-brand-primary);
+  outline: var(--iz-focus-ring-width) solid var(--iz-focus-ring-color);
   outline-offset: 2px;
 }
 

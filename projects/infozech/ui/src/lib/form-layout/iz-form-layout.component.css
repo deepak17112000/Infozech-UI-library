@@ -4,18 +4,65 @@
   width: 100%;
 }
 
-.iz-form-layout__header { display: flex; flex-direction: column; gap: var(--iz-spacing-1); }
-.iz-form-layout__title { margin: 0; font-size: var(--iz-font-size-lg); font-weight: var(--iz-font-weight-semibold); color: var(--iz-text-primary); }
-.iz-form-layout__subtitle { margin: 0; font-size: var(--iz-font-size-sm); color: var(--iz-text-tertiary); }
+/* ── Header (with optional accordion toggle + meta) ── */
+.iz-form-layout__header {
+  display:     flex;
+  align-items: center;
+  gap:         var(--iz-spacing-3);
+  flex-wrap:   wrap;
+}
 
+.iz-form-layout__title {
+  margin:      0;
+  font-size:   var(--iz-font-size-lg);
+  font-weight: var(--iz-font-weight-semibold);
+  color:       var(--iz-text-primary);
+}
+
+.iz-form-layout__toggle {
+  display:     inline-flex;
+  align-items: center;
+  gap:         var(--iz-spacing-2);
+  padding:     0;
+  border:      none;
+  background:  transparent;
+  cursor:      pointer;
+  color:       var(--iz-text-secondary);
+  font:        inherit;
+}
+.iz-form-layout__toggle:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 var(--iz-focus-ring-width) var(--iz-focus-ring-color);
+  border-radius: var(--iz-radius-sm);
+}
+
+.iz-form-layout__meta {
+  font-size: var(--iz-font-size-sm);
+  color:     var(--iz-text-tertiary);
+}
+
+.iz-form-layout__subtitle {
+  margin:    0;
+  font-size: var(--iz-font-size-sm);
+  color:     var(--iz-text-tertiary);
+}
+
+/* ── Field areas ── */
 .iz-form-layout__fields {
   display: flex; flex-direction: column; gap: var(--iz-spacing-4);
 }
 .iz-form-layout--grid .iz-form-layout__fields {
   display: grid;
   grid-template-columns: repeat(var(--iz-form-cols, 1), 1fr);
-  gap: var(--iz-spacing-4) var(--iz-spacing-6);
+  gap: var(--iz-spacing-5) var(--iz-spacing-6);
 }
+/* Responsive: collapse the grid to a single column on narrow viewports. */
+@media (max-width: 768px) {
+  .iz-form-layout--grid .iz-form-layout__fields {
+    grid-template-columns: 1fr;
+  }
+}
+
 .iz-form-layout--horizontal .iz-form-layout__fields {
   display: flex; flex-direction: row; flex-wrap: wrap; gap: var(--iz-spacing-4);
 }

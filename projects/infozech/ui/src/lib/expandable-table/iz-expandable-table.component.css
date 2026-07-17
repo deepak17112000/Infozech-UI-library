@@ -9,20 +9,20 @@
   width: 100%;
   border-collapse: collapse;
   font-size: var(--iz-font-size-sm, 0.875rem);
-  color: var(--iz-text-primary, #111827);
+  color: var(--iz-text-primary);
 }
 
 /* Header */
 .iz-exp-table__head {
-  background: var(--iz-bg-secondary, #f9fafb);
+  background: var(--iz-bg-secondary);
 }
 
 .iz-exp-table__th {
   padding: var(--iz-spacing-3, 0.75rem) var(--iz-spacing-4, 1rem);
   text-align: left;
   font-weight: var(--iz-font-weight-semibold, 600);
-  color: var(--iz-text-secondary, #374151);
-  border-bottom: 2px solid var(--iz-border-primary, #e5e7eb);
+  color: var(--iz-text-secondary);
+  border-bottom: 2px solid var(--iz-border-primary);
   white-space: nowrap;
 }
 
@@ -34,8 +34,8 @@
 /* Body */
 .iz-exp-table__td {
   padding: var(--iz-spacing-3, 0.75rem) var(--iz-spacing-4, 1rem);
-  color: var(--iz-text-primary, #111827);
-  border-bottom: 1px solid var(--iz-border-primary, #e5e7eb);
+  color: var(--iz-text-primary);
+  border-bottom: 1px solid var(--iz-border-primary);
 }
 
 .iz-exp-table__td--toggle {
@@ -59,25 +59,25 @@
   border: none;
   background: transparent;
   cursor: pointer;
-  color: var(--iz-text-secondary, #374151);
+  color: var(--iz-text-secondary);
   border-radius: var(--iz-radius-sm, 0.25rem);
   transition: background-color 0.15s ease;
 }
 
 .iz-exp-table__toggle-btn:hover {
-  background-color: var(--iz-bg-secondary, #f9fafb);
-  color: var(--iz-text-primary, #111827);
+  background-color: var(--iz-bg-secondary);
+  color: var(--iz-text-primary);
 }
 
 .iz-exp-table__toggle-btn:focus-visible {
-  outline: 2px solid var(--iz-brand-primary, #2563eb);
+  outline: var(--iz-focus-ring-width) solid var(--iz-focus-ring-color);
   outline-offset: 2px;
 }
 
 .iz-exp-table__chevron {
-  display: inline-block;
-  font-size: 0.625rem;
-  transition: transform 0.2s ease;
+  display: inline-flex;
+  align-items: center;
+  transition: transform var(--iz-transition-fast);
 }
 
 .iz-exp-table__toggle-btn--open .iz-exp-table__chevron {
@@ -87,13 +87,13 @@
 /* Expanded detail row */
 .iz-exp-row .iz-exp-row__cell {
   padding: 0;
-  border-bottom: 1px solid var(--iz-border-primary, #e5e7eb);
-  background-color: var(--iz-bg-secondary, #f9fafb);
+  border-bottom: 1px solid var(--iz-border-primary);
+  background-color: var(--iz-bg-secondary);
 }
 
 .iz-exp-row__content {
   padding: var(--iz-spacing-4, 1rem) var(--iz-spacing-4, 1rem) var(--iz-spacing-4, 1rem) 3.5rem;
-  color: var(--iz-text-secondary, #374151);
+  color: var(--iz-text-secondary);
   font-size: var(--iz-font-size-sm, 0.875rem);
 }
 
@@ -101,6 +101,6 @@
 .iz-exp-table__empty {
   padding: var(--iz-spacing-8, 2rem) var(--iz-spacing-4, 1rem);
   text-align: center;
-  color: var(--iz-text-tertiary, #6b7280);
+  color: var(--iz-text-tertiary);
   font-size: var(--iz-font-size-sm, 0.875rem);
 }

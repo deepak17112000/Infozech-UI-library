@@ -15,9 +15,9 @@ describe('IzToggleComponent', () => {
   it('should create', () => expect(component).toBeTruthy());
 
   it('toggles checked state on click', () => {
-    expect(component.checked).toBeFalse();
+    expect(component.checked()).toBeFalse();
     fixture.nativeElement.querySelector('.iz-toggle-wrapper').click();
-    expect(component.checked).toBeTrue();
+    expect(component.checked()).toBeTrue();
   });
 
   it('emits onChange on toggle', () => {
@@ -28,14 +28,14 @@ describe('IzToggleComponent', () => {
   });
 
   it('does not toggle when disabled', () => {
-    component.disabled = true;
+    fixture.componentRef.setInput('disabled', true);
     fixture.detectChanges();
     fixture.nativeElement.querySelector('.iz-toggle-wrapper').click();
-    expect(component.checked).toBeFalse();
+    expect(component.checked()).toBeFalse();
   });
 
   it('writeValue sets checked', () => {
     component.writeValue(true);
-    expect(component.checked).toBeTrue();
+    expect(component.checked()).toBeTrue();
   });
 });

@@ -1,11 +1,11 @@
 import {
   ChangeDetectionStrategy,
   Component,
-  EventEmitter,
-  Input,
-  Output,
+  input,
+  output
 } from '@angular/core';
 import { CommonModule } from '@angular/common';
+import { IzIconComponent } from '../icon/iz-icon.component';
 
 /**
  * Represents a single step in the vertical stepper.
@@ -41,11 +41,11 @@ export interface IzStep {
 @Component({
   selector: 'iz-stepper-vertical',
   standalone: true,
-  imports: [CommonModule],
+  imports: [CommonModule, IzIconComponent],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <ol class="iz-stepper-vertical" role="list" aria-label="Progress steps">
-      @for (step of steps; track $index; let i = $index; let isLast = $last) {
+      @for (step of steps(); track $index; let i = $index; let isLast = $last) {
         <li
           class="iz-stepper-vertical__step"
           [class]="'iz-stepper-vertical__step--' + step.status"
@@ -60,7 +60,7 @@ export interface IzStep {
             >
               <span class="iz-stepper-vertical__icon" aria-hidden="true">
                 @if (step.status === 'completed') {
-                  ✓
+                  <iz-icon name="check" [size]="16" />
                 } @else if (step.status === 'error') {
                   !
                 } @else {
@@ -88,18 +88,18 @@ export class IzStepperVerticalComponent {
   /**
    * Array of step definitions to display.
    */
-  @Input() steps: IzStep[] = [];
+  readonly steps = input<IzStep[]>([]);
 
   /**
    * Zero-based index of the currently active step.
    * @default 0
    */
-  @Input() activeStep: number = 0;
+  readonly activeStep = input<number>(0);
 
   /**
    * Emits the zero-based index of the step the user clicked.
    */
-  @Output() stepClick = new EventEmitter<number>();
+  readonly stepClick = output<number>();
 
   /** Handles step click and emits the step index. */
   onStepClick(index: number): void {

@@ -2,13 +2,13 @@ import {
   ChangeDetectionStrategy,
   Component,
   ElementRef,
-  EventEmitter,
   HostListener,
-  Input,
-  Output,
   booleanAttribute,
+  input,
+  output
 } from '@angular/core';
 import { CommonModule } from '@angular/common';
+import { IzIconComponent, IzIconName } from '../icon/iz-icon.component';
 
 /**
  * Mega Menu — full-width multi-column navigation dropdown.
@@ -26,7 +26,7 @@ import { CommonModule } from '@angular/common';
 export interface IzMegaMenuItem {
   label: string;
   route: string;
-  icon?: string;
+  icon?: IzIconName;
   description?: string;
 }
 
@@ -38,7 +38,7 @@ export interface IzMegaMenuSection {
 @Component({
   selector: 'iz-mega-menu',
   standalone: true,
-  imports: [CommonModule],
+  imports: [CommonModule, IzIconComponent],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <div class="iz-mega-menu" [class.iz-mega-menu--open]="isOpen">
@@ -59,12 +59,12 @@ export interface IzMegaMenuSection {
         <div
           class="iz-mega-menu__panel"
           role="menu"
-          [attr.aria-label]="ariaLabel"
+          [attr.aria-label]="ariaLabel()"
           (mouseenter)="onPanelEnter()"
           (mouseleave)="onPanelLeave()"
         >
           <div class="iz-mega-menu__columns">
-            @for (section of sections; track section.title) {
+            @for (section of sections(); track section.title) {
               <div class="iz-mega-menu__column">
                 <p class="iz-mega-menu__section-title">{{ section.title }}</p>
                 <ul class="iz-mega-menu__list" role="none">
@@ -78,7 +78,7 @@ export interface IzMegaMenuSection {
                       >
                         @if (item.icon) {
                           <span class="iz-mega-menu__item-icon" aria-hidden="true">
-                            <i class="iz-icon">{{ item.icon }}</i>
+                            <iz-icon [name]="item.icon" [size]="18" />
                           </span>
                         }
                         <span class="iz-mega-menu__item-content">
@@ -102,19 +102,19 @@ export interface IzMegaMenuSection {
 })
 export class IzMegaMenuComponent {
   /** Navigation sections, each with a title and list of items. */
-  @Input() sections: IzMegaMenuSection[] = [];
+  readonly sections = input<IzMegaMenuSection[]>([]);
 
   /** Whether the menu opens on hover in addition to click. */
-  @Input({ transform: booleanAttribute }) openOnHover = true;
+  readonly openOnHover = input(true, { transform: booleanAttribute });
 
   /** Accessible label for the menu panel. */
-  @Input() ariaLabel = 'Navigation menu';
+  readonly ariaLabel = input('Navigation menu');
 
   /** Emits when a menu item is clicked, with the item data. */
-  @Output() readonly itemSelected = new EventEmitter<IzMegaMenuItem>();
+  readonly itemSelected = output<IzMegaMenuItem>();
 
   /** Emits when the open state changes. */
-  @Output() readonly openChange = new EventEmitter<boolean>();
+  readonly openChange = output<boolean>();
 
   protected isOpen = false;
 
@@ -142,14 +142,14 @@ export class IzMegaMenuComponent {
 
   protected onTriggerEnter(): void {
     this._insideTrigger = true;
-    if (this.openOnHover) {
+    if (this.openOnHover()) {
       this.open();
     }
   }
 
   protected onTriggerLeave(): void {
     this._insideTrigger = false;
-    if (this.openOnHover) {
+    if (this.openOnHover()) {
       this._scheduleClose();
     }
   }
@@ -164,7 +164,7 @@ export class IzMegaMenuComponent {
 
   protected onPanelLeave(): void {
     this._insidePanel = false;
-    if (this.openOnHover) {
+    if (this.openOnHover()) {
       this._scheduleClose();
     }
   }

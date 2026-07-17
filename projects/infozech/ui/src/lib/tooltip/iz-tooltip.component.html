@@ -6,13 +6,13 @@
   (focusout)="hide()"
 >
   <ng-content></ng-content>
-  @if (visible && content && !disabled) {
+  @if (visible && content() && !disabled()) {
     <div
       class="iz-tooltip__bubble"
       role="tooltip"
-      [class]="'iz-tooltip__bubble--' + placement"
+      [class]="'iz-tooltip__bubble--' + placement()"
     >
-      {{ content }}
+      {{ content() }}
     </div>
   }
 </div>

@@ -1,10 +1,9 @@
 import {
   ChangeDetectionStrategy,
   Component,
-  EventEmitter,
-  Input,
-  Output,
   booleanAttribute,
+  input,
+  output
 } from '@angular/core';
 
 /**
@@ -33,25 +32,28 @@ import {
   template: `
     <div class="iz-popconfirm-wrap">
       <ng-content></ng-content>
-      @if (open) {
+      @if (open()) {
         <div
-          class="iz-popconfirm iz-popconfirm--{{ placement }}"
+          class="iz-popconfirm iz-popconfirm--{{ placement() }}"
           role="dialog"
           aria-modal="false"
           aria-label="Confirm action"
         >
-          <p class="iz-popconfirm__message">{{ message }}</p>
+          @if (title()) {
+            <p class="iz-popconfirm__title">{{ title() }}</p>
+          }
+          <p class="iz-popconfirm__message">{{ message() }}</p>
           <div class="iz-popconfirm__actions">
             <button
               class="iz-popconfirm__btn iz-popconfirm__btn--cancel"
               type="button"
               (click)="cancel()"
-            >{{ cancelLabel }}</button>
+            >{{ cancelLabel() }}</button>
             <button
               class="iz-popconfirm__btn iz-popconfirm__btn--confirm"
               type="button"
               (click)="confirm()"
-            >{{ confirmLabel }}</button>
+            >{{ confirmLabel() }}</button>
           </div>
         </div>
       }
@@ -60,29 +62,32 @@ import {
   styleUrl: './iz-popconfirm.component.css',
 })
 export class IzPopconfirmComponent {
+  /** Optional bold title above the message (Figma confirmation-dialog style). */
+  readonly title = input<string>('');
+
   /** Confirmation question displayed in the popup. */
-  @Input() message: string = 'Are you sure?';
+  readonly message = input<string>('Are you sure?');
 
   /** Label for the confirm button. */
-  @Input() confirmLabel: string = 'Yes';
+  readonly confirmLabel = input<string>('Yes');
 
   /** Label for the cancel button. */
-  @Input() cancelLabel: string = 'No';
+  readonly cancelLabel = input<string>('No');
 
   /** Controls popup visibility. Supports two-way binding via openChange. */
-  @Input({ transform: booleanAttribute }) open: boolean = false;
+  readonly open = input<boolean, unknown>(false, { transform: booleanAttribute });
 
   /** Position of the popup relative to the trigger element. */
-  @Input() placement: 'top' | 'bottom' = 'bottom';
+  readonly placement = input<'top' | 'bottom'>('bottom');
 
   /** Emitted when the user confirms. */
-  @Output() confirmed = new EventEmitter<void>();
+  readonly confirmed = output<void>();
 
   /** Emitted when the user cancels. */
-  @Output() cancelled = new EventEmitter<void>();
+  readonly cancelled = output<void>();
 
   /** Emitted on open state changes to support two-way binding. */
-  @Output() openChange = new EventEmitter<boolean>();
+  readonly openChange = output<boolean>();
 
   /** Fires confirmed event and closes the popover. */
   confirm(): void {

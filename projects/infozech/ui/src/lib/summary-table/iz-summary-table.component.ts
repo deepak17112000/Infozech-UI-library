@@ -1,8 +1,8 @@
 import {
   ChangeDetectionStrategy,
   Component,
-  Input,
   booleanAttribute,
+  input
 } from '@angular/core';
 
 /**
@@ -37,30 +37,30 @@ export interface IzSummaryColumn extends IzTableColumn {
 })
 export class IzSummaryTableComponent {
   /** Column definitions with optional summary configuration. */
-  @Input() columns: IzSummaryColumn[] = [];
+  readonly columns = input<IzSummaryColumn[]>([]);
 
   /** Row data objects. */
-  @Input() rows: Record<string, unknown>[] = [];
+  readonly rows = input<Record<string, unknown>[]>([]);
 
   /** Shows the summary footer row when true. */
-  @Input({ transform: booleanAttribute }) showSummary = true;
+  readonly showSummary = input(true, { transform: booleanAttribute });
 
   get summaryRow(): Record<string, unknown> {
     const result: Record<string, unknown> = {};
-    for (const col of this.columns) {
+    for (const col of this.columns()) {
       if (!col.summaryType) {
         result[col.key] = col.summaryLabel ?? '';
         continue;
       }
       if (col.summaryType === 'count') {
-        result[col.key] = this.rows.length;
+        result[col.key] = this.rows().length;
         continue;
       }
       if (col.summaryType === 'custom') {
         result[col.key] = col.summaryLabel ?? '';
         continue;
       }
-      const nums = this.rows
+      const nums = this.rows()
         .map((r) => Number(r[col.key]))
         .filter((n) => !isNaN(n));
       if (col.summaryType === 'sum') {

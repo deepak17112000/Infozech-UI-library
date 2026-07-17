@@ -9,8 +9,8 @@ describe('IzNumberInputComponent', () => {
     await TestBed.configureTestingModule({ imports: [IzNumberInputComponent] }).compileComponents();
     fixture = TestBed.createComponent(IzNumberInputComponent);
     component = fixture.componentInstance;
-    component.min = 0;
-    component.max = 100;
+    fixture.componentRef.setInput('min', 0);
+    fixture.componentRef.setInput('max', 100);
     fixture.detectChanges();
   });
 

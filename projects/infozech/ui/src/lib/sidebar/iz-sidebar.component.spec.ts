@@ -19,81 +19,44 @@ describe('IzSidebarComponent', () => {
     expect(component).toBeTruthy();
   });
 
-  it('should not have collapsed class by default', () => {
-    const asideEl = fixture.nativeElement.querySelector('.iz-sidebar');
-    expect(asideEl.classList.contains('iz-sidebar--collapsed')).toBeFalse();
+  it('renders the sidebar rail', () => {
+    expect(fixture.nativeElement.querySelector('.iz-sidebar')).toBeTruthy();
   });
 
-  it('should apply collapsed class when collapsed is true', () => {
-    component.collapsed = true;
+  it('renders nav items and marks the active one', () => {
+    fixture.componentRef.setInput('items', [
+      { id: 'dash', label: 'Dashboard', icon: 'grid' },
+      { id: 'jobs', label: 'Jobs', icon: 'filter' },
+    ]);
+    fixture.componentRef.setInput('activeId', 'jobs');
     fixture.detectChanges();
-    const asideEl = fixture.nativeElement.querySelector('.iz-sidebar');
-    expect(asideEl.classList.contains('iz-sidebar--collapsed')).toBeTrue();
+    const items = fixture.nativeElement.querySelectorAll('.iz-sidebar__item');
+    expect(items.length).toBe(2);
+    expect(items[1].classList.contains('iz-sidebar__item--active')).toBeTrue();
   });
 
-  it('should set aria-expanded to true when not collapsed', () => {
-    component.collapsed = false;
+  it('renders each item as icon + label', () => {
+    fixture.componentRef.setInput('items', [{ id: 'dash', label: 'Dashboard', icon: 'grid' }]);
     fixture.detectChanges();
-    const asideEl = fixture.nativeElement.querySelector('.iz-sidebar');
-    expect(asideEl.getAttribute('aria-expanded')).toBe('true');
+    const item = fixture.nativeElement.querySelector('.iz-sidebar__item');
+    expect(item.querySelector('.iz-sidebar__item-icon svg')).toBeTruthy();
+    expect(item.querySelector('.iz-sidebar__item-label').textContent.trim()).toBe('Dashboard');
   });
 
-  it('should set aria-expanded to false when collapsed', () => {
-    component.collapsed = true;
+  it('shows a badge when provided', () => {
+    fixture.componentRef.setInput('items', [{ id: 'jobs', label: 'Jobs', icon: 'filter', badge: 12 }]);
     fixture.detectChanges();
-    const asideEl = fixture.nativeElement.querySelector('.iz-sidebar');
-    expect(asideEl.getAttribute('aria-expanded')).toBe('false');
+    const badge = fixture.nativeElement.querySelector('.iz-sidebar__item-badge');
+    expect(badge.textContent.trim()).toBe('12');
   });
 
-  it('should emit collapsedChange when toggle is clicked', () => {
-    const spy = jasmine.createSpy('collapsedChange');
-    component.collapsedChange.subscribe(spy);
-
-    const toggleBtn = fixture.nativeElement.querySelector('.iz-sidebar__toggle');
-    toggleBtn.click();
-
-    expect(spy).toHaveBeenCalledWith(true);
-  });
-
-  it('should toggle collapsed state on toggle click', () => {
-    expect(component.collapsed).toBeFalse();
-
-    const toggleBtn = fixture.nativeElement.querySelector('.iz-sidebar__toggle');
-    toggleBtn.click();
-
-    expect(component.collapsed).toBeTrue();
-
-    toggleBtn.click();
-    expect(component.collapsed).toBeFalse();
-  });
-
-  it('should use collapsedWidth when collapsed', () => {
-    component.collapsedWidth = '48px';
-    component.collapsed = true;
+  it('emits itemSelect and updates activeId on item click', () => {
+    fixture.componentRef.setInput('items', [{ id: 'dash', label: 'Dashboard', icon: 'grid' }]);
     fixture.detectChanges();
-    const asideEl = fixture.nativeElement.querySelector('.iz-sidebar');
-    expect(asideEl.style.width).toBe('48px');
-  });
-
-  it('should use width when expanded', () => {
-    component.width = '300px';
-    component.collapsed = false;
-    fixture.detectChanges();
-    const asideEl = fixture.nativeElement.querySelector('.iz-sidebar');
-    expect(asideEl.style.width).toBe('300px');
-  });
-
-  it('should show correct aria-label on toggle button when expanded', () => {
-    component.collapsed = false;
-    fixture.detectChanges();
-    const toggleBtn = fixture.nativeElement.querySelector('.iz-sidebar__toggle');
-    expect(toggleBtn.getAttribute('aria-label')).toBe('Collapse sidebar');
-  });
-
-  it('should show correct aria-label on toggle button when collapsed', () => {
-    component.collapsed = true;
-    fixture.detectChanges();
-    const toggleBtn = fixture.nativeElement.querySelector('.iz-sidebar__toggle');
-    expect(toggleBtn.getAttribute('aria-label')).toBe('Expand sidebar');
+    const spy = jasmine.createSpy('itemSelect');
+    component.itemSelect.subscribe(spy);
+    (fixture.nativeElement.querySelector('.iz-sidebar__item') as HTMLButtonElement).click();
+    expect(spy).toHaveBeenCalled();
+    expect(component.activeId()).toBe('dash');
   });
 });

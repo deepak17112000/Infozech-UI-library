@@ -1,11 +1,11 @@
 import {
   ChangeDetectionStrategy,
   Component,
-  EventEmitter,
-  Input,
-  Output,
   booleanAttribute,
+  input,
+  output
 } from '@angular/core';
+import { IzIconComponent } from '../icon/iz-icon.component';
 
 /**
  * IzModalComponent — Accessible modal dialog with configurable size and backdrop behaviour.
@@ -26,30 +26,31 @@ import {
 @Component({
   selector: 'iz-modal',
   standalone: true,
+  imports: [IzIconComponent],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    @if (open) {
+    @if (open()) {
       <div
         class="iz-modal-backdrop"
         role="dialog"
         aria-modal="true"
-        [attr.aria-label]="title"
+        [attr.aria-label]="title()"
         (click)="onBackdropClick($event)"
       >
         <div
-          class="iz-modal iz-modal--{{ size }}"
+          class="iz-modal iz-modal--{{ size() }}"
           (click)="$event.stopPropagation()"
         >
           <div class="iz-modal__header">
-            @if (title) {
-              <h2 class="iz-modal__title" id="modal-title">{{ title }}</h2>
+            @if (title()) {
+              <h2 class="iz-modal__title" id="modal-title">{{ title() }}</h2>
             }
             <button
               class="iz-modal__close"
               type="button"
               aria-label="Close modal"
               (click)="closed.emit()"
-            >✕</button>
+            ><iz-icon name="close" [size]="20" /></button>
           </div>
           <div class="iz-modal__body">
             <ng-content></ng-content>
@@ -65,23 +66,23 @@ import {
 })
 export class IzModalComponent {
   /** Controls dialog visibility. */
-  @Input({ transform: booleanAttribute }) open: boolean = false;
+  readonly open = input<boolean, unknown>(false, { transform: booleanAttribute });
 
   /** Dialog title shown in the header. Also used as aria-label. */
-  @Input() title: string = '';
+  readonly title = input<string>('');
 
   /** Controls the maximum width of the dialog panel. */
-  @Input() size: 'sm' | 'md' | 'lg' | 'xl' = 'md';
+  readonly size = input<'sm' | 'md' | 'lg' | 'xl'>('md');
 
   /** When true, clicking the backdrop emits closed. */
-  @Input({ transform: booleanAttribute }) closeOnBackdrop: boolean = true;
+  readonly closeOnBackdrop = input<boolean, unknown>(true, { transform: booleanAttribute });
 
   /** Emitted when the modal should close. */
-  @Output() closed = new EventEmitter<void>();
+  readonly closed = output<void>();
 
   /** Handles backdrop click, delegating to close if closeOnBackdrop is true. */
   onBackdropClick(event: MouseEvent): void {
-    if (this.closeOnBackdrop) {
+    if (this.closeOnBackdrop()) {
       this.closed.emit();
     }
   }

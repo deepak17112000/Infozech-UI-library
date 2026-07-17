@@ -2,12 +2,10 @@ import {
   ChangeDetectionStrategy,
   ChangeDetectorRef,
   Component,
-  EventEmitter,
-  Input,
-  Output,
-  booleanAttribute,
   forwardRef,
   inject,
+  input,
+  model
 } from '@angular/core';
 import { ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms';
 
@@ -22,25 +20,25 @@ export interface RadioOption {
   template: `
     <div
       class="iz-radio-group"
-      [class.iz-radio-group--disabled]="disabled"
+      [class.iz-radio-group--disabled]="disabled()"
       role="radiogroup"
     >
-      @for (option of options; track option.value) {
+      @for (option of options(); track option.value) {
         <label
           class="iz-radio-option"
-          [class.iz-radio-option--selected]="value === option.value"
-          [class.iz-radio-option--disabled]="disabled"
+          [class.iz-radio-option--selected]="value() === option.value"
+          [class.iz-radio-option--disabled]="disabled()"
           (click)="select(option.value)"
         >
           <span
             class="iz-radio-button"
             role="radio"
-            [attr.aria-checked]="value === option.value"
-            [attr.aria-disabled]="disabled"
+            [attr.aria-checked]="value() === option.value"
+            [attr.aria-disabled]="disabled()"
             tabindex="0"
             (keydown.space)="select(option.value)"
           >
-            @if (value === option.value) {
+            @if (value() === option.value) {
               <span class="iz-radio-dot"></span>
             }
           </span>
@@ -62,27 +60,25 @@ export interface RadioOption {
 export class IzRadioGroupComponent implements ControlValueAccessor {
   private readonly cdr = inject(ChangeDetectorRef);
 
-  @Input() options: RadioOption[] = [];
-  @Input() value = '';
-  @Input() name = '';
-  @Input({ transform: booleanAttribute }) disabled = false;
-
-  readonly valueChange = new EventEmitter<string>();
+  readonly options = input<RadioOption[]>([]);
+  readonly value = model('');
+  readonly name = input('');
+  readonly disabled = model(false);
 
   private onChange: (value: string) => void = () => {};
   private onTouched: () => void = () => {};
 
   select(optionValue: string): void {
-    if (this.disabled) return;
-    this.value = optionValue;
-    this.valueChange.emit(this.value);
-    this.onChange(this.value);
+    if (this.disabled()) return;
+    this.value.set(optionValue);
+    const value = this.value();
+    this.onChange(value);
     this.onTouched();
     this.cdr.markForCheck();
   }
 
   writeValue(value: string): void {
-    this.value = value ?? '';
+    this.value.set(value ?? '');
     this.cdr.markForCheck();
   }
 
@@ -95,7 +91,7 @@ export class IzRadioGroupComponent implements ControlValueAccessor {
   }
 
   setDisabledState(isDisabled: boolean): void {
-    this.disabled = isDisabled;
+    this.disabled.set(isDisabled);
     this.cdr.markForCheck();
   }
 }

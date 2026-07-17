@@ -15,12 +15,12 @@ describe('IzPageLayoutComponent', () => {
   it('should create', () => expect(component).toBeTruthy());
   it('defaults to default variant', () => expect(fixture.nativeElement.querySelector('.iz-page-layout--default')).toBeTruthy());
   it('applies sidebar-left class', () => {
-    component.variant = 'sidebar-left';
+    fixture.componentRef.setInput('variant', 'sidebar-left');
     fixture.detectChanges();
     expect(fixture.nativeElement.querySelector('.iz-page-layout--sidebar-left')).toBeTruthy();
   });
   it('renders sidebar slot for sidebar variants', () => {
-    component.variant = 'sidebar-left';
+    fixture.componentRef.setInput('variant', 'sidebar-left');
     fixture.detectChanges();
     expect(fixture.nativeElement.querySelector('.iz-page-layout__sidebar')).toBeTruthy();
   });

@@ -25,7 +25,7 @@
   --iz-color-grey-800: #2A3C56;
   --iz-color-grey-900: #101828;
 
-  /* Primary (Brand Navy Blue) */
+  /* Primary (Brand Navy Blue) — Figma "Primary Brand Color", 600 = #204385 (verified via REST) */
   --iz-color-primary-25:  #F8FBFD;
   --iz-color-primary-50:  #F0F9FF;
   --iz-color-primary-100: #E0EEF7;
@@ -51,6 +51,20 @@
   --iz-color-teal-800: #075E25;
   --iz-color-teal-900: #054116;
 
+  /* Secondary (Brand Green) — Figma "Secondary Brand Color" styles Secondary/Brand 25–900
+     (same values as the teal ramp; aliased under the Figma name, verified via REST text labels) */
+  --iz-color-secondary-25:  var(--iz-color-teal-25);
+  --iz-color-secondary-50:  var(--iz-color-teal-50);
+  --iz-color-secondary-100: var(--iz-color-teal-100);
+  --iz-color-secondary-200: var(--iz-color-teal-200);
+  --iz-color-secondary-300: var(--iz-color-teal-300);
+  --iz-color-secondary-400: var(--iz-color-teal-400);
+  --iz-color-secondary-500: var(--iz-color-teal-500);
+  --iz-color-secondary-600: var(--iz-color-teal-600);
+  --iz-color-secondary-700: var(--iz-color-teal-700);
+  --iz-color-secondary-800: var(--iz-color-teal-800);
+  --iz-color-secondary-900: var(--iz-color-teal-900);
+
   /* Error (Red) */
   --iz-color-error-25:  #FFFAFA;
   --iz-color-error-50:  #FEF3F2;
@@ -60,7 +74,7 @@
   --iz-color-error-400: #F97066;
   --iz-color-error-500: #F04438;
   --iz-color-error-600: #D92D20;
-  --iz-color-error-700: #B32318;
+  --iz-color-error-700: #B42318;
   --iz-color-error-800: #912018;
   --iz-color-error-900: #7A271A;
 
@@ -75,7 +89,7 @@
   --iz-color-warning-600: #DC6803;
   --iz-color-warning-700: #B54708;
   --iz-color-warning-800: #93370D;
-  --iz-color-warning-900: #792E0D;
+  --iz-color-warning-900: #7A2E0E;
 
   /* Success (Green) */
   --iz-color-success-25:  #F6FEF9;
@@ -86,22 +100,100 @@
   --iz-color-success-400: #32D583;
   --iz-color-success-500: #12B76A;
   --iz-color-success-600: #039855;
-  --iz-color-success-700: #027948;
+  --iz-color-success-700: #027A48;
   --iz-color-success-800: #05603A;
   --iz-color-success-900: #054F31;
 
-  /* Purple (Indigo Accent) */
-  --iz-color-purple-25:  #FCFCFD;
-  --iz-color-purple-50:  #F8F9FC;
-  --iz-color-purple-100: #EAECF5;
-  --iz-color-purple-200: #D5D9EB;
-  --iz-color-purple-300: #AFB5D9;
-  --iz-color-purple-400: #717BBC;
-  --iz-color-purple-500: #4E5BA6;
-  --iz-color-purple-600: #3E4784;
-  --iz-color-purple-700: #363F72;
-  --iz-color-purple-800: #293056;
-  --iz-color-purple-900: #101323;
+  /* Blue Gray (Figma "Blue gray") */
+  --iz-color-bluegray-25:  #FCFCFD;
+  --iz-color-bluegray-50:  #F8F9FC;
+  --iz-color-bluegray-100: #EAECF5;
+  --iz-color-bluegray-200: #D5D9EB;
+  --iz-color-bluegray-300: #AFB5D9;
+  --iz-color-bluegray-400: #717BBC;
+  --iz-color-bluegray-500: #4E5BA6;
+  --iz-color-bluegray-600: #3E4784;
+  --iz-color-bluegray-700: #363F72;
+  --iz-color-bluegray-800: #293056;
+  --iz-color-bluegray-900: #101323;
+
+  /* Purple (Figma "Purple") */
+  --iz-color-purple-25:  #FAFAFF;
+  --iz-color-purple-50:  #F4F3FF;
+  --iz-color-purple-100: #EBE9FE;
+  --iz-color-purple-200: #D9D6FE;
+  --iz-color-purple-300: #BDB4FE;
+  --iz-color-purple-400: #9B8AFB;
+  --iz-color-purple-500: #7A5AF8;
+  --iz-color-purple-600: #6938EF;
+  --iz-color-purple-700: #5925DC;
+  --iz-color-purple-800: #4A1FB8;
+  --iz-color-purple-900: #3E1C96;
+
+  /* Blue (Figma "Blue") */
+  --iz-color-blue-25:  #F5FAFF;
+  --iz-color-blue-50:  #EFF8FF;
+  --iz-color-blue-100: #D1E9FF;
+  --iz-color-blue-200: #B2DDFF;
+  --iz-color-blue-300: #84CAFF;
+  --iz-color-blue-400: #53B1FD;
+  --iz-color-blue-500: #2E90FA;
+  --iz-color-blue-600: #1570EF;
+  --iz-color-blue-700: #175CD3;
+  --iz-color-blue-800: #1849A9;
+  --iz-color-blue-900: #194185;
+
+  /* Indigo (Figma "Indigo") */
+  --iz-color-indigo-25:  #F5F8FF;
+  --iz-color-indigo-50:  #EEF4FF;
+  --iz-color-indigo-100: #E0EAFF;
+  --iz-color-indigo-200: #C7D7FE;
+  --iz-color-indigo-300: #A4BCFD;
+  --iz-color-indigo-400: #8098F9;
+  --iz-color-indigo-500: #6172F3;
+  --iz-color-indigo-600: #444CE7;
+  --iz-color-indigo-700: #3538CD;
+  --iz-color-indigo-800: #2D31A6;
+  --iz-color-indigo-900: #2D3282;
+
+  /* Pink (Figma "Pink") */
+  --iz-color-pink-25:  #FEF6FB;
+  --iz-color-pink-50:  #FDF2FA;
+  --iz-color-pink-100: #FCE7F6;
+  --iz-color-pink-200: #FCCEEE;
+  --iz-color-pink-300: #FAA7E0;
+  --iz-color-pink-400: #F670C7;
+  --iz-color-pink-500: #EE46BC;
+  --iz-color-pink-600: #DD2590;
+  --iz-color-pink-700: #C11574;
+  --iz-color-pink-800: #9E165F;
+  --iz-color-pink-900: #851651;
+
+  /* Rosé (Figma "Rosé") */
+  --iz-color-rose-25:  #FFF5F6;
+  --iz-color-rose-50:  #FFF1F3;
+  --iz-color-rose-100: #FFE4E8;
+  --iz-color-rose-200: #FECDD6;
+  --iz-color-rose-300: #FEA3B4;
+  --iz-color-rose-400: #FD6F8E;
+  --iz-color-rose-500: #F63D68;
+  --iz-color-rose-600: #E31B54;
+  --iz-color-rose-700: #C01048;
+  --iz-color-rose-800: #A11043;
+  --iz-color-rose-900: #89123E;
+
+  /* Orange (Figma "Orange") */
+  --iz-color-orange-25:  #FFFAF5;
+  --iz-color-orange-50:  #FFF6ED;
+  --iz-color-orange-100: #FFEAD5;
+  --iz-color-orange-200: #FDDCAB;
+  --iz-color-orange-300: #FEB273;
+  --iz-color-orange-400: #FD853A;
+  --iz-color-orange-500: #FB6514;
+  --iz-color-orange-600: #EC4A0A;
+  --iz-color-orange-700: #C4320A;
+  --iz-color-orange-800: #9C2A10;
+  --iz-color-orange-900: #7E2410;
 
   /* Info (Sky Blue) */
   --iz-color-info-25:  #F5FBFF;
@@ -121,8 +213,11 @@
      Base unit: 2px  |  Scale: multiples of 2
      ───────────────────────────────────────────── */
   --iz-spacing-0:  0;
+  --iz-spacing-0-5: 1px;
   --iz-spacing-1:  2px;
+  --iz-spacing-1-5: 3px;
   --iz-spacing-2:  4px;
+  --iz-spacing-2-5: 5px;
   --iz-spacing-3:  6px;
   --iz-spacing-4:  8px;
   --iz-spacing-5:  10px;
@@ -210,6 +305,7 @@
   --iz-z-dropdown: 100;
   --iz-z-sticky:   200;
   --iz-z-overlay:  300;
+  --iz-z-popover:  350;
   --iz-z-modal:    400;
   --iz-z-toast:    500;
   --iz-z-tooltip:  600;
@@ -225,6 +321,11 @@
   --iz-brand-primary-active:  var(--iz-color-primary-800);
   --iz-brand-primary-subtle:  var(--iz-color-primary-50);
   --iz-brand-primary-border:  var(--iz-color-primary-300);
+  --iz-brand-secondary:        var(--iz-color-secondary-600);
+  --iz-brand-secondary-hover:  var(--iz-color-secondary-700);
+  --iz-brand-secondary-active: var(--iz-color-secondary-800);
+  --iz-brand-secondary-subtle: var(--iz-color-secondary-50);
+  --iz-brand-secondary-border: var(--iz-color-secondary-300);
 
   /* Text */
   --iz-text-primary:    var(--iz-color-grey-900);
@@ -233,6 +334,7 @@
   --iz-text-disabled:   var(--iz-color-grey-300);
   --iz-text-inverse:    #FFFFFF;
   --iz-text-on-brand:   #FFFFFF;
+  --iz-text-placeholder: var(--iz-color-grey-400);
   --iz-text-link:       var(--iz-color-primary-600);
   --iz-text-link-hover: var(--iz-color-primary-700);
 
@@ -240,9 +342,14 @@
   --iz-bg-primary:    #FFFFFF;
   --iz-bg-secondary:  var(--iz-color-grey-50);
   --iz-bg-tertiary:   var(--iz-color-grey-100);
+  --iz-bg-disabled:   var(--iz-color-grey-100);
   --iz-bg-overlay:    rgb(16 24 40 / 0.6);
+  --iz-bg-overlay-loading: rgb(255 255 255 / 0.8);
   --iz-bg-brand:      var(--iz-color-primary-600);
   --iz-bg-brand-subtle: var(--iz-color-primary-50);
+
+  /* Surface scroll shadow (e.g. frozen table edge cue) */
+  --iz-scroll-shadow: rgb(16 24 40 / 0.08);
 
   /* Border */
   --iz-border-primary:   var(--iz-color-grey-200);
@@ -291,6 +398,16 @@
   --iz-transition-fast:   100ms ease;
   --iz-transition-normal: 200ms ease;
   --iz-transition-slow:   300ms ease;
+
+  /* Motion primitives (duration + easing, used independently of the shorthand) */
+  --iz-duration-fast:   100ms;
+  --iz-duration-normal: 200ms;
+  --iz-duration-slow:   300ms;
+  --iz-easing-default:  ease;
+
+  /* Misc primitives */
+  --iz-border-width:      1px;
+  --iz-disabled-opacity:  0.5;
 }
 
 /* ─────────────────────────────────────────────
@@ -303,7 +420,9 @@
   --iz-bg-primary:    var(--iz-color-grey-900);
   --iz-bg-secondary:  var(--iz-color-grey-800);
   --iz-bg-tertiary:   var(--iz-color-grey-700);
+  --iz-bg-disabled:   var(--iz-color-grey-800);
   --iz-bg-overlay:    rgb(16 24 40 / 0.8);
+  --iz-bg-overlay-loading: rgb(16 24 40 / 0.7);
   --iz-bg-brand:      var(--iz-color-primary-500);
   --iz-bg-brand-subtle: var(--iz-color-primary-900);
 
@@ -312,6 +431,7 @@
   --iz-text-secondary:  var(--iz-color-grey-300);
   --iz-text-tertiary:   var(--iz-color-grey-500);
   --iz-text-disabled:   var(--iz-color-grey-600);
+  --iz-text-placeholder: var(--iz-color-grey-500);
   --iz-text-link:       var(--iz-color-primary-300);
   --iz-text-link-hover: var(--iz-color-primary-200);
 

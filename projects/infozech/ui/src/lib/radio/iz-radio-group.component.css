@@ -25,15 +25,16 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: var(--iz-spacing-5);
-  height: var(--iz-spacing-5);
-  border: 2px solid var(--iz-border-primary);
+  width: 16px;
+  height: 16px;
+  border: var(--iz-border-width) solid var(--iz-color-grey-300);
   border-radius: var(--iz-radius-full);
   background-color: var(--iz-bg-primary);
   transition: all var(--iz-transition-fast);
   flex-shrink: 0;
   outline: none;
 }
+.iz-radio-option--selected .iz-radio-button { border-width: 1.5px; }
 
 .iz-radio-button:focus-visible {
   outline: var(--iz-focus-ring-width) solid var(--iz-focus-ring-color);
@@ -59,8 +60,8 @@
 
 .iz-radio-dot {
   display: block;
-  width: var(--iz-spacing-2);
-  height: var(--iz-spacing-2);
+  width: 6px;
+  height: 6px;
   border-radius: var(--iz-radius-full);
   background-color: var(--iz-brand-primary);
   transition: background-color var(--iz-transition-fast);

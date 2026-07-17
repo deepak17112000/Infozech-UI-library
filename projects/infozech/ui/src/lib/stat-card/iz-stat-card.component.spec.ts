@@ -12,8 +12,7 @@ describe('IzStatCardComponent', () => {
 
     fixture = TestBed.createComponent(IzStatCardComponent);
     component = fixture.componentInstance;
-    component.label = 'Revenue';
-    component.value = '$12,345';
+    fixture.componentRef.setInput('heading', 'Jobs');
     fixture.detectChanges();
   });
 
@@ -21,72 +20,54 @@ describe('IzStatCardComponent', () => {
     expect(component).toBeTruthy();
   });
 
-  it('should render the label', () => {
-    const el = fixture.nativeElement.querySelector('.iz-stat-card__label');
-    expect(el.textContent.trim()).toBe('Revenue');
+  it('should render the heading', () => {
+    const el = fixture.nativeElement.querySelector('.iz-stat-card__heading');
+    expect(el.textContent.trim()).toBe('Jobs');
   });
 
-  it('should render the value', () => {
-    const el = fixture.nativeElement.querySelector('.iz-stat-card__value');
-    expect(el.textContent.trim()).toBe('$12,345');
-  });
-
-  it('should set aria-label on value element', () => {
-    const el = fixture.nativeElement.querySelector('.iz-stat-card__value');
-    expect(el.getAttribute('aria-label')).toBe('Revenue: $12,345');
-  });
-
-  it('should show trend row when change is non-zero', () => {
-    component.change = 12.5;
-    component.trend = 'up';
+  it('should render the sub-heading when provided', () => {
+    fixture.componentRef.setInput('subheading', 'This week');
     fixture.detectChanges();
-    const trendEl = fixture.nativeElement.querySelector('.iz-stat-card__trend');
-    expect(trendEl).toBeTruthy();
+    const el = fixture.nativeElement.querySelector('.iz-stat-card__subheading');
+    expect(el.textContent.trim()).toBe('This week');
   });
 
-  it('should apply iz-stat-card__trend--up class when trend is up', () => {
-    component.change = 12.5;
-    component.trend = 'up';
-    fixture.detectChanges();
-    const trendEl = fixture.nativeElement.querySelector('.iz-stat-card__trend');
-    expect(trendEl.classList.contains('iz-stat-card__trend--up')).toBeTrue();
+  it('should render an icon badge', () => {
+    const icon = fixture.nativeElement.querySelector('.iz-stat-card__icon iz-icon svg');
+    expect(icon).toBeTruthy();
   });
 
-  it('should apply iz-stat-card__trend--down class when trend is down', () => {
-    component.change = -3.2;
-    component.trend = 'down';
+  it('should render label/value rows', () => {
+    fixture.componentRef.setInput('rows', [
+      { label: 'Open', value: 12 },
+      { label: 'Completed', value: 125 },
+    ]);
     fixture.detectChanges();
-    const trendEl = fixture.nativeElement.querySelector('.iz-stat-card__trend');
-    expect(trendEl.classList.contains('iz-stat-card__trend--down')).toBeTrue();
+    const rows = fixture.nativeElement.querySelectorAll('.iz-stat-card__row');
+    expect(rows.length).toBe(2);
+    expect(rows[0].querySelector('.iz-stat-card__row-label').textContent.trim()).toBe('Open');
+    expect(rows[0].querySelector('.iz-stat-card__row-value').textContent.trim()).toBe('12');
   });
 
-  it('should not show trend row when change is 0', () => {
-    component.change = 0;
+  it('applies the tint class to the icon badge', () => {
+    fixture.componentRef.setInput('tint', 'primary');
     fixture.detectChanges();
-    const trendEl = fixture.nativeElement.querySelector('.iz-stat-card__trend');
-    expect(trendEl).toBeNull();
+    const icon = fixture.nativeElement.querySelector('.iz-stat-card__icon');
+    expect(icon.classList.contains('iz-stat-card__icon--primary')).toBeTrue();
   });
 
-  it('should display + prefix for positive change', () => {
-    component.change = 12.5;
-    component.trend = 'up';
+  it('applies the overview type modifier', () => {
+    fixture.componentRef.setInput('type', 'overview');
     fixture.detectChanges();
-    const changeEl = fixture.nativeElement.querySelector('.iz-stat-card__change');
-    expect(changeEl.textContent.trim()).toContain('+12.5');
+    const card = fixture.nativeElement.querySelector('.iz-stat-card');
+    expect(card.classList.contains('iz-stat-card--overview')).toBeTrue();
   });
 
-  it('should render icon when provided', () => {
-    component.icon = '💰';
+  it('toggles the bordered modifier', () => {
+    const card = fixture.nativeElement.querySelector('.iz-stat-card');
+    expect(card.classList.contains('iz-stat-card--bordered')).toBeTrue();
+    fixture.componentRef.setInput('bordered', false);
     fixture.detectChanges();
-    const iconEl = fixture.nativeElement.querySelector('.iz-stat-card__icon');
-    expect(iconEl).toBeTruthy();
-  });
-
-  it('should show changeLabel when provided', () => {
-    component.change = 5;
-    component.changeLabel = 'vs last month';
-    fixture.detectChanges();
-    const labelEl = fixture.nativeElement.querySelector('.iz-stat-card__change-label');
-    expect(labelEl.textContent.trim()).toBe('vs last month');
+    expect(card.classList.contains('iz-stat-card--bordered')).toBeFalse();
   });
 });

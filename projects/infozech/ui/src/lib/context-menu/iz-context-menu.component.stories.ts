@@ -2,10 +2,10 @@ import type { Meta, StoryObj } from '@storybook/angular';
 import { IzContextMenuComponent } from './iz-context-menu.component';
 
 const MENU_ITEMS = [
-  { label: 'Copy', icon: '⎘', action: () => {} },
-  { label: 'Cut', icon: '✂', action: () => {} },
-  { label: 'Paste', icon: '📋', action: () => {} },
-  { label: 'Delete', icon: '🗑', action: () => {}, disabled: true },
+  { label: 'Copy', icon: 'copy', action: () => {} },
+  { label: 'Cut', icon: 'edit', action: () => {} },
+  { label: 'Paste', icon: 'file', action: () => {} },
+  { label: 'Delete', icon: 'trash', action: () => {}, disabled: true },
 ];
 
 const meta: Meta<IzContextMenuComponent> = {

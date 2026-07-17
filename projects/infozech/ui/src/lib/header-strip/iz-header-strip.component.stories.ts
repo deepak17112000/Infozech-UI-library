@@ -86,3 +86,35 @@ export const WithBreadcrumb: Story = {
     `,
   }),
 };
+
+/** Full Figma "details at a glance" variant — icon tile, key→value meta chips + tabs. */
+export const DetailsAtAGlance: Story = {
+  args: {
+    title: 'Monitoring Device Power Supply Problem',
+    icon: 'settings',
+    meta: [
+      { label: 'Ticket ID', value: 'TT12443436' },
+      { label: 'Severity', value: 'Critical', badge: 'error' },
+      { label: 'State', value: 'Outage', badge: 'error' },
+      { label: 'Status', value: 'Resolved', badge: 'primary' },
+      { label: 'Region', value: 'SR123' },
+      { label: 'City', value: 'Riyadh' },
+    ],
+    tabs: [
+      { label: 'Overview', value: 'overview' },
+      { label: 'Site Info', value: 'site' },
+      { label: 'Payments', value: 'payments' },
+      { label: 'Documents', value: 'docs' },
+      { label: 'Incidents', value: 'incidents' },
+    ],
+    activeTab: 'overview',
+  },
+  render: (args) => ({
+    props: args,
+    template: `
+      <iz-header-strip [title]="title" [icon]="icon" [meta]="meta" [tabs]="tabs" [activeTab]="activeTab">
+        <button izActions style="padding:8px 16px;cursor:pointer;border:1px solid #d0d5dd;border-radius:6px;background:#fff;">Close Ticket</button>
+      </iz-header-strip>
+    `,
+  }),
+};

@@ -21,10 +21,10 @@ describe('IzVirtualTableComponent', () => {
 
     fixture = TestBed.createComponent(IzVirtualTableComponent);
     component = fixture.componentInstance;
-    component.columns = COLUMNS;
-    component.rows = makeRows(1000);
-    component.rowHeight = 40;
-    component.visibleRows = 10;
+    fixture.componentRef.setInput('columns', COLUMNS);
+    fixture.componentRef.setInput('rows', makeRows(1000));
+    fixture.componentRef.setInput('rowHeight', 40);
+    fixture.componentRef.setInput('visibleRows', 10);
     fixture.detectChanges();
   });
 
@@ -48,7 +48,7 @@ describe('IzVirtualTableComponent', () => {
   });
 
   it('should clamp endIndex to rows.length', () => {
-    component.rows = makeRows(8);
+    fixture.componentRef.setInput('rows', makeRows(8));
     component['scrollTop'] = 0;
     expect(component.endIndex).toBe(8);
   });

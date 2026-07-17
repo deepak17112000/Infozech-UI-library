@@ -1,4 +1,5 @@
-import { ChangeDetectionStrategy, Component, EventEmitter, Input, Output, booleanAttribute } from '@angular/core';
+import { ChangeDetectionStrategy, Component, booleanAttribute, input, output } from '@angular/core';
+import { IzIconComponent } from '../icon/iz-icon.component';
 
 export interface IzUploadFile {
   id: string;
@@ -12,14 +13,15 @@ export interface IzUploadFile {
 @Component({
   selector: 'iz-upload-progress',
   standalone: true,
+  imports: [IzIconComponent],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <div class="iz-upload-progress">
-      @for (file of files; track file.id) {
+      @for (file of files(); track file.id) {
         <div class="iz-upload-file iz-upload-file--{{ file.status }}">
           <div class="iz-upload-file__info">
             <span class="iz-upload-file__icon" aria-hidden="true">
-              {{ file.status === 'complete' ? '✓' : file.status === 'error' ? '✕' : '📄' }}
+              <iz-icon [name]="file.status === 'complete' ? 'check-circle' : file.status === 'error' ? 'x-circle' : 'upload'" [size]="18" />
             </span>
             <div class="iz-upload-file__meta">
               <span class="iz-upload-file__name">{{ file.name }}</span>
@@ -35,7 +37,7 @@ export interface IzUploadFile {
                   type="button"
                   [attr.aria-label]="'Remove ' + file.name"
                   (click)="fileRemoved.emit(file.id)"
-                >✕</button>
+                ><iz-icon name="close" [size]="14" /></button>
               }
             </div>
           </div>
@@ -54,8 +56,8 @@ export interface IzUploadFile {
   styleUrl: './iz-upload-progress.component.css',
 })
 export class IzUploadProgressComponent {
-  @Input() files: IzUploadFile[] = [];
-  @Output() readonly fileRemoved = new EventEmitter<string>();
+  readonly files = input<IzUploadFile[]>([]);
+  readonly fileRemoved = output<string>();
 
   protected formatSize(bytes: number): string {
     if (bytes < 1024) return bytes + ' B';

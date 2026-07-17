@@ -3,6 +3,16 @@
 .iz-progress__label { font-size: var(--iz-font-size-sm); color: var(--iz-text-primary); font-weight: var(--iz-font-weight-medium); }
 .iz-progress__value { font-size: var(--iz-font-size-sm); color: var(--iz-text-tertiary); }
 
+/* Row wrapper — lets the value sit inline to the right of the track (Figma). */
+.iz-progress__row { display: flex; align-items: center; gap: var(--iz-spacing-3); }
+.iz-progress__row .iz-progress__track { flex: 1; }
+.iz-progress__value--inline {
+  flex-shrink: 0;
+  font-weight: var(--iz-font-weight-medium);
+  color: var(--iz-text-secondary);
+  white-space: nowrap;
+}
+
 .iz-progress__track {
   width: 100%; background: var(--iz-bg-tertiary);
   border-radius: var(--iz-radius-full); overflow: hidden;
@@ -16,10 +26,11 @@
   height: 100%; border-radius: var(--iz-radius-full);
   transition: width 0.3s ease;
 }
-.iz-progress--brand  .iz-progress__fill { background: var(--iz-brand-primary); }
-.iz-progress--success .iz-progress__fill { background: var(--iz-success-500); }
-.iz-progress--warning .iz-progress__fill { background: var(--iz-warning-500); }
-.iz-progress--error   .iz-progress__fill { background: var(--iz-error-500); }
+.iz-progress--brand   .iz-progress__fill { background: var(--iz-brand-primary); }
+.iz-progress--success .iz-progress__fill { background: var(--iz-color-success-500); }
+.iz-progress--warning .iz-progress__fill { background: var(--iz-color-warning-500); }
+.iz-progress--error   .iz-progress__fill { background: var(--iz-color-error-500); }
+.iz-progress--neutral .iz-progress__fill { background: var(--iz-color-grey-400); }
 
 .iz-progress__fill--indeterminate {
   width: 40% !important;

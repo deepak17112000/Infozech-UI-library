@@ -1,68 +1,98 @@
+/* iz-status-banner — Figma node 9009:16937 (light-tinted banner). Tokens only. */
+
 .iz-status-banner {
-  display: flex;
+  display:     flex;
   align-items: center;
-  gap: var(--iz-spacing-3);
-  padding: var(--iz-spacing-2-5, 0.625rem) var(--iz-spacing-6);
-  width: 100%;
-  box-sizing: border-box;
+  gap:         var(--iz-spacing-3);
+  padding:     var(--iz-spacing-3) var(--iz-spacing-5);
+  width:       100%;
+  box-sizing:  border-box;
+  border:      1px solid transparent;
+  border-radius: var(--iz-radius-sm);
+  font-family: var(--iz-font-family-sans);
 }
 
-/* Variant backgrounds */
+/* ── Variant tints (light bg + colored accents) ── */
 .iz-status-banner--info {
-  background-color: var(--iz-info-600);
-  color: white;
+  background-color: var(--iz-color-primary-50);
+  border-color:     var(--iz-color-primary-200);
 }
+.iz-status-banner--info .iz-status-banner__icon,
+.iz-status-banner--info .iz-status-banner__title { color: var(--iz-color-primary-700); }
 
 .iz-status-banner--success {
-  background-color: var(--iz-success-600);
-  color: white;
+  background-color: var(--iz-color-success-50);
+  border-color:     var(--iz-color-success-200);
 }
+.iz-status-banner--success .iz-status-banner__icon,
+.iz-status-banner--success .iz-status-banner__title { color: var(--iz-color-success-700); }
 
 .iz-status-banner--warning {
-  background-color: var(--iz-warning-500);
-  color: var(--iz-color-grey-900, #111827);
+  background-color: var(--iz-color-warning-50);
+  border-color:     var(--iz-color-warning-200);
 }
+.iz-status-banner--warning .iz-status-banner__icon,
+.iz-status-banner--warning .iz-status-banner__title { color: var(--iz-color-warning-700); }
 
 .iz-status-banner--error {
-  background-color: var(--iz-error-600);
-  color: white;
+  background-color: var(--iz-color-error-50);
+  border-color:     var(--iz-color-error-200);
 }
+.iz-status-banner--error .iz-status-banner__icon,
+.iz-status-banner--error .iz-status-banner__title { color: var(--iz-color-error-700); }
 
-/* Icon */
+/* ── Icon ── */
 .iz-status-banner__icon {
-  font-size: var(--iz-font-size-lg);
+  display:     inline-flex;
+  align-items: center;
   line-height: 1;
   flex-shrink: 0;
 }
 
-/* Message */
-.iz-status-banner__message {
+/* ── Content ── */
+.iz-status-banner__content {
   flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--iz-spacing-0-5);
+}
+
+.iz-status-banner__title {
+  margin:      0;
+  font-size:   var(--iz-font-size-sm);
+  font-weight: var(--iz-font-weight-semibold);
+  line-height: 1.4;
+}
+
+.iz-status-banner__message {
+  margin:    0;
   font-size: var(--iz-font-size-sm);
-  margin: 0;
+  color:     var(--iz-text-secondary);
+  line-height: 1.4;
 }
 
-/* Close button */
-.iz-status-banner__close {
-  margin-left: auto;
+/* ── Actions ── */
+.iz-status-banner__actions {
+  display:     flex;
+  align-items: center;
+  gap:         var(--iz-spacing-2);
   flex-shrink: 0;
-  border: none;
-  background: transparent;
-  cursor: pointer;
-  color: currentColor;
-  opacity: 0.8;
-  font-size: var(--iz-font-size-md);
-  padding: 0;
+}
+
+.iz-status-banner__close {
+  display:     inline-flex;
+  border:      none;
+  background:  transparent;
+  cursor:      pointer;
+  color:       var(--iz-text-tertiary);
+  padding:     var(--iz-spacing-1);
   line-height: 1;
-  transition: opacity 0.15s ease;
-}
-
-.iz-status-banner__close:hover {
-  opacity: 1;
-}
-
-.iz-status-banner__close:focus-visible {
-  outline: 2px solid currentColor;
-  outline-offset: 2px;
   border-radius: var(--iz-radius-sm);
+  transition:  color var(--iz-transition-fast), background var(--iz-transition-fast);
+}
+.iz-status-banner__close:hover { color: var(--iz-text-primary); background: var(--iz-bg-secondary); }
+.iz-status-banner__close:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 var(--iz-focus-ring-width) var(--iz-focus-ring-color);
 }

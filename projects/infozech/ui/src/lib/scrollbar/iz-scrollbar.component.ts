@@ -1,7 +1,7 @@
 import {
   ChangeDetectionStrategy,
   Component,
-  Input,
+  input
 } from '@angular/core';
 import { CommonModule } from '@angular/common';
 
@@ -31,8 +31,8 @@ import { CommonModule } from '@angular/common';
   template: `
     <div
       class="iz-scrollbar"
-      [class]="'iz-scrollbar--' + axis"
-      [style.maxHeight]="axis !== 'x' ? maxHeight : null"
+      [class]="'iz-scrollbar--' + axis()"
+      [style.maxHeight]="axis() !== 'x' ? maxHeight() : null"
       [attr.tabindex]="0"
     >
       <ng-content></ng-content>
@@ -46,7 +46,7 @@ export class IzScrollbarComponent {
    * Ignored when axis is 'x'.
    * @default '400px'
    */
-  @Input() maxHeight: string = '400px';
+  readonly maxHeight = input<string>('400px');
 
   /**
    * Scrolling axis direction.
@@ -55,5 +55,5 @@ export class IzScrollbarComponent {
    * - 'both' — scroll in both directions
    * @default 'y'
    */
-  @Input() axis: 'x' | 'y' | 'both' = 'y';
+  readonly axis = input<'x' | 'y' | 'both'>('y');
 }

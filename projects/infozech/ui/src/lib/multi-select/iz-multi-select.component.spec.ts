@@ -1,3 +1,4 @@
+import { ChangeDetectionStrategy } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { IzMultiSelectComponent } from './iz-multi-select.component';
 
@@ -12,10 +13,12 @@ describe('IzMultiSelectComponent', () => {
   let component: IzMultiSelectComponent;
 
   beforeEach(async () => {
-    await TestBed.configureTestingModule({ imports: [IzMultiSelectComponent] }).compileComponents();
+    await TestBed.configureTestingModule({ imports: [IzMultiSelectComponent] })
+      .overrideComponent(IzMultiSelectComponent, { set: { changeDetection: ChangeDetectionStrategy.Default } })
+      .compileComponents();
     fixture = TestBed.createComponent(IzMultiSelectComponent);
     component = fixture.componentInstance;
-    component.options = OPTIONS;
+    fixture.componentRef.setInput('options', OPTIONS);
     fixture.detectChanges();
   });
 

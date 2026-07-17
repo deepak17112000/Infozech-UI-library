@@ -1,57 +1,23 @@
+/* iz-avatar-group — Figma node 9009:16903. Tokens only. */
+
 .iz-avatar-group {
-  display: flex;
-  flex-direction: row;
+  display: inline-flex;
+  align-items: center;
 }
 
 .iz-avatar {
   position: relative;
-  display: flex;
+  display: inline-flex;
   align-items: center;
   justify-content: center;
   border-radius: var(--iz-radius-full);
-  border: 2px solid var(--iz-bg-primary);
+  /* white ring separates overlapping avatars */
+  box-shadow: 0 0 0 2px var(--iz-bg-primary);
+  background: var(--iz-color-primary-50);
   overflow: hidden;
-  flex-shrink: 0;
-  font-family: var(--iz-font-family-sans);
-  font-weight: var(--iz-font-weight-semibold);
-  color: var(--iz-text-inverse);
-  transition: transform var(--iz-transition-fast);
-  margin-left: calc(var(--iz-spacing-2) * -1);
+  flex: none;
 }
-
-.iz-avatar:first-child {
-  margin-left: 0;
-}
-
-.iz-avatar:hover {
-  z-index: var(--iz-z-raised);
-  transform: translateY(-2px);
-}
-
-/* Sizes */
-.iz-avatar--xs {
-  width: 24px;
-  height: 24px;
-  font-size: var(--iz-font-size-xs);
-}
-
-.iz-avatar--sm {
-  width: 32px;
-  height: 32px;
-  font-size: var(--iz-font-size-xs);
-}
-
-.iz-avatar--md {
-  width: 40px;
-  height: 40px;
-  font-size: var(--iz-font-size-sm);
-}
-
-.iz-avatar--lg {
-  width: 48px;
-  height: 48px;
-  font-size: var(--iz-font-size-md);
-}
+.iz-avatar:not(:first-child) { margin-left: -8px; }
 
 .iz-avatar__img {
   width: 100%;
@@ -67,15 +33,11 @@
   height: 100%;
   font-family: var(--iz-font-family-sans);
   font-weight: var(--iz-font-weight-semibold);
-  color: var(--iz-text-inverse);
-  font-size: inherit;
+  color: var(--iz-color-primary-700);
+  background: var(--iz-color-primary-50);
 }
 
-.iz-avatar--overflow {
-  background-color: var(--iz-bg-tertiary);
-}
-
-.iz-avatar__overflow-label {
+.iz-avatar--overflow .iz-avatar__overflow-label {
   display: flex;
   align-items: center;
   justify-content: center;
@@ -84,5 +46,15 @@
   font-family: var(--iz-font-family-sans);
   font-weight: var(--iz-font-weight-semibold);
   color: var(--iz-text-secondary);
-  font-size: inherit;
+  background: var(--iz-color-grey-100);
 }
+
+/* Sizes (Figma: 24 / 32 / 40 / 48 / 56) */
+.iz-avatar--xs { width: 24px; height: 24px; font-size: var(--iz-font-size-xs); }
+.iz-avatar--sm { width: 32px; height: 32px; font-size: var(--iz-font-size-xs); }
+.iz-avatar--md { width: 40px; height: 40px; font-size: var(--iz-font-size-sm); }
+.iz-avatar--lg { width: 48px; height: 48px; font-size: var(--iz-font-size-md); }
+.iz-avatar--xl { width: 56px; height: 56px; font-size: var(--iz-font-size-lg); }
+.iz-avatar-group--xs .iz-avatar:not(:first-child) { margin-left: -6px; }
+.iz-avatar-group--xl .iz-avatar:not(:first-child),
+.iz-avatar-group--lg .iz-avatar:not(:first-child) { margin-left: -12px; }

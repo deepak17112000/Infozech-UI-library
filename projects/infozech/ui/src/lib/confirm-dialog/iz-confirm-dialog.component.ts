@@ -1,62 +1,54 @@
 import {
   ChangeDetectionStrategy,
   Component,
-  EventEmitter,
-  Input,
-  Output,
   booleanAttribute,
+  input,
+  output
 } from '@angular/core';
+import { IzIconComponent } from '../icon/iz-icon.component';
+import { IzButtonComponent } from '../button/iz-button.component';
 
 /**
- * IzConfirmDialogComponent — Centered confirmation overlay for destructive or critical actions.
- *
- * Renders a backdrop with an icon, title, message, and confirm/cancel action buttons.
- * Use `variant="danger"` for irreversible destructive actions.
- *
- * Figma node: 9009:16932
+ * Confirmation Dialog — Figma node `9009:16932`: a compact centered dialog with a **title + close**
+ * header, a message, and a right-aligned **[Cancel] [Confirm]** footer (Confirm = navy primary).
+ * Reuses `iz-button` (footer) and `iz-icon` (close). Use `variant="danger"` for destructive intent.
  *
  * @example
- * <iz-confirm-dialog
- *   [open]="showConfirm"
- *   title="Delete record?"
- *   message="This action cannot be undone."
- *   variant="danger"
- *   (confirmed)="deleteRecord()"
- *   (cancelled)="showConfirm=false"
- * ></iz-confirm-dialog>
+ * <iz-confirm-dialog [open]="show" title="Are you sure you want to delete this message?"
+ *   message="This message will be permanently removed."
+ *   confirmLabel="Delete" (confirmed)="remove()" (cancelled)="show=false" />
  */
 @Component({
   selector: 'iz-confirm-dialog',
   standalone: true,
+  imports: [IzIconComponent, IzButtonComponent],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    @if (open) {
+    @if (open()) {
       <div
         class="iz-modal-backdrop"
         role="dialog"
         aria-modal="true"
-        [attr.aria-label]="title"
+        [attr.aria-label]="title()"
       >
         <div class="iz-confirm">
-          <span
-            class="iz-confirm__icon iz-confirm__icon--{{ variant }}"
-            aria-hidden="true"
-          >{{ variant === 'danger' ? '!' : '?' }}</span>
-          <h2 class="iz-confirm__title">{{ title }}</h2>
-          <p class="iz-confirm__message">{{ message }}</p>
-          <div class="iz-confirm__actions">
+          <div class="iz-confirm__header">
+            <h2 class="iz-confirm__title">{{ title() }}</h2>
             <button
-              class="iz-btn iz-btn--ghost"
+              class="iz-confirm__close"
               type="button"
+              aria-label="Close"
               (click)="cancelled.emit()"
-            >{{ cancelLabel }}</button>
-            <button
-              class="iz-btn"
-              [class.iz-btn--danger]="variant === 'danger'"
-              [class.iz-btn--primary]="variant !== 'danger'"
-              type="button"
-              (click)="confirmed.emit()"
-            >{{ confirmLabel }}</button>
+            ><iz-icon name="close" [size]="18" /></button>
+          </div>
+
+          @if (message()) {
+            <p class="iz-confirm__message">{{ message() }}</p>
+          }
+
+          <div class="iz-confirm__actions">
+            <iz-button type="secondary" size="small" [label]="cancelLabel()" (clicked)="cancelled.emit()" />
+            <iz-button type="primary" size="small" [label]="confirmLabel()" (clicked)="confirmed.emit()" />
           </div>
         </div>
       </div>
@@ -66,29 +58,26 @@ import {
 })
 export class IzConfirmDialogComponent {
   /** Controls dialog visibility. */
-  @Input({ transform: booleanAttribute }) open: boolean = false;
+  readonly open = input<boolean, unknown>(false, { transform: booleanAttribute });
 
   /** Dialog heading. Also used as aria-label. */
-  @Input() title: string = 'Confirm action';
+  readonly title = input<string>('Confirm action');
 
   /** Descriptive text explaining what will happen. */
-  @Input() message: string = '';
+  readonly message = input<string>('');
 
   /** Label for the primary confirm button. */
-  @Input() confirmLabel: string = 'Confirm';
+  readonly confirmLabel = input<string>('Confirm');
 
   /** Label for the secondary cancel button. */
-  @Input() cancelLabel: string = 'Cancel';
+  readonly cancelLabel = input<string>('Cancel');
 
-  /**
-   * Controls icon and confirm button appearance.
-   * Use 'danger' for destructive actions.
-   */
-  @Input() variant: 'default' | 'danger' = 'default';
+  /** Destructive-intent hint (reserved; the Figma confirm button is navy in all cases). */
+  readonly variant = input<'default' | 'danger'>('default');
 
   /** Emitted when the user clicks the confirm button. */
-  @Output() confirmed = new EventEmitter<void>();
+  readonly confirmed = output<void>();
 
-  /** Emitted when the user clicks the cancel button. */
-  @Output() cancelled = new EventEmitter<void>();
+  /** Emitted when the user clicks cancel or the close button. */
+  readonly cancelled = output<void>();
 }

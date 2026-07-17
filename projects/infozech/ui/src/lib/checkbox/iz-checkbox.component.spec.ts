@@ -21,62 +21,65 @@ describe('IzCheckboxComponent', () => {
   });
 
   it('should toggle checked state on click when not disabled', () => {
-    component.checked = false;
-    component.disabled = false;
+    fixture.componentRef.setInput('checked', false);
+    fixture.componentRef.setInput('disabled', false);
+    fixture.detectChanges();
     const emitted: boolean[] = [];
-    component.checkedChange.subscribe((v: boolean) => emitted.push(v));
+    component.checked.subscribe((v: boolean) => emitted.push(v));
 
     component.toggle();
     fixture.detectChanges();
 
-    expect(component.checked).toBeTrue();
+    expect(component.checked()).toBeTrue();
     expect(emitted).toEqual([true]);
   });
 
   it('should NOT toggle when disabled', () => {
-    component.checked = false;
-    component.disabled = true;
+    fixture.componentRef.setInput('checked', false);
+    fixture.componentRef.setInput('disabled', true);
+    fixture.detectChanges();
     const emitted: boolean[] = [];
-    component.checkedChange.subscribe((v: boolean) => emitted.push(v));
+    component.checked.subscribe((v: boolean) => emitted.push(v));
 
     component.toggle();
     fixture.detectChanges();
 
-    expect(component.checked).toBeFalse();
+    expect(component.checked()).toBeFalse();
     expect(emitted.length).toBe(0);
   });
 
   it('should clear indeterminate state when toggled', () => {
-    component.indeterminate = true;
-    component.checked = false;
-    component.disabled = false;
+    fixture.componentRef.setInput('indeterminate', true);
+    fixture.componentRef.setInput('checked', false);
+    fixture.componentRef.setInput('disabled', false);
+    fixture.detectChanges();
 
     component.toggle();
     fixture.detectChanges();
 
-    expect(component.indeterminate).toBeFalse();
-    expect(component.checked).toBeTrue();
+    expect(component.indeterminate()).toBeFalse();
+    expect(component.checked()).toBeTrue();
   });
 
   it('should implement writeValue from ControlValueAccessor', () => {
     component.writeValue(true);
     fixture.detectChanges();
-    expect(component.checked).toBeTrue();
+    expect(component.checked()).toBeTrue();
 
     component.writeValue(false);
     fixture.detectChanges();
-    expect(component.checked).toBeFalse();
+    expect(component.checked()).toBeFalse();
   });
 
   it('should render label when provided', () => {
-    component.label = 'Accept terms';
+    fixture.componentRef.setInput('label', 'Accept terms');
     fixture.detectChanges();
     const label = fixture.debugElement.query(By.css('.iz-checkbox-label'));
     expect(label.nativeElement.textContent.trim()).toBe('Accept terms');
   });
 
   it('should apply disabled class when disabled', () => {
-    component.disabled = true;
+    fixture.componentRef.setInput('disabled', true);
     fixture.detectChanges();
     const wrapper = fixture.debugElement.query(By.css('.iz-checkbox-wrapper'));
     expect(wrapper.nativeElement.classList).toContain('iz-checkbox--disabled');
@@ -85,6 +88,6 @@ describe('IzCheckboxComponent', () => {
   it('should set disabled state via setDisabledState', () => {
     component.setDisabledState(true);
     fixture.detectChanges();
-    expect(component.disabled).toBeTrue();
+    expect(component.disabled()).toBeTrue();
   });
 });

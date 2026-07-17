@@ -1,15 +1,16 @@
 import {
   ChangeDetectionStrategy,
   Component,
-  Input,
+  input
 } from '@angular/core';
 import { CommonModule } from '@angular/common';
+import { IzIconComponent, IzIconName } from '../icon/iz-icon.component';
 
 export interface IzDataItem {
   label: string;
   value: string | number;
   badge?: string;
-  icon?: string;
+  icon?: IzIconName;
 }
 
 export type IzDataDisplayGroupLayout = 'grid' | 'list';
@@ -27,7 +28,7 @@ export type IzDataDisplayGroupLayout = 'grid' | 'list';
 @Component({
   selector: 'iz-data-display-group',
   standalone: true,
-  imports: [CommonModule],
+  imports: [CommonModule, IzIconComponent],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './iz-data-display-group.component.html',
   styleUrls: ['./iz-data-display-group.component.css'],
@@ -36,15 +37,15 @@ export class IzDataDisplayGroupComponent {
   /**
    * Array of label/value data items to display.
    */
-  @Input() items: IzDataItem[] = [];
+  readonly items = input<IzDataItem[]>([]);
 
   /**
    * Number of columns in grid layout.
    */
-  @Input() columns: number = 2;
+  readonly columns = input<number>(2);
 
   /**
    * Layout mode: grid arranges items in columns, list stacks them vertically.
    */
-  @Input() layout: IzDataDisplayGroupLayout = 'grid';
+  readonly layout = input<IzDataDisplayGroupLayout>('grid');
 }

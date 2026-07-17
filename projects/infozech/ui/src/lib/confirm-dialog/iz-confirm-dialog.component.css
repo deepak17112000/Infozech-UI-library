@@ -1,7 +1,9 @@
+/* iz-confirm-dialog — Figma node 9009:16932. Tokens only; footer reuses iz-button. */
+
 .iz-modal-backdrop {
   position: fixed;
   inset: 0;
-  background-color: rgba(0, 0, 0, 0.5);
+  background-color: var(--iz-bg-overlay);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -12,107 +14,64 @@
 /* Confirm card */
 .iz-confirm {
   background-color: var(--iz-bg-primary);
-  border-radius: var(--iz-radius-xl);
-  padding: var(--iz-spacing-8);
-  max-width: 440px;
-  width: 100%;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  text-align: center;
-  gap: var(--iz-spacing-4);
-  box-shadow: var(--iz-shadow-xl);
+  border-radius:    var(--iz-radius-md);
+  padding:          var(--iz-spacing-5) var(--iz-spacing-6) var(--iz-spacing-6);
+  max-width:        480px;
+  width:            100%;
+  display:          flex;
+  flex-direction:   column;
+  gap:              var(--iz-spacing-3);
+  box-shadow:       var(--iz-shadow-xl);
+  font-family:      var(--iz-font-family-sans);
 }
 
-/* Icon */
-.iz-confirm__icon {
-  width: 48px;
-  height: 48px;
-  border-radius: 9999px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: var(--iz-font-size-xl);
-  font-weight: var(--iz-font-weight-bold);
-  flex-shrink: 0;
+/* Header: title + close */
+.iz-confirm__header {
+  display:         flex;
+  align-items:     flex-start;
+  justify-content: space-between;
+  gap:             var(--iz-spacing-4);
 }
 
-.iz-confirm__icon--default {
-  background-color: var(--iz-info-50);
-  color: var(--iz-info-600);
-}
-
-.iz-confirm__icon--danger {
-  background-color: var(--iz-error-50);
-  color: var(--iz-error-600);
-}
-
-/* Title */
 .iz-confirm__title {
-  font-size: var(--iz-font-size-lg);
+  margin:      0;
+  font-size:   var(--iz-font-size-md);
   font-weight: var(--iz-font-weight-semibold);
-  color: var(--iz-text-primary);
-  margin: 0;
+  color:       var(--iz-text-primary);
+  line-height: 1.4;
+}
+
+.iz-confirm__close {
+  display:       inline-flex;
+  align-items:   center;
+  justify-content: center;
+  flex-shrink:   0;
+  border:        none;
+  background:    transparent;
+  color:         var(--iz-text-secondary);
+  cursor:        pointer;
+  padding:       var(--iz-spacing-1);
+  border-radius: var(--iz-radius-sm);
+  transition:    color var(--iz-transition-fast), background var(--iz-transition-fast);
+}
+.iz-confirm__close:hover { color: var(--iz-text-primary); background: var(--iz-bg-secondary); }
+.iz-confirm__close:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 var(--iz-focus-ring-width) var(--iz-focus-ring-color);
 }
 
 /* Message */
 .iz-confirm__message {
-  font-size: var(--iz-font-size-sm);
-  color: var(--iz-text-tertiary);
-  margin: 0;
+  margin:      0;
+  font-size:   var(--iz-font-size-sm);
+  color:       var(--iz-text-secondary);
+  line-height: 1.5;
 }
 
-/* Actions */
+/* Actions — right-aligned [Cancel] [Confirm] */
 .iz-confirm__actions {
-  display: flex;
-  gap: var(--iz-spacing-3);
-}
-
-/* Base button */
-.iz-btn {
-  height: 40px;
-  padding: 0 var(--iz-spacing-4);
-  border-radius: var(--iz-radius-sm);
-  font-size: var(--iz-font-size-sm);
-  font-weight: var(--iz-font-weight-medium);
-  cursor: pointer;
-  transition: opacity 0.15s ease;
-}
-
-.iz-btn:focus-visible {
-  outline: 2px solid var(--iz-brand-primary);
-  outline-offset: 2px;
-}
-
-/* Primary variant */
-.iz-btn--primary {
-  background-color: var(--iz-brand-primary);
-  color: white;
-  border: none;
-}
-
-.iz-btn--primary:hover {
-  opacity: 0.9;
-}
-
-/* Danger variant */
-.iz-btn--danger {
-  background-color: var(--iz-error-600);
-  color: white;
-  border: none;
-}
-
-.iz-btn--danger:hover {
-  opacity: 0.9;
-}
-
-/* Ghost variant */
-.iz-btn--ghost {
-  background: transparent;
-  border: 1px solid var(--iz-border-primary);
-  color: var(--iz-text-primary);
-}
-
-.iz-btn--ghost:hover {
-  background-color: var(--iz-bg-secondary);
+  display:         flex;
+  justify-content: flex-end;
+  gap:             var(--iz-spacing-3);
+  margin-top:      var(--iz-spacing-2);
 }

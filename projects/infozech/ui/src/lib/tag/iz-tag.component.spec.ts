@@ -25,35 +25,35 @@ describe('IzTagComponent', () => {
   });
 
   it('should apply primary variant class', () => {
-    component.variant = 'primary';
+    fixture.componentRef.setInput('variant', 'primary');
     fixture.detectChanges();
     const el: HTMLElement = fixture.nativeElement.querySelector('.iz-tag');
     expect(el.classList.contains('iz-tag--primary')).toBeTrue();
   });
 
   it('should apply success variant class', () => {
-    component.variant = 'success';
+    fixture.componentRef.setInput('variant', 'success');
     fixture.detectChanges();
     const el: HTMLElement = fixture.nativeElement.querySelector('.iz-tag');
     expect(el.classList.contains('iz-tag--success')).toBeTrue();
   });
 
   it('should not show remove button when removable is false', () => {
-    component.removable = false;
+    fixture.componentRef.setInput('removable', false);
     fixture.detectChanges();
     const btn = fixture.nativeElement.querySelector('.iz-tag__remove');
     expect(btn).toBeNull();
   });
 
   it('should show remove button when removable is true', () => {
-    component.removable = true;
+    fixture.componentRef.setInput('removable', true);
     fixture.detectChanges();
     const btn = fixture.nativeElement.querySelector('.iz-tag__remove');
     expect(btn).toBeTruthy();
   });
 
   it('should emit removed event when remove button is clicked', () => {
-    component.removable = true;
+    fixture.componentRef.setInput('removable', true);
     fixture.detectChanges();
     const removedSpy = jasmine.createSpy('removed');
     component.removed.subscribe(removedSpy);
@@ -63,14 +63,14 @@ describe('IzTagComponent', () => {
   });
 
   it('should apply size class', () => {
-    component.size = 'sm';
+    fixture.componentRef.setInput('size', 'sm');
     fixture.detectChanges();
     const el: HTMLElement = fixture.nativeElement.querySelector('.iz-tag');
     expect(el.classList.contains('iz-tag--sm')).toBeTrue();
   });
 
   it('should have aria-label on remove button', () => {
-    component.removable = true;
+    fixture.componentRef.setInput('removable', true);
     fixture.detectChanges();
     const btn = fixture.nativeElement.querySelector('.iz-tag__remove');
     expect(btn.getAttribute('aria-label')).toBe('Remove');

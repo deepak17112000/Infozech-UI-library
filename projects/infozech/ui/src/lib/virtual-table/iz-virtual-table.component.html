@@ -14,7 +14,7 @@
     >
       <thead class="iz-vtable__head">
         <tr>
-          @for (col of columns; track col.key) {
+          @for (col of columns(); track col.key) {
             <th
               class="iz-vtable__th"
               scope="col"
@@ -29,8 +29,8 @@
 
       <tbody class="iz-vtable__body">
         @for (row of visibleData; track $index) {
-          <tr class="iz-vtable__row" [style.height]="rowHeight + 'px'">
-            @for (col of columns; track col.key) {
+          <tr class="iz-vtable__row" [style.height]="rowHeight() + 'px'">
+            @for (col of columns(); track col.key) {
               <td class="iz-vtable__td" [style.textAlign]="col.align || 'left'">
                 {{ row[col.key] }}
               </td>

@@ -9,8 +9,8 @@ describe('IzSliderComponent', () => {
     await TestBed.configureTestingModule({ imports: [IzSliderComponent] }).compileComponents();
     fixture = TestBed.createComponent(IzSliderComponent);
     component = fixture.componentInstance;
-    component.min = 0;
-    component.max = 100;
+    fixture.componentRef.setInput('min', 0);
+    fixture.componentRef.setInput('max', 100);
     fixture.detectChanges();
   });
 
@@ -31,8 +31,18 @@ describe('IzSliderComponent', () => {
   });
 
   it('shows label when provided', () => {
-    component.label = 'Volume';
+    fixture.componentRef.setInput('label', 'Volume');
     fixture.detectChanges();
     expect(fixture.nativeElement.querySelector('.iz-slider__label')?.textContent).toContain('Volume');
+  });
+
+  it('renders the value tooltip above the thumb when showTooltip is true', () => {
+    expect(fixture.nativeElement.querySelector('.iz-slider__tooltip')).toBeNull();
+    fixture.componentRef.setInput('showTooltip', true);
+    component.writeValue(60);
+    fixture.detectChanges();
+    const tip = fixture.nativeElement.querySelector('.iz-slider__tooltip');
+    expect(tip).not.toBeNull();
+    expect(tip.textContent.trim()).toBe('60');
   });
 });

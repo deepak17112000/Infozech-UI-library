@@ -2,13 +2,13 @@ import {
   ChangeDetectionStrategy,
   ChangeDetectorRef,
   Component,
-  EventEmitter,
-  Input,
-  Output,
-  booleanAttribute,
   inject,
+  input,
+  model,
+  output
 } from '@angular/core';
 import { CommonModule } from '@angular/common';
+import { IzIconComponent, IzIconName } from '../icon/iz-icon.component';
 
 /**
  * TreeView component — recursive expandable/collapsible tree.
@@ -22,7 +22,7 @@ import { CommonModule } from '@angular/common';
 export interface TreeNode {
   id: string;
   label: string;
-  icon?: string;
+  icon?: IzIconName;
   children?: TreeNode[];
   disabled?: boolean;
 }
@@ -30,11 +30,11 @@ export interface TreeNode {
 @Component({
   selector: 'iz-tree-view',
   standalone: true,
-  imports: [CommonModule],
+  imports: [CommonModule, IzIconComponent],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <ul class="iz-tree" role="tree" [attr.aria-label]="'Tree view'">
-      @for (node of nodes; track node.id) {
+      @for (node of nodes(); track node.id) {
         <ng-container *ngTemplateOutlet="treeNodeTpl; context: { node: node, depth: 0 }" />
       }
     </ul>
@@ -45,13 +45,13 @@ export interface TreeNode {
         [class.iz-tree__item--disabled]="node.disabled"
         role="treeitem"
         [attr.aria-expanded]="hasChildren(node) ? isExpanded(node.id) : null"
-        [attr.aria-selected]="node.id === selectedId"
+        [attr.aria-selected]="node.id === selectedId()"
         [attr.aria-disabled]="node.disabled || null"
         [style.--depth]="depth"
       >
         <div
           class="iz-tree__row"
-          [class.iz-tree__row--selected]="node.id === selectedId"
+          [class.iz-tree__row--selected]="node.id === selectedId()"
           [class.iz-tree__row--disabled]="node.disabled"
           (click)="onRowClick(node)"
           (keydown.enter)="onRowClick(node)"
@@ -68,24 +68,20 @@ export interface TreeNode {
               (click)="onToggle(node, $event)"
               [tabindex]="-1"
             >
-              <svg
+              <span
                 class="iz-tree__chevron"
                 [class.iz-tree__chevron--open]="isExpanded(node.id)"
-                width="16"
-                height="16"
-                viewBox="0 0 16 16"
-                fill="none"
                 aria-hidden="true"
               >
-                <path d="M6 4L10 8L6 12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
-              </svg>
+                <iz-icon name="chevron-right" [size]="16" />
+              </span>
             </button>
           } @else {
             <span class="iz-tree__toggle iz-tree__toggle--leaf" aria-hidden="true"></span>
           }
 
           @if (node.icon) {
-            <span class="iz-tree__icon" aria-hidden="true">{{ node.icon }}</span>
+            <span class="iz-tree__icon" aria-hidden="true"><iz-icon [name]="node.icon" [size]="16" /></span>
           }
 
           <span class="iz-tree__label">{{ node.label }}</span>
@@ -107,40 +103,40 @@ export class IzTreeViewComponent {
   private readonly cdr = inject(ChangeDetectorRef);
 
   /** Tree data nodes. */
-  @Input() nodes: TreeNode[] = [];
+  readonly nodes = input<TreeNode[]>([]);
 
   /** IDs of currently expanded nodes. */
-  @Input() expandedIds: string[] = [];
+  readonly expandedIds = model<string[]>([]);
 
   /** Currently selected node ID. */
-  @Input() selectedId = '';
+  readonly selectedId = model('');
 
   /** Emits the selected node ID when a node is clicked. */
-  @Output() readonly selectedChange = new EventEmitter<string>();
+  readonly selectedChange = output<string>();
 
   /** Emits the updated expanded IDs array when a node is toggled. */
-  @Output() readonly expandedChange = new EventEmitter<string[]>();
+  readonly expandedChange = output<string[]>();
 
   protected hasChildren(node: TreeNode): boolean {
     return Array.isArray(node.children) && node.children.length > 0;
   }
 
   protected isExpanded(id: string): boolean {
-    return this.expandedIds.includes(id);
+    return this.expandedIds().includes(id);
   }
 
   protected onToggle(node: TreeNode, event: MouseEvent): void {
     event.stopPropagation();
     if (node.disabled) return;
 
-    const current = [...this.expandedIds];
+    const current = [...this.expandedIds()];
     const idx = current.indexOf(node.id);
     if (idx >= 0) {
       current.splice(idx, 1);
     } else {
       current.push(node.id);
     }
-    this.expandedIds = current;
+    this.expandedIds.set(current);
     this.expandedChange.emit(current);
     this.cdr.markForCheck();
   }
@@ -149,18 +145,18 @@ export class IzTreeViewComponent {
     if (node.disabled) return;
 
     if (this.hasChildren(node)) {
-      const current = [...this.expandedIds];
+      const current = [...this.expandedIds()];
       const idx = current.indexOf(node.id);
       if (idx >= 0) {
         current.splice(idx, 1);
       } else {
         current.push(node.id);
       }
-      this.expandedIds = current;
+      this.expandedIds.set(current);
       this.expandedChange.emit(current);
     }
 
-    this.selectedId = node.id;
+    this.selectedId.set(node.id);
     this.selectedChange.emit(node.id);
     this.cdr.markForCheck();
   }

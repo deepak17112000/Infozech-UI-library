@@ -30,6 +30,13 @@
 }
 
 /* Message */
+.iz-popconfirm__title {
+  margin: 0 0 var(--iz-spacing-1);
+  font-size: var(--iz-font-size-sm);
+  font-weight: var(--iz-font-weight-semibold);
+  color: var(--iz-text-primary);
+}
+
 .iz-popconfirm__message {
   font-size: var(--iz-font-size-sm);
   color: var(--iz-text-primary);
@@ -55,7 +62,7 @@
 }
 
 .iz-popconfirm__btn:focus-visible {
-  outline: 2px solid var(--iz-brand-primary);
+  outline: var(--iz-focus-ring-width) solid var(--iz-focus-ring-color);
   outline-offset: 2px;
 }
 

@@ -18,8 +18,8 @@ describe('IzTabsComponent', () => {
 
     fixture   = TestBed.createComponent(IzTabsComponent);
     component = fixture.componentInstance;
-    component.tabs  = sampleTabs;
-    component.value = 'overview';
+    fixture.componentRef.setInput('tabs', sampleTabs);
+    fixture.componentRef.setInput('value', 'overview');
     fixture.detectChanges();
   });
 
@@ -38,7 +38,7 @@ describe('IzTabsComponent', () => {
 
   it('emits valueChange when a non-disabled tab is clicked', () => {
     const spy = jasmine.createSpy();
-    component.valueChange.subscribe(spy);
+    component.value.subscribe(spy);
     const tabs = fixture.nativeElement.querySelectorAll('[role="tab"]');
     tabs[1].click();
     expect(spy).toHaveBeenCalledWith('details');
@@ -46,22 +46,22 @@ describe('IzTabsComponent', () => {
 
   it('does not emit valueChange for a disabled tab', () => {
     const spy = jasmine.createSpy();
-    component.valueChange.subscribe(spy);
+    component.value.subscribe(spy);
     const tabs = fixture.nativeElement.querySelectorAll('[role="tab"]');
     tabs[2].click();
     expect(spy).not.toHaveBeenCalled();
   });
 
   it('applies iz-tabs__tab--active class to selected tab', () => {
-    component.value = 'details';
+    fixture.componentRef.setInput('value', 'details');
     fixture.detectChanges();
     const tabs = fixture.nativeElement.querySelectorAll('.iz-tabs__tab');
     expect(tabs[1].classList).toContain('iz-tabs__tab--active');
   });
 
   it('renders badge when provided', () => {
-    component.tabs = [{ label: 'Alerts', value: 'alerts', badge: '5' }];
-    component.value = 'alerts';
+    fixture.componentRef.setInput('tabs', [{ label: 'Alerts', value: 'alerts', badge: '5' }]);
+    fixture.componentRef.setInput('value', 'alerts');
     fixture.detectChanges();
     const badge = fixture.nativeElement.querySelector('.iz-tabs__badge');
     expect(badge).toBeTruthy();
@@ -70,7 +70,7 @@ describe('IzTabsComponent', () => {
 
   it('does not emit when clicking the already active tab', () => {
     const spy = jasmine.createSpy();
-    component.valueChange.subscribe(spy);
+    component.value.subscribe(spy);
     const tabs = fixture.nativeElement.querySelectorAll('[role="tab"]');
     tabs[0].click();
     expect(spy).not.toHaveBeenCalled();

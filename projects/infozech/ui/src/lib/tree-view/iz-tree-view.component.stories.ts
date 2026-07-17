@@ -5,29 +5,29 @@ const fileTree: TreeNode[] = [
   {
     id: 'src',
     label: 'src',
-    icon: '📁',
+    icon: 'grid',
     children: [
       {
         id: 'components',
         label: 'components',
-        icon: '📁',
+        icon: 'grid',
         children: [
-          { id: 'button', label: 'iz-button.component.ts', icon: '📄' },
-          { id: 'input', label: 'iz-input.component.ts', icon: '📄' },
+          { id: 'button', label: 'iz-button.component.ts', icon: 'file' },
+          { id: 'input', label: 'iz-input.component.ts', icon: 'file' },
         ],
       },
-      { id: 'styles', label: 'tokens.css', icon: '🎨' },
+      { id: 'styles', label: 'tokens.css', icon: 'settings' },
     ],
   },
   {
     id: 'dist',
     label: 'dist',
-    icon: '📦',
+    icon: 'grid',
     children: [
-      { id: 'bundle', label: 'esm2022', icon: '📁' },
+      { id: 'bundle', label: 'esm2022', icon: 'grid' },
     ],
   },
-  { id: 'readme', label: 'README.md', icon: '📝' },
+  { id: 'readme', label: 'README.md', icon: 'edit' },
 ];
 
 const meta: Meta<IzTreeViewComponent> = {

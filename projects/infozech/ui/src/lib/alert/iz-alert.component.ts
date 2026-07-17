@@ -1,11 +1,13 @@
 import {
   ChangeDetectionStrategy,
   Component,
-  EventEmitter,
-  Input,
-  Output,
   booleanAttribute,
+  input,
+  output
 } from '@angular/core';
+import { IzIconComponent, IzIconName } from '../icon/iz-icon.component';
+
+export type IzAlertVariant = 'info' | 'success' | 'warning' | 'error';
 
 /**
  * IzAlertComponent — Inline alert banner for contextual feedback messages.
@@ -23,28 +25,31 @@ import {
 @Component({
   selector: 'iz-alert',
   standalone: true,
+  imports: [IzIconComponent],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     @if (visible) {
       <div
-        class="iz-alert iz-alert--{{ variant }}"
+        class="iz-alert iz-alert--{{ variant() }}"
         role="alert"
         aria-live="polite"
       >
-        <span class="iz-alert__icon" aria-hidden="true">{{ icon || variantIcon }}</span>
+        <span class="iz-alert__icon" aria-hidden="true">
+          <iz-icon [name]="icon() || variantIcon" [size]="18" />
+        </span>
         <div class="iz-alert__body">
-          @if (title) {
-            <p class="iz-alert__title">{{ title }}</p>
+          @if (title()) {
+            <p class="iz-alert__title">{{ title() }}</p>
           }
           <p class="iz-alert__message"><ng-content></ng-content></p>
         </div>
-        @if (dismissible) {
+        @if (dismissible()) {
           <button
             class="iz-alert__dismiss"
             type="button"
             aria-label="Dismiss"
             (click)="dismiss()"
-          >✕</button>
+          ><iz-icon name="close" [size]="16" /></button>
         }
       </div>
     }
@@ -53,32 +58,32 @@ import {
 })
 export class IzAlertComponent {
   /** Visual variant controlling colors and icon. */
-  @Input() variant: 'info' | 'success' | 'warning' | 'error' = 'info';
+  readonly variant = input<IzAlertVariant>('info');
 
   /** Optional bold title displayed above the message. */
-  @Input() title: string = '';
+  readonly title = input<string>('');
 
   /** When true, shows a dismiss button that hides the alert. */
-  @Input({ transform: booleanAttribute }) dismissible: boolean = false;
+  readonly dismissible = input<boolean, unknown>(false, { transform: booleanAttribute });
 
-  /** Custom icon string. Falls back to variant default when empty. */
-  @Input() icon: string = '';
+  /** Override the variant's default icon. */
+  readonly icon = input<IzIconName | ''>('');
 
   /** Emitted when the user dismisses the alert. */
-  @Output() dismissed = new EventEmitter<void>();
+  readonly dismissed = output<void>();
 
   /** Controls visibility after dismissal. */
   visible = true;
 
-  /** Returns the default icon character for the current variant. */
-  get variantIcon(): string {
-    const icons: Record<'info' | 'success' | 'warning' | 'error', string> = {
-      info: 'ⓘ',
-      success: '✓',
-      warning: '!',
-      error: '✕',
+  /** Default icon for the current variant. */
+  get variantIcon(): IzIconName {
+    const icons: Record<IzAlertVariant, IzIconName> = {
+      info: 'info',
+      success: 'check-circle',
+      warning: 'alert-triangle',
+      error: 'x-circle',
     };
-    return icons[this.variant];
+    return icons[this.variant()];
   }
 
   /** Hides the alert and emits the dismissed event. */

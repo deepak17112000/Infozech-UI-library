@@ -19,7 +19,7 @@
 
 .iz-empty__action {
   padding: var(--iz-spacing-2-5) var(--iz-spacing-5);
-  background: var(--iz-brand-primary); color: #fff;
+  background: var(--iz-brand-primary); color: var(--iz-text-on-brand);
   border: none; border-radius: var(--iz-radius-sm);
   font-size: var(--iz-font-size-sm); font-weight: var(--iz-font-weight-medium);
   cursor: pointer; font-family: var(--iz-font-family-sans);

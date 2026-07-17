@@ -12,7 +12,7 @@ describe('IzVideoPlayerComponent', () => {
 
     fixture = TestBed.createComponent(IzVideoPlayerComponent);
     component = fixture.componentInstance;
-    component.src = 'https://example.com/sample.mp4';
+    fixture.componentRef.setInput('src', 'https://example.com/sample.mp4');
     fixture.detectChanges();
   });
 
@@ -31,14 +31,14 @@ describe('IzVideoPlayerComponent', () => {
   });
 
   it('should hide controls when controls is false', () => {
-    component.controls = false;
+    fixture.componentRef.setInput('controls', false);
     fixture.detectChanges();
     const video: HTMLVideoElement = fixture.nativeElement.querySelector('video');
     expect(video.controls).toBeFalse();
   });
 
   it('should apply poster attribute', () => {
-    component.poster = 'https://example.com/poster.jpg';
+    fixture.componentRef.setInput('poster', 'https://example.com/poster.jpg');
     fixture.detectChanges();
     const video: HTMLVideoElement = fixture.nativeElement.querySelector('video');
     expect(video.poster).toContain('poster.jpg');

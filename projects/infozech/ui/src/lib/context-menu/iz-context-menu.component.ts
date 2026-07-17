@@ -2,12 +2,12 @@ import {
   ChangeDetectionStrategy,
   Component,
   ElementRef,
-  EventEmitter,
   HostListener,
-  Input,
-  Output,
+  input,
+  output
 } from '@angular/core';
 import { CommonModule } from '@angular/common';
+import { IzIconComponent, IzIconName } from '../icon/iz-icon.component';
 
 /**
  * Context Menu — right-click activated menu positioned at the cursor.
@@ -25,7 +25,7 @@ import { CommonModule } from '@angular/common';
 
 export interface IzContextMenuItem {
   label: string;
-  icon?: string;
+  icon?: IzIconName;
   shortcut?: string;
   divider?: boolean;
   disabled?: boolean;
@@ -35,7 +35,7 @@ export interface IzContextMenuItem {
 @Component({
   selector: 'iz-context-menu',
   standalone: true,
-  imports: [CommonModule],
+  imports: [CommonModule, IzIconComponent],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <div class="iz-context-host">
@@ -45,11 +45,11 @@ export interface IzContextMenuItem {
         <div
           class="iz-context-menu"
           role="menu"
-          [attr.aria-label]="ariaLabel"
+          [attr.aria-label]="ariaLabel()"
           [style.top.px]="menuY"
           [style.left.px]="menuX"
         >
-          @for (item of items; track item.label; let i = $index) {
+          @for (item of items(); track item.label; let i = $index) {
             @if (item.divider && i > 0) {
               <div class="iz-context-menu__divider" role="separator" aria-hidden="true"></div>
             }
@@ -63,7 +63,7 @@ export interface IzContextMenuItem {
             >
               @if (item.icon) {
                 <span class="iz-context-menu__item-icon" aria-hidden="true">
-                  <i class="iz-icon">{{ item.icon }}</i>
+                  <iz-icon [name]="item.icon" [size]="16" />
                 </span>
               }
               <span class="iz-context-menu__item-label">{{ item.label }}</span>
@@ -85,13 +85,13 @@ export interface IzContextMenuItem {
 })
 export class IzContextMenuComponent {
   /** List of context menu items. */
-  @Input() items: IzContextMenuItem[] = [];
+  readonly items = input<IzContextMenuItem[]>([]);
 
   /** Accessible label for the menu panel. */
-  @Input() ariaLabel = 'Context menu';
+  readonly ariaLabel = input('Context menu');
 
   /** Emits when an item is selected. */
-  @Output() readonly itemSelected = new EventEmitter<IzContextMenuItem>();
+  readonly itemSelected = output<IzContextMenuItem>();
 
   protected isOpen = false;
   protected menuX = 0;

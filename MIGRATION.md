@@ -1,9 +1,9 @@
-# @infozech/ui — Migration Guide
+# @deepak17112000/ui — Migration Guide
 
 ## How to upgrade a child project
 
 ```bash
-ng update @infozech/ui
+ng update @deepak17112000/ui
 ```
 
 The `ng-update` schematic will automatically:
@@ -14,15 +14,34 @@ The `ng-update` schematic will automatically:
 
 ---
 
-## v1.x → v2.x (Angular 19 → Angular 20)
+## Within v1.x — signals migration (no consumer action)
 
-> **Branch:** `v20.x` | **Release date:** TBD
+As of `1.0.0`, all components use the Angular 19 signal API (`input()` / `output()` /
+`model()`) internally. **Public input and output names are unchanged**, so existing
+templates such as `<iz-button [disabled]="x" (clicked)="y()">` continue to work with no
+edits. Two-way bindings additionally support the `[(prop)]` shorthand where a `model()`
+is exposed (e.g. `iz-toggle`, `iz-tabs`, `iz-pagination`, `iz-sidebar`).
+
+---
+
+## v1.x → v2.0.0 (Figma-fidelity overhaul — still Angular 19)
+
+> **Note:** `2.0.0` is a **visual + API** overhaul to match the Figma design system. It stays on
+> **Angular 19** (the Angular-20 bump will be a later `2.x`/`3.x`). The major bump reflects breaking
+> component/token changes below.
 
 ### Breaking changes
 
-| Component | Change | Auto-fixed |
-|-----------|--------|-----------|
-| — | — | — |
+| Area | Change | Action |
+|------|--------|--------|
+| `iz-stat-card` | API replaced: `heading`/`subheading`/`icon`(IzIconName)/`tint`/`rows`/`type`/`bordered` (was `label`/`value`/`change`/`changeLabel`/emoji `icon`/`trend`) | Rewrite usages to pass `heading` + `rows: [{label,value}]` + an `iz-icon` name |
+| `iz-top-nav` | Redesigned to page bar; removed `brand`/`items` inputs + `RouterModule` | Use `title`/`showBack`/`showApps`/`showNotifications`/`user` + the `back`/`appsClick`/`notificationsClick` outputs; build link-nav with `iz-sidebar` `items` instead |
+| `iz-button` | `iconLeading`/`iconTrailing` now `IzIconName` (bundled icons), not Material/emoji strings | Replace icon strings with bundled `iz-icon` names (e.g. `plus`, `download`) |
+| `iz-badge` | Added `appearance` (light default / solid) + more variants | None (defaults preserved); opt into `appearance="solid"` for filled pills |
+| `iz-sidebar` | Added `items` nav API + `[(activeId)]`/`(itemSelect)` + logo/footer slots | Optional — projected content still works; prefer `items` for the Figma nav |
+| `iz-pagination` | Footer layout: page-size + "of N Results" left, controls right | None (same inputs/outputs) |
+| Tokens | `--iz-color-purple-*` repointed to true Figma purple; old values now `--iz-color-bluegray-*`; minor hex fixes (error-700/warning-900/success-700) | If you referenced `--iz-color-purple-*` expecting the blue-gray shade, switch to `--iz-color-bluegray-*` |
+| Icons | All component icons render via `iz-icon` | None for consumers (internal) |
 
 ### New inputs / outputs
 
@@ -44,16 +63,41 @@ The `ng-update` schematic will automatically:
 
 ### Manual fix checklist
 
-- [ ] Review all `// TODO: @infozech/ui migration` comments added by the schematic
+- [ ] Review all `// TODO: @deepak17112000/ui migration` comments added by the schematic
 - [ ] Re-test any custom CSS that overrides library component internals
 - [ ] Verify dark-mode via `[data-theme="dark"]` still applies correctly
 - [ ] Update Storybook to Storybook 9.x if not already on it
 
 ---
 
-## v2.x → v3.x (Angular 20 → Angular 21)
+## v2.0.0 → 3.0.0 (Figma-fidelity completion — still Angular 19)
 
-> Template — fill when Angular 21 is released.
+> `3.0.0` finishes the Figma 1:1 program: every Figma page with a real design is rebuilt or
+> verified. Still **Angular 19**. Breaking changes per component:
+
+| Component | What changed | What you do |
+|-----------|--------------|-------------|
+| `iz-filters` | Rebuilt to the Figma **two types**: `type="drawer"` (576px side panel, fields reuse `iz-text-input`/`iz-select`/`iz-date-picker`) and `type="bar"` (chips + view toggle + sync). **Removed** `showReset`/`(reset)`. | Replace `showReset`/`(reset)` with the footer outputs `(clearAll)`/`(apply)`/`(save)`; add `section:'additional'` to fields for the second group. |
+| `iz-date-picker` | Native input → **calendar panel popup**; model value is ISO `YYYY-MM-DD`; new `format` (display, default `DD/MM/YYYY`). | No template change for basic use; if you parsed the old native value, expect ISO dates. |
+| `iz-tabs-strip` | Pill style → Figma **underline**; new `orientation="vertical"` side-tabs. | Visual only; if you relied on the pill look, keep using `iz-button-group`. |
+| `iz-status-banner` | Solid dark bar → **light-tinted** banner; new `title`, `actionLabel` + `(action)`. | Pass `title` for the bold heading; wire `(action)` if you show the CTA. |
+| `iz-toast` | White card + left accent → Figma **tinted** background + colored title. | Visual only. |
+| `iz-confirm-dialog` | Centered glyph icon (`!`/`?`) removed; now **title + close-X** header and `iz-button` footer. Close-X emits `(cancelled)`. | Visual only; same inputs/outputs. |
+| `iz-editable-table` | New default `mode="inline"` (always-visible editors; per-column `editor`/`options`). Also **fixes** a bug where `cellChange.rowIndex` was wrong for non-first columns. | Pass `mode="click"` to keep the old click-to-edit behaviour. |
+| `iz-breadcrumb` | Default separator `'/'` → chevron icon. | Pass `separator="/"` to restore text. |
+| `iz-empty-state` / icon inputs | All icon inputs are typed `IzIconName` (no emoji strings). | Replace emoji with a bundled icon name. |
+| Tokens | Added `--iz-color-secondary-*` + `--iz-brand-secondary*` (Figma Secondary/Brand, green). `teal-*` unchanged. | Optional adoption. |
+
+**Additive (no action):** `iz-form-field`, `iz-drawer-footer` (new); `iz-header-strip` icon/meta/tabs;
+`iz-card` `tone`; `iz-slider` `showTooltip`; `iz-progress-bar` `neutral`/`inline`/`valueText`;
+`iz-step-progress` `status`; `iz-table-cell` `status`/`severity`/`tag`/`avatar`; `iz-popconfirm`
+`title`; `iz-notification-center` `avatar`/`initials`; 12px `iz-scrollbar` thumb.
+
+---
+
+## v3.x → v4.x (Angular 20/21)
+
+> Template — fill when the Angular peer-dependency major is raised.
 
 ---
 
@@ -63,7 +107,7 @@ When the Figma design system is updated, regenerate tokens:
 
 1. Generate new Figma Personal Access Token with `file_variables:read` scope
 2. Update `FIGMA_API_KEY` in `~/.claude/settings.json`
-3. Run: `ng generate @infozech/ui:sync-tokens`
+3. Run: `ng generate @deepak17112000/ui:sync-tokens`
 4. Review diff in `tokens.css` and `tokens.ts`
 5. Bump `MINOR` version if tokens changed, `PATCH` if bug fix only
 6. Update this file with token changes
@@ -72,8 +116,9 @@ When the Figma design system is updated, regenerate tokens:
 
 ## Version compatibility table
 
-| `@infozech/ui` | Angular | Node | Status |
+| `@deepak17112000/ui` | Angular | Node | Status |
 |---------------|---------|------|--------|
-| `1.x` | 19.x | 18+ | Active |
-| `2.x` | 20.x | 20+ | Future |
-| `3.x` | 21.x | 20+ | Future |
+| `1.x` | 19.x | 18+ | Superseded |
+| `2.x` | 19.x | 18+ | Superseded (Figma overhaul, wave 1) |
+| `3.x` | 19.x | 18+ | **Active** (Figma-fidelity complete) |
+| `4.x` | 20.x+ | 20+ | Future (Angular major bump) |

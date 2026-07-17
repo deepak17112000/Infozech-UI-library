@@ -25,28 +25,28 @@ describe('IzCardComponent', () => {
   });
 
   it('should apply outlined variant class', () => {
-    component.variant = 'outlined';
+    fixture.componentRef.setInput('variant', 'outlined');
     fixture.detectChanges();
     const el: HTMLElement = fixture.nativeElement.querySelector('.iz-card');
     expect(el.classList.contains('iz-card--outlined')).toBeTrue();
   });
 
   it('should apply elevated variant class', () => {
-    component.variant = 'elevated';
+    fixture.componentRef.setInput('variant', 'elevated');
     fixture.detectChanges();
     const el: HTMLElement = fixture.nativeElement.querySelector('.iz-card');
     expect(el.classList.contains('iz-card--elevated')).toBeTrue();
   });
 
   it('should apply padding class', () => {
-    component.padding = 'lg';
+    fixture.componentRef.setInput('padding', 'lg');
     fixture.detectChanges();
     const el: HTMLElement = fixture.nativeElement.querySelector('.iz-card');
     expect(el.classList.contains('iz-card--pad-lg')).toBeTrue();
   });
 
   it('should render title when provided', () => {
-    component.title = 'Test Card';
+    fixture.componentRef.setInput('title', 'Test Card');
     fixture.detectChanges();
     const titleEl = fixture.nativeElement.querySelector('.iz-card__title');
     expect(titleEl).toBeTruthy();
@@ -54,8 +54,8 @@ describe('IzCardComponent', () => {
   });
 
   it('should render subtitle when provided with title', () => {
-    component.title = 'Test Card';
-    component.subtitle = 'A subtitle';
+    fixture.componentRef.setInput('title', 'Test Card');
+    fixture.componentRef.setInput('subtitle', 'A subtitle');
     fixture.detectChanges();
     const subtitleEl = fixture.nativeElement.querySelector('.iz-card__subtitle');
     expect(subtitleEl).toBeTruthy();
@@ -63,7 +63,7 @@ describe('IzCardComponent', () => {
   });
 
   it('should have role=button when clickable', () => {
-    component.clickable = true;
+    fixture.componentRef.setInput('clickable', true);
     fixture.detectChanges();
     const el: HTMLElement = fixture.nativeElement.querySelector('.iz-card');
     expect(el.getAttribute('role')).toBe('button');
@@ -71,7 +71,7 @@ describe('IzCardComponent', () => {
   });
 
   it('should not have role=button when not clickable', () => {
-    component.clickable = false;
+    fixture.componentRef.setInput('clickable', false);
     fixture.detectChanges();
     const el: HTMLElement = fixture.nativeElement.querySelector('.iz-card');
     expect(el.getAttribute('role')).toBeNull();
@@ -79,9 +79,18 @@ describe('IzCardComponent', () => {
   });
 
   it('should apply clickable class when clickable is true', () => {
-    component.clickable = true;
+    fixture.componentRef.setInput('clickable', true);
     fixture.detectChanges();
     const el: HTMLElement = fixture.nativeElement.querySelector('.iz-card');
     expect(el.classList.contains('iz-card--clickable')).toBeTrue();
+  });
+
+  it('defaults to the default tone and applies a colored tone when set', () => {
+    let el: HTMLElement = fixture.nativeElement.querySelector('.iz-card');
+    expect(el.classList.contains('iz-card--tone-default')).toBeTrue();
+    fixture.componentRef.setInput('tone', 'brand');
+    fixture.detectChanges();
+    el = fixture.nativeElement.querySelector('.iz-card');
+    expect(el.classList.contains('iz-card--tone-brand')).toBeTrue();
   });
 });

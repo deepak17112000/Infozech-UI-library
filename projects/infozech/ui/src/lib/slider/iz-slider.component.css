@@ -5,6 +5,32 @@
 .iz-slider__value { font-size: var(--iz-font-size-sm); color: var(--iz-brand-primary); font-weight: var(--iz-font-weight-semibold); }
 
 .iz-slider__track-wrap { position: relative; }
+.iz-slider__track-wrap--tip { padding-top: 34px; }
+
+/* Value tooltip pill above the thumb (Figma) */
+.iz-slider__tooltip {
+  position: absolute;
+  bottom: calc(100% - 14px);
+  transform: translateX(-50%);
+  padding: 2px var(--iz-spacing-2);
+  background: var(--iz-brand-primary);
+  color: var(--iz-text-on-brand);
+  font-size: var(--iz-font-size-xs);
+  font-weight: var(--iz-font-weight-medium);
+  line-height: 1.4;
+  border-radius: var(--iz-radius-sm);
+  white-space: nowrap;
+  pointer-events: none;
+}
+.iz-slider__tooltip::after {
+  content: '';
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  transform: translateX(-50%);
+  border: 4px solid transparent;
+  border-top-color: var(--iz-brand-primary);
+}
 
 .iz-slider__input {
   -webkit-appearance: none; appearance: none;
@@ -18,7 +44,7 @@
   -webkit-appearance: none; appearance: none;
   width: 20px; height: 20px;
   border-radius: var(--iz-radius-full);
-  background: #fff;
+  background: var(--iz-bg-primary);
   border: 2px solid var(--iz-brand-primary);
   box-shadow: var(--iz-shadow-sm);
   cursor: grab;
@@ -28,9 +54,9 @@
 .iz-slider__input::-moz-range-thumb {
   width: 20px; height: 20px;
   border-radius: var(--iz-radius-full);
-  background: #fff; border: 2px solid var(--iz-brand-primary);
+  background: var(--iz-bg-primary); border: 2px solid var(--iz-brand-primary);
   box-shadow: var(--iz-shadow-sm); cursor: grab;
 }
-.iz-slider__input:focus-visible { outline: 2px solid var(--iz-brand-primary); outline-offset: 4px; border-radius: var(--iz-radius-full); }
+.iz-slider__input:focus-visible { outline: var(--iz-focus-ring-width) solid var(--iz-focus-ring-color); outline-offset: 4px; border-radius: var(--iz-radius-full); }
 
 .iz-slider__minmax { display: flex; justify-content: space-between; font-size: var(--iz-font-size-xs); color: var(--iz-text-tertiary); }

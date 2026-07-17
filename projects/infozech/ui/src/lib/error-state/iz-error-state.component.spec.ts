@@ -15,14 +15,14 @@ describe('IzErrorStateComponent', () => {
   it('should create', () => expect(component).toBeTruthy());
 
   it('shows 404 code and title for 404 variant', () => {
-    component.variant = '404';
+    fixture.componentRef.setInput('variant', '404');
     fixture.detectChanges();
     expect(fixture.nativeElement.querySelector('.iz-error-state__code')?.textContent).toContain('404');
     expect(component.errorTitle).toBe('Page not found');
   });
 
   it('uses custom title when provided', () => {
-    component.title = 'Custom error';
+    fixture.componentRef.setInput('title', 'Custom error');
     fixture.detectChanges();
     expect(component.errorTitle).toBe('Custom error');
   });

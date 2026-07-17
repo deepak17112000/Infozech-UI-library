@@ -1,81 +1,111 @@
+/* iz-sidebar — Figma node 9009:16887 (stacked rail). Tokens only. */
+
 .iz-sidebar {
+  display: flex;
+  flex-direction: column;
+  width: 80px;
+  height: 100%;
+  background: var(--iz-bg-primary);
+  border-right: var(--iz-border-width) solid var(--iz-border-primary);
+  font-family: var(--iz-font-family-sans);
+}
+
+.iz-sidebar__logo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 56px;
+  padding: var(--iz-spacing-5) var(--iz-spacing-2);
+}
+.iz-sidebar__logo:empty { display: none; }
+
+.iz-sidebar__nav {
+  display: flex;
+  flex-direction: column;
+  gap: var(--iz-spacing-2);
+  padding: var(--iz-spacing-3) var(--iz-spacing-2);
+  overflow-y: auto;
+  flex: 1;
+}
+
+/* Stacked item: icon centered, label beneath */
+.iz-sidebar__item {
   position: relative;
   display: flex;
   flex-direction: column;
-  height: 100%;
-  background-color: var(--iz-bg-primary);
-  border-right: 1px solid var(--iz-border-primary);
-  transition: width var(--iz-transition-fast, 200ms ease);
-  overflow: hidden;
-  flex-shrink: 0;
-  box-sizing: border-box;
-}
-
-.iz-sidebar--collapsed .iz-sidebar__content {
-  opacity: 0;
-  pointer-events: none;
-}
-
-.iz-sidebar__toggle {
-  position: absolute;
-  top: var(--iz-spacing-3);
-  right: calc(-1 * var(--iz-spacing-3, 12px));
-  width: 28px;
-  height: 28px;
-  display: flex;
   align-items: center;
-  justify-content: center;
-  background-color: var(--iz-bg-primary);
-  border: 1px solid var(--iz-border-primary);
-  border-radius: var(--iz-radius-full, 9999px);
-  cursor: pointer;
-  z-index: 10;
-  padding: 0;
+  gap: var(--iz-spacing-2);
+  width: 100%;
+  padding: var(--iz-spacing-4) var(--iz-spacing-1);
+  border: none;
+  background: transparent;
+  border-radius: var(--iz-radius-sm);
   color: var(--iz-text-secondary);
-  font-size: var(--iz-font-size-base);
-  line-height: 1;
-  transition:
-    background-color var(--iz-transition-fast, 200ms ease),
-    color var(--iz-transition-fast, 200ms ease);
+  cursor: pointer;
+  text-align: center;
+  transition: background-color var(--iz-transition-fast), color var(--iz-transition-fast);
 }
 
-.iz-sidebar__toggle:hover {
-  background-color: var(--iz-bg-secondary);
+.iz-sidebar__item-icon {
+  position: relative;
+  display: inline-flex;
+}
+
+.iz-sidebar__item-label {
+  font-size: var(--iz-font-size-xs);
+  font-weight: var(--iz-font-weight-medium);
+  line-height: var(--iz-line-height-tight);
+  width: 100%;
+  word-break: break-word;
+}
+
+.iz-sidebar__item:hover {
+  background: var(--iz-bg-secondary);
   color: var(--iz-text-primary);
 }
-
-.iz-sidebar__toggle:focus-visible {
-  outline: 2px solid var(--iz-brand-primary);
-  outline-offset: 2px;
+.iz-sidebar__item:focus-visible {
+  outline: var(--iz-focus-ring-width) solid var(--iz-focus-ring-color);
+  outline-offset: -2px;
 }
 
-.iz-sidebar__toggle-icon {
-  display: flex;
+/* Active: subtle highlight + brand color + right-edge accent bar */
+.iz-sidebar__item--active {
+  background: var(--iz-bg-brand-subtle);
+  color: var(--iz-brand-primary);
+  font-weight: var(--iz-font-weight-semibold);
+}
+.iz-sidebar__item--active::after {
+  content: '';
+  position: absolute;
+  top: var(--iz-spacing-2);
+  bottom: var(--iz-spacing-2);
+  right: 0;
+  width: 3px;
+  border-radius: var(--iz-radius-full);
+  background: var(--iz-brand-primary);
+}
+
+/* Badge: small corner indicator on the icon */
+.iz-sidebar__item-badge {
+  position: absolute;
+  top: -6px;
+  right: -10px;
+  display: inline-flex;
   align-items: center;
   justify-content: center;
+  min-width: 16px;
+  height: 16px;
+  padding: 0 var(--iz-spacing-1);
+  border-radius: var(--iz-radius-full);
+  background: var(--iz-color-primary-100);
+  color: var(--iz-brand-primary);
+  font-size: 10px;
+  font-weight: var(--iz-font-weight-semibold);
   line-height: 1;
-  font-size: var(--iz-font-size-lg);
-  user-select: none;
 }
 
-.iz-sidebar__content {
-  flex: 1;
-  overflow-y: auto;
-  padding: var(--iz-spacing-2);
-  transition: opacity var(--iz-transition-fast, 200ms ease);
-  scrollbar-width: thin;
-  scrollbar-color: var(--iz-border-primary) transparent;
-}
-
-.iz-sidebar__content::-webkit-scrollbar {
-  width: 4px;
-}
-
-.iz-sidebar__content::-webkit-scrollbar-track {
-  background: transparent;
-}
-
-.iz-sidebar__content::-webkit-scrollbar-thumb {
-  background-color: var(--iz-border-primary);
-  border-radius: var(--iz-radius-full, 9999px);
+.iz-sidebar__footer:empty { display: none; }
+.iz-sidebar__footer {
+  padding: var(--iz-spacing-3) var(--iz-spacing-2);
+  border-top: var(--iz-border-width) solid var(--iz-border-primary);
 }

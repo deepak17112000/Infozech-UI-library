@@ -1,16 +1,16 @@
-import { ChangeDetectionStrategy, Component, Input, booleanAttribute } from '@angular/core';
+import { ChangeDetectionStrategy, Component, booleanAttribute, input } from '@angular/core';
 
 @Component({
   selector: 'iz-panel',
   standalone: true,
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <section class="iz-panel" [class.iz-panel--flat]="flat" [class.iz-panel--border]="bordered">
-      @if (title || subtitle) {
+    <section class="iz-panel" [class.iz-panel--flat]="flat()" [class.iz-panel--border]="bordered()">
+      @if (title() || subtitle()) {
         <div class="iz-panel__header">
           <div class="iz-panel__titles">
-            @if (title) { <h3 class="iz-panel__title">{{ title }}</h3> }
-            @if (subtitle) { <p class="iz-panel__subtitle">{{ subtitle }}</p> }
+            @if (title()) { <h3 class="iz-panel__title">{{ title() }}</h3> }
+            @if (subtitle()) { <p class="iz-panel__subtitle">{{ subtitle() }}</p> }
           </div>
           <div class="iz-panel__header-actions">
             <ng-content select="[izPanelActions]"></ng-content>
@@ -20,7 +20,7 @@ import { ChangeDetectionStrategy, Component, Input, booleanAttribute } from '@an
       <div class="iz-panel__body">
         <ng-content></ng-content>
       </div>
-      @if (hasFooter) {
+      @if (hasFooter()) {
         <div class="iz-panel__footer">
           <ng-content select="[izPanelFooter]"></ng-content>
         </div>
@@ -30,9 +30,9 @@ import { ChangeDetectionStrategy, Component, Input, booleanAttribute } from '@an
   styleUrl: './iz-panel.component.css',
 })
 export class IzPanelComponent {
-  @Input() title = '';
-  @Input() subtitle = '';
-  @Input({ transform: booleanAttribute }) flat = false;
-  @Input({ transform: booleanAttribute }) bordered = true;
-  @Input({ transform: booleanAttribute }) hasFooter = false;
+  readonly title = input('');
+  readonly subtitle = input('');
+  readonly flat = input(false, { transform: booleanAttribute });
+  readonly bordered = input(true, { transform: booleanAttribute });
+  readonly hasFooter = input(false, { transform: booleanAttribute });
 }

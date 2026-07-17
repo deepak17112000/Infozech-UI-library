@@ -33,7 +33,7 @@
 }
 
 .iz-stepper-vertical__icon-btn:focus-visible {
-  outline: 2px solid var(--iz-brand-primary);
+  outline: var(--iz-focus-ring-width) solid var(--iz-focus-ring-color);
   outline-offset: 2px;
 }
 
@@ -75,13 +75,13 @@
 .iz-stepper-vertical__step--completed .iz-stepper-vertical__icon {
   border-color: var(--iz-brand-primary);
   background-color: var(--iz-brand-primary);
-  color: var(--iz-text-on-brand, #ffffff);
+  color: var(--iz-text-on-brand);
 }
 
 /* Error state */
 .iz-stepper-vertical__step--error .iz-stepper-vertical__icon {
-  border-color: var(--iz-error-500, #ef4444);
-  color: var(--iz-error-500, #ef4444);
+  border-color: var(--iz-color-error-500);
+  color: var(--iz-color-error-500);
   background-color: var(--iz-bg-primary);
 }
 
@@ -130,7 +130,7 @@
 }
 
 .iz-stepper-vertical__step--error .iz-stepper-vertical__label {
-  color: var(--iz-error-500, #ef4444);
+  color: var(--iz-color-error-500);
 }
 
 .iz-stepper-vertical__subtitle {

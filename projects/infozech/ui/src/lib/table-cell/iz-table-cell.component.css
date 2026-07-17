@@ -5,7 +5,7 @@
   align-items: center;
   gap: var(--iz-spacing-1, 0.25rem);
   font-size: var(--iz-font-size-sm, 0.875rem);
-  color: var(--iz-text-primary, #111827);
+  color: var(--iz-text-primary);
   width: 100%;
 }
 
@@ -47,8 +47,8 @@
   padding: var(--iz-spacing-0-5, 0.125rem) var(--iz-spacing-2, 0.5rem);
   font-size: var(--iz-font-size-xs, 0.75rem);
   font-weight: var(--iz-font-weight-medium, 500);
-  color: var(--iz-brand-primary, #2563eb);
-  background-color: color-mix(in srgb, var(--iz-brand-primary, #2563eb) 10%, transparent);
+  color: var(--iz-brand-primary);
+  background-color: color-mix(in srgb, var(--iz-brand-primary) 10%, transparent);
   border-radius: var(--iz-radius-full, 9999px);
   white-space: nowrap;
 }
@@ -65,7 +65,7 @@
   width: 1rem;
   height: 1rem;
   cursor: pointer;
-  accent-color: var(--iz-brand-primary, #2563eb);
+  accent-color: var(--iz-brand-primary);
 }
 
 /* Sortable header cell */
@@ -84,21 +84,37 @@
   border: none;
   background: transparent;
   cursor: pointer;
-  color: var(--iz-text-tertiary, #6b7280);
+  color: var(--iz-text-tertiary);
   border-radius: var(--iz-radius-sm, 0.25rem);
   transition: color 0.15s ease;
 }
 
 .iz-table-cell__sort-btn:hover {
-  color: var(--iz-text-primary, #111827);
+  color: var(--iz-text-primary);
 }
 
 .iz-table-cell__sort-btn:focus-visible {
-  outline: 2px solid var(--iz-brand-primary, #2563eb);
+  outline: var(--iz-focus-ring-width) solid var(--iz-focus-ring-color);
   outline-offset: 2px;
 }
 
 .iz-table-cell__sort-icon {
   font-size: 0.875rem;
   line-height: 1;
+}
+
+/* Avatar cell — Figma "Avatar with Label" (round initials + name) */
+.iz-table-cell__avatar {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  flex-shrink: 0;
+  margin-right: var(--iz-spacing-2);
+  border-radius: var(--iz-radius-full);
+  background: var(--iz-color-primary-100);
+  color: var(--iz-brand-primary);
+  font-size: var(--iz-font-size-xs);
+  font-weight: var(--iz-font-weight-semibold);
 }

@@ -4,7 +4,7 @@
   display: block;
   width: 100%;
   max-width: 100%;
-  background: var(--iz-color-neutral-900, #1a1f2e);
+  background: var(--iz-color-grey-900);
   border-radius: var(--iz-radius-lg);
   overflow: hidden;
   line-height: 0;

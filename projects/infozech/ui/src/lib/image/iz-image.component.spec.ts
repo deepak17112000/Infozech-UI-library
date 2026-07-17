@@ -12,8 +12,8 @@ describe('IzImageComponent', () => {
 
     fixture = TestBed.createComponent(IzImageComponent);
     component = fixture.componentInstance;
-    component.src = 'https://example.com/image.jpg';
-    component.alt = 'Test image';
+    fixture.componentRef.setInput('src', 'https://example.com/image.jpg');
+    fixture.componentRef.setInput('alt', 'Test image');
     fixture.detectChanges();
   });
 
@@ -34,14 +34,14 @@ describe('IzImageComponent', () => {
   });
 
   it('should apply contain class when objectFit is contain', () => {
-    component.objectFit = 'contain';
+    fixture.componentRef.setInput('objectFit', 'contain');
     fixture.detectChanges();
     const img = fixture.nativeElement.querySelector('.iz-image__img--contain');
     expect(img).toBeTruthy();
   });
 
   it('should apply aspect-ratio style for 16:9 ratio', () => {
-    component.ratio = '16:9';
+    fixture.componentRef.setInput('ratio', '16:9');
     fixture.detectChanges();
     const wrapper: HTMLElement = fixture.nativeElement.querySelector('.iz-image');
     expect(wrapper.style.aspectRatio).toBe('16 / 9');
@@ -66,7 +66,7 @@ describe('IzImageComponent', () => {
   });
 
   it('should show fallback image when src fails and fallback is provided', () => {
-    component.fallback = 'https://example.com/fallback.jpg';
+    fixture.componentRef.setInput('fallback', 'https://example.com/fallback.jpg');
     (component as unknown as { hasError: boolean }).hasError = true;
     fixture.detectChanges();
     const imgs = fixture.nativeElement.querySelectorAll('.iz-image__img');
@@ -75,7 +75,7 @@ describe('IzImageComponent', () => {
   });
 
   it('should show placeholder when no fallback and image fails', () => {
-    component.fallback = '';
+    fixture.componentRef.setInput('fallback', '');
     (component as unknown as { hasError: boolean }).hasError = true;
     fixture.detectChanges();
     const placeholder = fixture.nativeElement.querySelector('.iz-image__placeholder');

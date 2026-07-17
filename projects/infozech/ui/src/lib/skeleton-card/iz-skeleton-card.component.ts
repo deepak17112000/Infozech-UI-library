@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, Input, booleanAttribute } from '@angular/core';
+import { ChangeDetectionStrategy, Component, booleanAttribute, input } from '@angular/core';
 
 @Component({
   selector: 'iz-skeleton-card',
@@ -6,11 +6,11 @@ import { ChangeDetectionStrategy, Component, Input, booleanAttribute } from '@an
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <div class="iz-skeleton-card" aria-hidden="true" aria-busy="true">
-      @if (showMedia) {
+      @if (showMedia()) {
         <div class="iz-skeleton-card__media iz-sk"></div>
       }
       <div class="iz-skeleton-card__body">
-        @if (showAvatar) {
+        @if (showAvatar()) {
           <div class="iz-skeleton-card__avatar-row">
             <div class="iz-skeleton-card__avatar iz-sk"></div>
             <div class="iz-skeleton-card__avatar-lines">
@@ -24,7 +24,7 @@ import { ChangeDetectionStrategy, Component, Input, booleanAttribute } from '@an
           <div class="iz-sk" style="height:14px;width:85%;border-radius:4px;margin-top:8px"></div>
           <div class="iz-sk" style="height:14px;width:65%;border-radius:4px;margin-top:8px"></div>
         </div>
-        @if (showActions) {
+        @if (showActions()) {
           <div class="iz-skeleton-card__actions">
             <div class="iz-sk" style="height:32px;width:80px;border-radius:6px"></div>
             <div class="iz-sk" style="height:32px;width:80px;border-radius:6px"></div>
@@ -36,7 +36,7 @@ import { ChangeDetectionStrategy, Component, Input, booleanAttribute } from '@an
   styleUrl: './iz-skeleton-card.component.css',
 })
 export class IzSkeletonCardComponent {
-  @Input({ transform: booleanAttribute }) showMedia = true;
-  @Input({ transform: booleanAttribute }) showAvatar = false;
-  @Input({ transform: booleanAttribute }) showActions = true;
+  readonly showMedia = input(true, { transform: booleanAttribute });
+  readonly showAvatar = input(false, { transform: booleanAttribute });
+  readonly showActions = input(true, { transform: booleanAttribute });
 }

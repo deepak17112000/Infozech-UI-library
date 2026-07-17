@@ -1,0 +1,38 @@
+/* iz-form-field — label + control + hint/error. Tokens only. */
+
+.iz-form-field {
+  display:        flex;
+  flex-direction: column;
+  gap:            var(--iz-spacing-1-5);
+  min-width:      0;
+}
+
+/* Full-width field spans every grid column (e.g. a bottom Text Area). */
+.iz-form-field--full { grid-column: 1 / -1; }
+
+.iz-form-field__label {
+  display:     flex;
+  align-items: center;
+  gap:         var(--iz-spacing-1);
+  font-family: var(--iz-font-family-sans);
+  font-size:   var(--iz-font-size-sm);
+  font-weight: var(--iz-font-weight-medium);
+  color:       var(--iz-text-primary);
+  line-height: 1.25;
+}
+
+.iz-form-field__required { color: var(--iz-state-error-text); }
+
+.iz-form-field__control { display: block; }
+
+.iz-form-field__hint {
+  font-family: var(--iz-font-family-sans);
+  font-size:   var(--iz-font-size-xs);
+  color:       var(--iz-text-secondary);
+}
+
+.iz-form-field__error {
+  font-family: var(--iz-font-family-sans);
+  font-size:   var(--iz-font-size-xs);
+  color:       var(--iz-state-error-text);
+}

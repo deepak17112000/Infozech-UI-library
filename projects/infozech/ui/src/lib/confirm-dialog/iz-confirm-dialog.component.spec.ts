@@ -4,6 +4,7 @@ import { IzConfirmDialogComponent } from './iz-confirm-dialog.component';
 describe('IzConfirmDialogComponent', () => {
   let component: IzConfirmDialogComponent;
   let fixture: ComponentFixture<IzConfirmDialogComponent>;
+  let el: HTMLElement;
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
@@ -12,81 +13,60 @@ describe('IzConfirmDialogComponent', () => {
 
     fixture = TestBed.createComponent(IzConfirmDialogComponent);
     component = fixture.componentInstance;
+    el = fixture.nativeElement as HTMLElement;
+    fixture.componentRef.setInput('open', true);
     fixture.detectChanges();
   });
 
-  it('should create', () => {
-    expect(component).toBeTruthy();
-  });
+  const footerBtn = (text: string) =>
+    Array.from(el.querySelectorAll('.iz-confirm__actions iz-button button'))
+      .find(b => b.textContent?.trim() === text) as HTMLButtonElement;
+
+  it('should create', () => expect(component).toBeTruthy());
 
   it('should not render when open is false', () => {
-    component.open = false;
+    fixture.componentRef.setInput('open', false);
     fixture.detectChanges();
-    const backdrop = fixture.nativeElement.querySelector('.iz-modal-backdrop');
-    expect(backdrop).toBeNull();
+    expect(el.querySelector('.iz-modal-backdrop')).toBeNull();
   });
 
   it('should render when open is true', () => {
-    component.open = true;
-    fixture.detectChanges();
-    const backdrop = fixture.nativeElement.querySelector('.iz-modal-backdrop');
-    expect(backdrop).not.toBeNull();
+    expect(el.querySelector('.iz-modal-backdrop')).not.toBeNull();
+    expect(el.querySelector('.iz-confirm__header')).not.toBeNull();
   });
 
-  it('should emit confirmed when confirm button is clicked', () => {
-    component.open = true;
+  it('renders title + message and reuses iz-button for the footer', () => {
+    fixture.componentRef.setInput('title', 'Delete this?');
+    fixture.componentRef.setInput('message', 'This cannot be undone.');
     fixture.detectChanges();
-    const spy = jest.spyOn(component.confirmed, 'emit');
-    const buttons = fixture.nativeElement.querySelectorAll('.iz-btn');
-    // confirm button is second
-    const confirmBtn = Array.from(buttons as NodeListOf<HTMLButtonElement>).find(
-      (b: HTMLButtonElement) => b.classList.contains('iz-btn--primary') || b.classList.contains('iz-btn--danger')
-    );
-    confirmBtn?.click();
+    expect(el.querySelector('.iz-confirm__title')?.textContent?.trim()).toBe('Delete this?');
+    expect(el.querySelector('.iz-confirm__message')?.textContent?.trim()).toBe('This cannot be undone.');
+    expect(el.querySelectorAll('.iz-confirm__actions iz-button').length).toBe(2);
+  });
+
+  it('emits confirmed when the confirm button is clicked', () => {
+    fixture.componentRef.setInput('confirmLabel', 'Delete');
+    fixture.detectChanges();
+    const spy = spyOn(component.confirmed, 'emit');
+    footerBtn('Delete').click();
     expect(spy).toHaveBeenCalledTimes(1);
   });
 
-  it('should emit cancelled when cancel button is clicked', () => {
-    component.open = true;
+  it('emits cancelled when the cancel button is clicked', () => {
+    fixture.componentRef.setInput('cancelLabel', 'Keep');
     fixture.detectChanges();
-    const spy = jest.spyOn(component.cancelled, 'emit');
-    const cancelBtn = fixture.nativeElement.querySelector('.iz-btn--ghost');
-    cancelBtn.click();
+    const spy = spyOn(component.cancelled, 'emit');
+    footerBtn('Keep').click();
     expect(spy).toHaveBeenCalledTimes(1);
   });
 
-  it('should apply danger icon class when variant is danger', () => {
-    component.open = true;
-    component.variant = 'danger';
-    fixture.detectChanges();
-    const icon = fixture.nativeElement.querySelector('.iz-confirm__icon');
-    expect(icon.classList.contains('iz-confirm__icon--danger')).toBe(true);
+  it('emits cancelled when the header close button is clicked', () => {
+    const spy = spyOn(component.cancelled, 'emit');
+    (el.querySelector('.iz-confirm__close') as HTMLButtonElement).click();
+    expect(spy).toHaveBeenCalledTimes(1);
   });
 
-  it('should show "!" icon for danger variant', () => {
-    component.open = true;
-    component.variant = 'danger';
-    fixture.detectChanges();
-    const icon = fixture.nativeElement.querySelector('.iz-confirm__icon');
-    expect(icon.textContent.trim()).toBe('!');
-  });
-
-  it('should show "?" icon for default variant', () => {
-    component.open = true;
-    component.variant = 'default';
-    fixture.detectChanges();
-    const icon = fixture.nativeElement.querySelector('.iz-confirm__icon');
-    expect(icon.textContent.trim()).toBe('?');
-  });
-
-  it('should display custom labels', () => {
-    component.open = true;
-    component.confirmLabel = 'Delete';
-    component.cancelLabel = 'Keep';
-    fixture.detectChanges();
-    const buttons = fixture.nativeElement.querySelectorAll('.iz-btn');
-    const texts = Array.from(buttons as NodeListOf<HTMLButtonElement>).map((b: HTMLButtonElement) => b.textContent?.trim());
-    expect(texts).toContain('Delete');
-    expect(texts).toContain('Keep');
+  it('renders an svg close icon (no text glyph)', () => {
+    expect(el.querySelector('.iz-confirm__close svg')).toBeTruthy();
   });
 });

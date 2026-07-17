@@ -25,8 +25,8 @@ describe('IzTableComponent', () => {
 
     fixture = TestBed.createComponent(IzTableComponent);
     component = fixture.componentInstance;
-    component.columns = COLUMNS;
-    component.rows = ROWS;
+    fixture.componentRef.setInput('columns', COLUMNS);
+    fixture.componentRef.setInput('rows', ROWS);
     fixture.detectChanges();
   });
 
@@ -96,7 +96,7 @@ describe('IzTableComponent', () => {
   });
 
   it('should show the empty state row when rows is empty', () => {
-    component.rows = [];
+    fixture.componentRef.setInput('rows', []);
     fixture.detectChanges();
 
     const empty = fixture.nativeElement.querySelector('.iz-table__empty');
@@ -105,29 +105,31 @@ describe('IzTableComponent', () => {
   });
 
   it('should not show empty row when loading', () => {
-    component.rows = [];
-    component.loading = true;
+    fixture.componentRef.setInput('rows', []);
+    fixture.componentRef.setInput('loading', true);
     fixture.detectChanges();
 
     const empty = fixture.nativeElement.querySelector('.iz-table__empty');
     expect(empty).toBeNull();
   });
 
-  it('should show sort icon ↕ for unsorted sortable column', () => {
+  it('should render an inactive sort icon for an unsorted sortable column', () => {
     const icon = fixture.nativeElement.querySelector('.iz-table__sort-icon');
-    expect(icon.textContent.trim()).toBe('↕');
+    expect(icon).toBeTruthy();
+    expect(icon.querySelector('svg')).toBeTruthy();
+    expect(icon.classList.contains('iz-table__sort-icon--active')).toBeFalse();
   });
 
-  it('should show sort icon ↑ after first click', () => {
+  it('should activate the sort icon after first click', () => {
     const sortableTh = fixture.nativeElement.querySelectorAll('.iz-table__th')[0] as HTMLElement;
     sortableTh.click();
     fixture.detectChanges();
 
     const icon = fixture.nativeElement.querySelector('.iz-table__sort-icon');
-    expect(icon.textContent.trim()).toBe('↑');
+    expect(icon.classList.contains('iz-table__sort-icon--active')).toBeTrue();
   });
 
-  it('should show sort icon ↓ after second click', () => {
+  it('should keep the sort icon active after second click (desc)', () => {
     const sortableTh = fixture.nativeElement.querySelectorAll('.iz-table__th')[0] as HTMLElement;
     sortableTh.click();
     fixture.detectChanges();
@@ -135,11 +137,11 @@ describe('IzTableComponent', () => {
     fixture.detectChanges();
 
     const icon = fixture.nativeElement.querySelector('.iz-table__sort-icon');
-    expect(icon.textContent.trim()).toBe('↓');
+    expect(icon.classList.contains('iz-table__sort-icon--active')).toBeTrue();
   });
 
   it('should render the caption when provided', () => {
-    component.caption = 'User Directory';
+    fixture.componentRef.setInput('caption', 'User Directory');
     fixture.detectChanges();
 
     const caption = fixture.nativeElement.querySelector('.iz-table__caption');
@@ -148,7 +150,7 @@ describe('IzTableComponent', () => {
   });
 
   it('should apply striped class when striped is true', () => {
-    component.striped = true;
+    fixture.componentRef.setInput('striped', true);
     fixture.detectChanges();
 
     const table = fixture.nativeElement.querySelector('.iz-table');
@@ -156,7 +158,7 @@ describe('IzTableComponent', () => {
   });
 
   it('should apply bordered class when bordered is true', () => {
-    component.bordered = true;
+    fixture.componentRef.setInput('bordered', true);
     fixture.detectChanges();
 
     const table = fixture.nativeElement.querySelector('.iz-table');

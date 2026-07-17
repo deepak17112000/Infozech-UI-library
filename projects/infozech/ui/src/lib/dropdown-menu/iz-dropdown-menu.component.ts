@@ -2,13 +2,12 @@ import {
   ChangeDetectionStrategy,
   Component,
   ElementRef,
-  EventEmitter,
   HostListener,
-  Input,
-  Output,
-  booleanAttribute,
+  input,
+  model
 } from '@angular/core';
 import { CommonModule } from '@angular/common';
+import { IzIconComponent, IzIconName } from '../icon/iz-icon.component';
 
 /**
  * Dropdown Menu — contextual action list anchored below a trigger.
@@ -25,7 +24,7 @@ import { CommonModule } from '@angular/common';
 
 export interface IzDropdownMenuItem {
   label: string;
-  icon?: string;
+  icon?: IzIconName;
   shortcut?: string;
   divider?: boolean;
   disabled?: boolean;
@@ -35,28 +34,28 @@ export interface IzDropdownMenuItem {
 @Component({
   selector: 'iz-dropdown-menu',
   standalone: true,
-  imports: [CommonModule],
+  imports: [CommonModule, IzIconComponent],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <div class="iz-dropdown" [class.iz-dropdown--open]="open">
+    <div class="iz-dropdown" [class.iz-dropdown--open]="open()">
       <!-- Trigger slot -->
       <div
         class="iz-dropdown__trigger"
         (click)="toggleMenu()"
-        [attr.aria-expanded]="open"
+        [attr.aria-expanded]="open()"
         [attr.aria-haspopup]="'menu'"
       >
         <ng-content select="[trigger]" />
       </div>
 
       <!-- Menu panel -->
-      @if (open) {
+      @if (open()) {
         <div
           class="iz-dropdown__panel"
           role="menu"
-          [attr.aria-label]="ariaLabel"
+          [attr.aria-label]="ariaLabel()"
         >
-          @for (item of items; track item.label; let i = $index) {
+          @for (item of items(); track item.label; let i = $index) {
             @if (item.divider && i > 0) {
               <div class="iz-dropdown__divider" role="separator" aria-hidden="true"></div>
             }
@@ -70,7 +69,7 @@ export interface IzDropdownMenuItem {
             >
               @if (item.icon) {
                 <span class="iz-dropdown__item-icon" aria-hidden="true">
-                  <i class="iz-icon">{{ item.icon }}</i>
+                  <iz-icon [name]="item.icon" [size]="16" />
                 </span>
               }
               <span class="iz-dropdown__item-label">{{ item.label }}</span>
@@ -89,35 +88,33 @@ export interface IzDropdownMenuItem {
 })
 export class IzDropdownMenuComponent {
   /** List of menu items. Items with divider:true render a separator before them. */
-  @Input() items: IzDropdownMenuItem[] = [];
+  readonly items = input<IzDropdownMenuItem[]>([]);
 
   /** Controls the open/closed state of the menu. Supports two-way binding. */
-  @Input({ transform: booleanAttribute }) open = false;
+  readonly open = model(false);
 
   /** Accessible label for the menu panel. */
-  @Input() ariaLabel = 'Options menu';
-
-  /** Emits the new open state; supports [(open)] two-way binding. */
-  @Output() readonly openChange = new EventEmitter<boolean>();
+  readonly ariaLabel = input('Options menu');
+  // openChange removed — model() auto-emits `openChange` with the new value.
 
   constructor(private _el: ElementRef<HTMLElement>) {}
 
   @HostListener('document:click', ['$event'])
   onDocumentClick(event: MouseEvent): void {
-    if (!this._el.nativeElement.contains(event.target as Node) && this.open) {
+    if (!this._el.nativeElement.contains(event.target as Node) && this.open()) {
       this._setOpen(false);
     }
   }
 
   @HostListener('document:keydown.escape')
   onEscape(): void {
-    if (this.open) {
+    if (this.open()) {
       this._setOpen(false);
     }
   }
 
   protected toggleMenu(): void {
-    this._setOpen(!this.open);
+    this._setOpen(!this.open());
   }
 
   protected onItemClick(item: IzDropdownMenuItem): void {
@@ -127,7 +124,6 @@ export class IzDropdownMenuComponent {
   }
 
   private _setOpen(value: boolean): void {
-    this.open = value;
-    this.openChange.emit(value);
+    this.open.set(value);
   }
 }

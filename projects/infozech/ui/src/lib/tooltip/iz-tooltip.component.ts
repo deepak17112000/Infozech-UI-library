@@ -1,8 +1,8 @@
 import {
   ChangeDetectionStrategy,
   Component,
-  Input,
   booleanAttribute,
+  input
 } from '@angular/core';
 import { CommonModule } from '@angular/common';
 
@@ -31,22 +31,22 @@ export class IzTooltipComponent {
   /**
    * The text content to display inside the tooltip bubble.
    */
-  @Input() content: string = '';
+  readonly content = input<string>('');
 
   /**
    * Preferred placement of the bubble relative to the trigger element.
    */
-  @Input() placement: IzTooltipPlacement = 'top';
+  readonly placement = input<IzTooltipPlacement>('top');
 
   /**
    * When true, the tooltip will not appear.
    */
-  @Input({ transform: booleanAttribute }) disabled: boolean = false;
+  readonly disabled = input<boolean, unknown>(false, { transform: booleanAttribute });
 
   visible: boolean = false;
 
   show(): void {
-    if (!this.disabled) {
+    if (!this.disabled()) {
       this.visible = true;
     }
   }

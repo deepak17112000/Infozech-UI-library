@@ -1,6 +1,6 @@
 .iz-loading-overlay {
   position: absolute; inset: 0;
-  background: rgba(255, 255, 255, 0.8);
+  background: var(--iz-bg-overlay-loading);
   display: flex; align-items: center; justify-content: center;
   z-index: var(--iz-z-modal, 400);
   border-radius: inherit;
@@ -8,7 +8,7 @@
 .iz-loading-overlay--fullscreen { position: fixed; }
 .iz-loading-overlay--blur { backdrop-filter: blur(4px); }
 
-[data-theme='dark'] .iz-loading-overlay { background: rgba(0, 0, 0, 0.7); }
+/* Dark mode handled automatically by the --iz-bg-overlay-loading token. */
 
 .iz-loading-overlay__content { display: flex; flex-direction: column; align-items: center; gap: var(--iz-spacing-3); }
 

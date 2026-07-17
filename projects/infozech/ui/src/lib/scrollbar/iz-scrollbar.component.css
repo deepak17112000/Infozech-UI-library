@@ -4,7 +4,7 @@
 
   /* Firefox thin scrollbar */
   scrollbar-width: thin;
-  scrollbar-color: var(--iz-border-primary) transparent;
+  scrollbar-color: var(--iz-color-grey-200) transparent;
 }
 
 .iz-scrollbar--y {
@@ -21,10 +21,10 @@
   overflow: auto;
 }
 
-/* WebKit / Blink (Chrome, Safari, Edge) */
+/* WebKit / Blink (Chrome, Safari, Edge) — Figma node 9177:10098: 12px thumb, r=6, grey-200 */
 .iz-scrollbar::-webkit-scrollbar {
-  width: 6px;
-  height: 6px;
+  width: 12px;
+  height: 12px;
 }
 
 .iz-scrollbar::-webkit-scrollbar-track {
@@ -33,7 +33,7 @@
 }
 
 .iz-scrollbar::-webkit-scrollbar-thumb {
-  background-color: var(--iz-border-primary);
+  background-color: var(--iz-color-grey-200);
   border-radius: var(--iz-radius-full, 9999px);
   transition: background-color var(--iz-transition-fast, 150ms ease);
 }
@@ -48,6 +48,6 @@
 
 /* Keyboard focus outline */
 .iz-scrollbar:focus-visible {
-  outline: 2px solid var(--iz-brand-primary);
+  outline: var(--iz-focus-ring-width) solid var(--iz-focus-ring-color);
   outline-offset: 2px;
 }

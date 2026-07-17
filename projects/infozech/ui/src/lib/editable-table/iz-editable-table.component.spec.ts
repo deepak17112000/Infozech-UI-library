@@ -24,8 +24,8 @@ describe('IzEditableTableComponent', () => {
 
     fixture = TestBed.createComponent(IzEditableTableComponent);
     component = fixture.componentInstance;
-    component.columns = [...COLUMNS];
-    component.rows = ROWS.map((r) => ({ ...r }));
+    fixture.componentRef.setInput('columns', [...COLUMNS]);
+    fixture.componentRef.setInput('rows', ROWS.map((r) => ({ ...r })));
     fixture.detectChanges();
   });
 
@@ -38,65 +38,97 @@ describe('IzEditableTableComponent', () => {
     expect(rows.length).toBe(ROWS.length);
   });
 
-  it('should set editingCell when a non-readonly td is clicked', () => {
-    const firstTd = fixture.nativeElement.querySelector('.iz-edit-table__td') as HTMLElement;
-    firstTd.click();
-    fixture.detectChanges();
-
-    expect(component['editingCell']).toEqual({ rowIndex: 0, key: 'name' });
+  // ── Inline mode (Figma default) ────────────────────────────────
+  it('defaults to inline mode with always-visible editors for editable columns', () => {
+    const firstRowControls = fixture.nativeElement.querySelectorAll(
+      '.iz-edit-table__row:first-child .iz-edit-control',
+    );
+    // name + email editable, role readonly → 2 controls
+    expect(firstRowControls.length).toBe(2);
+    expect((firstRowControls[0] as HTMLInputElement).value).toBe('Alice');
   });
 
-  it('should show input when cell is in edit mode', () => {
-    const firstTd = fixture.nativeElement.querySelector('.iz-edit-table__td') as HTMLElement;
-    firstTd.click();
-    fixture.detectChanges();
-
-    const input = fixture.nativeElement.querySelector('.iz-edit-input') as HTMLInputElement;
-    expect(input).toBeTruthy();
-    expect(input.value).toBe('Alice');
+  it('renders readonly columns as plain text in inline mode', () => {
+    const tds = fixture.nativeElement.querySelectorAll('.iz-edit-table__row:first-child .iz-edit-table__td');
+    expect(tds[2].querySelector('.iz-edit-control')).toBeNull();
+    expect(tds[2].textContent).toContain('Admin');
   });
 
-  it('should not start editing on readonly column click', () => {
-    // The third column (role) is readonly — click the 3rd td in first row
-    const tds = fixture.nativeElement.querySelectorAll('.iz-edit-table__row:first-child .iz-edit-table__td') as NodeListOf<HTMLElement>;
-    tds[2].click();
+  it('renders a select editor with options and emits cellChange on change', () => {
+    fixture.componentRef.setInput('columns', [
+      { key: 'name', label: 'Name' },
+      { key: 'role', label: 'Role', editor: 'select', options: [
+        { label: 'Admin', value: 'Admin' }, { label: 'Editor', value: 'Editor' },
+      ] },
+    ] as IzTableColumn[]);
     fixture.detectChanges();
 
-    expect(component['editingCell']).toBeNull();
-  });
-
-  it('should emit cellChange on blur with new value', () => {
     const emitted: IzCellChangeEvent[] = [];
     component.cellChange.subscribe((e: IzCellChangeEvent) => emitted.push(e));
 
-    const firstTd = fixture.nativeElement.querySelector('.iz-edit-table__td') as HTMLElement;
-    firstTd.click();
-    fixture.detectChanges();
+    const select = fixture.nativeElement.querySelector('.iz-edit-control--select') as HTMLSelectElement;
+    expect(select).toBeTruthy();
+    select.value = 'Editor';
+    select.dispatchEvent(new Event('change'));
+    expect(emitted[0]).toEqual({ rowIndex: 0, key: 'role', value: 'Editor' });
+  });
 
-    const input = fixture.nativeElement.querySelector('.iz-edit-input') as HTMLInputElement;
+  it('emits cellChange from an inline text editor on change', () => {
+    const emitted: IzCellChangeEvent[] = [];
+    component.cellChange.subscribe((e: IzCellChangeEvent) => emitted.push(e));
+
+    const input = fixture.nativeElement.querySelector('.iz-edit-control') as HTMLInputElement;
     input.value = 'Alicia';
-    input.dispatchEvent(new Event('blur'));
-    fixture.detectChanges();
-
-    expect(emitted.length).toBe(1);
+    input.dispatchEvent(new Event('change'));
     expect(emitted[0]).toEqual({ rowIndex: 0, key: 'name', value: 'Alicia' });
   });
 
-  it('should clear editingCell after blur', () => {
-    const firstTd = fixture.nativeElement.querySelector('.iz-edit-table__td') as HTMLElement;
-    firstTd.click();
-    fixture.detectChanges();
+  // ── Click mode (legacy) ────────────────────────────────────────
+  describe('mode="click"', () => {
+    beforeEach(() => {
+      fixture.componentRef.setInput('mode', 'click');
+      fixture.detectChanges();
+    });
 
-    const input = fixture.nativeElement.querySelector('.iz-edit-input') as HTMLInputElement;
-    input.value = 'Alicia';
-    input.dispatchEvent(new Event('blur'));
-    fixture.detectChanges();
+    it('sets editingCell when a non-readonly td is clicked and shows the input', () => {
+      const firstTd = fixture.nativeElement.querySelector('.iz-edit-table__td') as HTMLElement;
+      firstTd.click();
+      fixture.detectChanges();
 
-    expect(component['editingCell']).toBeNull();
+      expect((component as unknown as { editingCell: unknown }).editingCell)
+        .toEqual({ rowIndex: 0, key: 'name' });
+      const input = fixture.nativeElement.querySelector('.iz-edit-input') as HTMLInputElement;
+      expect(input).toBeTruthy();
+      expect(input.value).toBe('Alice');
+    });
+
+    it('does not start editing on readonly column click', () => {
+      const tds = fixture.nativeElement.querySelectorAll('.iz-edit-table__row:first-child .iz-edit-table__td') as NodeListOf<HTMLElement>;
+      tds[2].click();
+      fixture.detectChanges();
+      expect((component as unknown as { editingCell: unknown }).editingCell).toBeNull();
+    });
+
+    it('emits cellChange on blur and clears editingCell', () => {
+      const emitted: IzCellChangeEvent[] = [];
+      component.cellChange.subscribe((e: IzCellChangeEvent) => emitted.push(e));
+
+      const firstTd = fixture.nativeElement.querySelector('.iz-edit-table__td') as HTMLElement;
+      firstTd.click();
+      fixture.detectChanges();
+
+      const input = fixture.nativeElement.querySelector('.iz-edit-input') as HTMLInputElement;
+      input.value = 'Alicia';
+      input.dispatchEvent(new Event('blur'));
+      fixture.detectChanges();
+
+      expect(emitted[0]).toEqual({ rowIndex: 0, key: 'name', value: 'Alicia' });
+      expect((component as unknown as { editingCell: unknown }).editingCell).toBeNull();
+    });
   });
 
   it('should show empty state when rows is empty', () => {
-    component.rows = [];
+    fixture.componentRef.setInput('rows', []);
     fixture.detectChanges();
 
     const empty = fixture.nativeElement.querySelector('.iz-edit-table__empty');

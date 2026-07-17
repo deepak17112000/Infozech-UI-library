@@ -28,8 +28,8 @@ describe('IzAvatarGroupComponent', () => {
   });
 
   it('should show only max avatars and display overflow count', () => {
-    component.avatars = mockAvatars;
-    component.max = 4;
+    fixture.componentRef.setInput('avatars', mockAvatars);
+    fixture.componentRef.setInput('max', 4);
     fixture.detectChanges();
 
     expect(component.visibleAvatars.length).toBe(4);
@@ -41,8 +41,8 @@ describe('IzAvatarGroupComponent', () => {
   });
 
   it('should display initials when no src is provided', () => {
-    component.avatars = [{ name: 'Alice Johnson' }];
-    component.max = 5;
+    fixture.componentRef.setInput('avatars', [{ name: 'Alice Johnson' }]);
+    fixture.componentRef.setInput('max', 5);
     fixture.detectChanges();
 
     const initials = fixture.nativeElement.querySelector('.iz-avatar__initials');
@@ -51,8 +51,8 @@ describe('IzAvatarGroupComponent', () => {
   });
 
   it('should display image when src is provided', () => {
-    component.avatars = [{ name: 'Alice', src: 'https://example.com/alice.jpg' }];
-    component.max = 5;
+    fixture.componentRef.setInput('avatars', [{ name: 'Alice', src: 'https://example.com/alice.jpg' }]);
+    fixture.componentRef.setInput('max', 5);
     fixture.detectChanges();
 
     const img = fixture.nativeElement.querySelector('.iz-avatar__img');
@@ -61,8 +61,8 @@ describe('IzAvatarGroupComponent', () => {
   });
 
   it('should not show overflow when avatars count is within max', () => {
-    component.avatars = mockAvatars.slice(0, 3);
-    component.max = 5;
+    fixture.componentRef.setInput('avatars', mockAvatars.slice(0, 3));
+    fixture.componentRef.setInput('max', 5);
     fixture.detectChanges();
 
     expect(component.overflowCount).toBe(0);
@@ -70,8 +70,8 @@ describe('IzAvatarGroupComponent', () => {
   });
 
   it('should apply the correct size class', () => {
-    component.avatars = [{ name: 'Test User' }];
-    component.size = 'lg';
+    fixture.componentRef.setInput('avatars', [{ name: 'Test User' }]);
+    fixture.componentRef.setInput('size', 'lg');
     fixture.detectChanges();
 
     const avatar = fixture.nativeElement.querySelector('.iz-avatar--lg');

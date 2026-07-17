@@ -5,13 +5,13 @@
   padding: var(--iz-spacing-3) var(--iz-spacing-4);
   background: var(--iz-bg-primary);
 }
-.iz-upload-file--complete { border-color: var(--iz-success-200); background: var(--iz-success-50); }
-.iz-upload-file--error    { border-color: var(--iz-error-200); background: var(--iz-error-50); }
+.iz-upload-file--complete { border-color: var(--iz-color-success-200); background: var(--iz-color-success-50); }
+.iz-upload-file--error    { border-color: var(--iz-color-error-200); background: var(--iz-color-error-50); }
 
 .iz-upload-file__info { display: flex; align-items: center; gap: var(--iz-spacing-3); }
 .iz-upload-file__icon { font-size: 20px; flex-shrink: 0; }
-.iz-upload-file--complete .iz-upload-file__icon { color: var(--iz-success-600); }
-.iz-upload-file--error .iz-upload-file__icon { color: var(--iz-error-600); }
+.iz-upload-file--complete .iz-upload-file__icon { color: var(--iz-color-success-600); }
+.iz-upload-file--error .iz-upload-file__icon { color: var(--iz-color-error-600); }
 
 .iz-upload-file__meta { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
 .iz-upload-file__name { font-size: var(--iz-font-size-sm); font-weight: var(--iz-font-weight-medium); color: var(--iz-text-primary); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
@@ -20,7 +20,7 @@
 .iz-upload-file__right { display: flex; align-items: center; flex-shrink: 0; }
 .iz-upload-file__pct { font-size: var(--iz-font-size-sm); font-weight: var(--iz-font-weight-medium); color: var(--iz-brand-primary); }
 .iz-upload-file__remove { border: none; background: transparent; cursor: pointer; color: var(--iz-text-tertiary); font-size: 14px; padding: 4px; }
-.iz-upload-file__remove:hover { color: var(--iz-error-500); }
+.iz-upload-file__remove:hover { color: var(--iz-color-error-500); }
 
 .iz-upload-file__track {
   height: 4px; background: var(--iz-bg-tertiary);
@@ -33,4 +33,4 @@
   transition: width 0.3s ease;
 }
 
-.iz-upload-file__error { margin: var(--iz-spacing-1) 0 0; font-size: var(--iz-font-size-xs); color: var(--iz-error-600); }
+.iz-upload-file__error { margin: var(--iz-spacing-1) 0 0; font-size: var(--iz-font-size-xs); color: var(--iz-color-error-600); }

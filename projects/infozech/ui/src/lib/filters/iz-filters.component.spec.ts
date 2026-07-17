@@ -1,104 +1,111 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { IzFiltersComponent, IzFilter } from './iz-filters.component';
+import { IzFiltersComponent, IzFilter, IzFilterChip, IzFilterView } from './iz-filters.component';
 
 const MOCK_FILTERS: IzFilter[] = [
   { id: 'name', label: 'Name', type: 'text', value: '' },
-  {
-    id: 'status',
-    label: 'Status',
-    type: 'select',
-    value: '',
-    options: [
-      { label: 'Active', value: 'active' },
-      { label: 'Inactive', value: 'inactive' },
-    ],
-  },
+  { id: 'status', label: 'Status', type: 'select', value: '', options: [{ label: 'Active', value: 'active' }] },
+  { id: 'stage', label: 'Stage', type: 'select', value: '', section: 'additional', options: [{ label: 'A', value: 'a' }] },
 ];
 
 describe('IzFiltersComponent', () => {
   let component: IzFiltersComponent;
   let fixture: ComponentFixture<IzFiltersComponent>;
+  let el: HTMLElement;
+
+  const btn = (text: string) =>
+    Array.from(el.querySelectorAll('button')).find(b => b.textContent?.includes(text)) as HTMLButtonElement;
 
   beforeEach(async () => {
-    await TestBed.configureTestingModule({
-      imports: [IzFiltersComponent],
-    }).compileComponents();
-
+    await TestBed.configureTestingModule({ imports: [IzFiltersComponent] }).compileComponents();
     fixture = TestBed.createComponent(IzFiltersComponent);
     component = fixture.componentInstance;
-    component.filters = MOCK_FILTERS;
+    el = fixture.nativeElement as HTMLElement;
+    fixture.componentRef.setInput('filters', MOCK_FILTERS);
     fixture.detectChanges();
   });
 
-  it('should create', () => {
-    expect(component).toBeTruthy();
+  it('should create', () => expect(component).toBeTruthy());
+
+  // ── Drawer (default type) ──────────────────────────────────────
+  it('defaults to the drawer type and renders the title', () => {
+    expect(el.querySelector('.iz-filters--drawer')).not.toBeNull();
+    expect(el.querySelector('.iz-filters__title')?.textContent?.trim()).toBe('Filters');
   });
 
-  it('should render the correct number of filter fields', () => {
-    const fields = fixture.nativeElement.querySelectorAll('.iz-filters__field');
-    expect(fields.length).toBe(2);
+  it('reuses form components for fields (iz-text-input / iz-select)', () => {
+    expect(el.querySelectorAll('iz-text-input').length).toBe(1);
+    expect(el.querySelectorAll('iz-select').length).toBe(2); // status (primary) + stage (additional)
+    expect(el.querySelectorAll('.iz-filters__field').length).toBe(3);
   });
 
-  it('should render a text input for text type filter', () => {
-    const input = fixture.nativeElement.querySelector('#flt-name');
-    expect(input.tagName.toLowerCase()).toBe('input');
-    expect(input.getAttribute('type')).toBe('text');
+  it('splits fields into Primary and Additional sections', () => {
+    expect(el.querySelectorAll('.iz-filters__section-toggle').length).toBe(2);
   });
 
-  it('should render a select for select type filter', () => {
-    const select = fixture.nativeElement.querySelector('#flt-status');
-    expect(select.tagName.toLowerCase()).toBe('select');
+  it('collapses the primary section when its toggle is clicked', () => {
+    el.querySelector<HTMLButtonElement>('.iz-filters__section-toggle')!.click();
+    fixture.detectChanges();
+    // primary had 2 fields; only the additional field (1) remains
+    expect(el.querySelectorAll('.iz-filters__field').length).toBe(1);
   });
 
-  it('should emit filterChange on text input', () => {
-    const emitSpy = jasmine.createSpy('filterChange');
-    component.filterChange.subscribe(emitSpy);
+  it('emits apply / save / savedFiltersClick / closed', () => {
+    const apply = jasmine.createSpy(), save = jasmine.createSpy(),
+          saved = jasmine.createSpy(), closed = jasmine.createSpy();
+    component.apply.subscribe(apply);
+    component.save.subscribe(save);
+    component.savedFiltersClick.subscribe(saved);
+    component.closed.subscribe(closed);
+    btn('Apply Filter').click();
+    btn('Save Filter').click();
+    btn('Saved Filters').click();
+    el.querySelector<HTMLButtonElement>('.iz-filters__header-actions iz-button:last-of-type button')!.click();
+    expect(apply).toHaveBeenCalledTimes(1);
+    expect(save).toHaveBeenCalledTimes(1);
+    expect(saved).toHaveBeenCalledTimes(1);
+    expect(closed).toHaveBeenCalledTimes(1);
+  });
 
-    const input: HTMLInputElement = fixture.nativeElement.querySelector('#flt-name');
-    input.value = 'John';
-    input.dispatchEvent(new Event('input'));
+  it('Clear All blanks every value and emits clearAll + filterChange', () => {
+    const clear = jasmine.createSpy(), change = jasmine.createSpy();
+    component.clearAll.subscribe(clear);
+    component.filterChange.subscribe(change);
+    btn('Clear All').click();
+    expect(clear).toHaveBeenCalledTimes(1);
+    expect(clear.calls.mostRecent().args[0].every((f: IzFilter) => f.value === '')).toBeTrue();
+    expect(change).toHaveBeenCalledTimes(1);
+  });
+
+  it('onVal emits filterChange with the single updated field', () => {
+    const change = jasmine.createSpy();
+    component.filterChange.subscribe(change);
+    (component as unknown as { onVal(f: IzFilter, v: string): void }).onVal(MOCK_FILTERS[0], 'abc');
+    expect(change.calls.mostRecent().args[0].find((f: IzFilter) => f.id === 'name')?.value).toBe('abc');
+  });
+
+  // ── Bar type ───────────────────────────────────────────────────
+  it('renders the bar type with chips, filter trigger, views and sync', () => {
+    const chips: IzFilterChip[] = [{ id: 'a', label: 'Open' }, { id: 'b', label: 'In Progress' }];
+    const views: IzFilterView[] = [{ label: 'List', value: 'list' }, { label: 'Grid', value: 'grid' }];
+    fixture.componentRef.setInput('type', 'bar');
+    fixture.componentRef.setInput('chips', chips);
+    fixture.componentRef.setInput('views', views);
+    fixture.componentRef.setInput('showSync', true);
     fixture.detectChanges();
 
-    expect(emitSpy).toHaveBeenCalledTimes(1);
-    const emitted: IzFilter[] = emitSpy.calls.mostRecent().args[0];
-    expect(emitted.find((f) => f.id === 'name')?.value).toBe('John');
+    expect(el.querySelector('.iz-filters--bar')).not.toBeNull();
+    expect(el.querySelector('.iz-filters--drawer')).toBeNull();
+    expect(el.querySelectorAll('iz-tag').length).toBe(2);
+    expect(el.querySelector('iz-button-group')).not.toBeNull();
+    expect(el.querySelector('iz-toggle')).not.toBeNull();
   });
 
-  it('should emit filterChange on select change', () => {
-    const emitSpy = jasmine.createSpy('filterChange');
-    component.filterChange.subscribe(emitSpy);
-
-    const select: HTMLSelectElement = fixture.nativeElement.querySelector('#flt-status');
-    select.value = 'active';
-    select.dispatchEvent(new Event('change'));
+  it('emits filterClick when the bar Filter trigger is clicked', () => {
+    fixture.componentRef.setInput('type', 'bar');
     fixture.detectChanges();
-
-    expect(emitSpy).toHaveBeenCalledTimes(1);
-    const emitted: IzFilter[] = emitSpy.calls.mostRecent().args[0];
-    expect(emitted.find((f) => f.id === 'status')?.value).toBe('active');
-  });
-
-  it('should emit reset event on reset button click', () => {
-    const resetSpy = jasmine.createSpy('reset');
-    component.reset.subscribe(resetSpy);
-
-    const resetBtn: HTMLButtonElement = fixture.nativeElement.querySelector('.iz-filters__reset');
-    resetBtn.click();
-
-    expect(resetSpy).toHaveBeenCalledTimes(1);
-  });
-
-  it('should hide reset button when showReset is false', () => {
-    component.showReset = false;
-    fixture.detectChanges();
-    const resetBtn = fixture.nativeElement.querySelector('.iz-filters__reset');
-    expect(resetBtn).toBeNull();
-  });
-
-  it('should render a date input for date type filter', () => {
-    component.filters = [{ id: 'date', label: 'Date', type: 'date', value: '' }];
-    fixture.detectChanges();
-    const input = fixture.nativeElement.querySelector('#flt-date');
-    expect(input.getAttribute('type')).toBe('date');
+    const spy = jasmine.createSpy();
+    component.filterClick.subscribe(spy);
+    btn('Filter').click();
+    expect(spy).toHaveBeenCalledTimes(1);
   });
 });

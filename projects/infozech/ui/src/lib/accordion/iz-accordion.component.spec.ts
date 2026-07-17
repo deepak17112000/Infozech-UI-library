@@ -1,3 +1,4 @@
+import { ChangeDetectionStrategy } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { IzAccordionComponent, IzAccordionItem } from './iz-accordion.component';
 
@@ -14,11 +15,13 @@ describe('IzAccordionComponent', () => {
   beforeEach(async () => {
     await TestBed.configureTestingModule({
       imports: [IzAccordionComponent],
-    }).compileComponents();
+    })
+      .overrideComponent(IzAccordionComponent, { set: { changeDetection: ChangeDetectionStrategy.Default } })
+      .compileComponents();
 
     fixture = TestBed.createComponent(IzAccordionComponent);
     component = fixture.componentInstance;
-    component.items = MOCK_ITEMS;
+    fixture.componentRef.setInput('items', MOCK_ITEMS);
     fixture.detectChanges();
   });
 
@@ -45,7 +48,8 @@ describe('IzAccordionComponent', () => {
   });
 
   it('should close previously open item when allowMultiple is false', () => {
-    component.allowMultiple = false;
+    fixture.componentRef.setInput('allowMultiple', false);
+    fixture.detectChanges();
     component.toggle('1');
     expect(component.isOpen('1')).toBeTrue();
     component.toggle('2');
@@ -54,7 +58,8 @@ describe('IzAccordionComponent', () => {
   });
 
   it('should allow multiple open items when allowMultiple is true', () => {
-    component.allowMultiple = true;
+    fixture.componentRef.setInput('allowMultiple', true);
+    fixture.detectChanges();
     component.toggle('1');
     component.toggle('2');
     expect(component.isOpen('1')).toBeTrue();

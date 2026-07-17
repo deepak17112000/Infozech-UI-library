@@ -1,12 +1,13 @@
 import {
   ChangeDetectionStrategy,
   Component,
-  Input,
   booleanAttribute,
   computed,
   signal,
+  input
 } from '@angular/core';
 import { CommonModule } from '@angular/common';
+import { IzIconComponent } from '../icon/iz-icon.component';
 
 /**
  * Grouped Table component — groups rows by a specified column key.
@@ -38,11 +39,11 @@ export interface IzTableGroup {
 @Component({
   selector: 'iz-grouped-table',
   standalone: true,
-  imports: [CommonModule],
+  imports: [CommonModule, IzIconComponent],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <div class="iz-grouped-table-wrapper" role="region" aria-label="Grouped table">
-      @if (loading) {
+      @if (loading()) {
         <div class="iz-grouped-table__loading" aria-live="polite" aria-busy="true">
           <span class="iz-grouped-table__spinner" aria-hidden="true"></span>
           <span class="iz-grouped-table__loading-text">Loading…</span>
@@ -50,13 +51,13 @@ export interface IzTableGroup {
       }
 
       <div class="iz-grouped-table__scroll">
-        <table class="iz-grouped-table" [attr.aria-busy]="loading">
+        <table class="iz-grouped-table" [attr.aria-busy]="loading()">
           <thead class="iz-grouped-table__head">
             <tr>
-              @if (groupCollapsible) {
+              @if (groupCollapsible()) {
                 <th class="iz-grouped-table__th iz-grouped-table__th--toggle" aria-hidden="true"></th>
               }
-              @for (col of columns; track col.key) {
+              @for (col of columns(); track col.key) {
                 <th
                   class="iz-grouped-table__th"
                   scope="col"
@@ -74,9 +75,9 @@ export interface IzTableGroup {
               <tr
                 class="iz-grouped-table__group-row"
                 [class.iz-grouped-table__group-row--collapsed]="group.collapsed"
-                [attr.aria-expanded]="groupCollapsible ? !group.collapsed : null"
+                [attr.aria-expanded]="groupCollapsible() ? !group.collapsed : null"
               >
-                @if (groupCollapsible) {
+                @if (groupCollapsible()) {
                   <td class="iz-grouped-table__td iz-grouped-table__td--toggle">
                     <button
                       class="iz-grouped-table__toggle-btn"
@@ -88,13 +89,13 @@ export interface IzTableGroup {
                         class="iz-grouped-table__toggle-icon"
                         [class.iz-grouped-table__toggle-icon--collapsed]="group.collapsed"
                         aria-hidden="true"
-                      >▾</span>
+                      ><iz-icon name="chevron-down" [size]="16" /></span>
                     </button>
                   </td>
                 }
                 <td
                   class="iz-grouped-table__td iz-grouped-table__group-label"
-                  [attr.colspan]="groupCollapsible ? columns.length : columns.length"
+                  [attr.colspan]="groupCollapsible() ? columns().length : columns().length"
                 >
                   {{ group.key }}
                   <span class="iz-grouped-table__group-count">({{ group.rows.length }})</span>
@@ -105,10 +106,10 @@ export interface IzTableGroup {
               @if (!group.collapsed) {
                 @for (row of group.rows; track $index) {
                   <tr class="iz-grouped-table__row">
-                    @if (groupCollapsible) {
+                    @if (groupCollapsible()) {
                       <td class="iz-grouped-table__td"></td>
                     }
-                    @for (col of columns; track col.key) {
+                    @for (col of columns(); track col.key) {
                       <td
                         class="iz-grouped-table__td"
                         [class.iz-grouped-table__td--numeric]="col.type === 'number'"
@@ -121,11 +122,11 @@ export interface IzTableGroup {
               }
             }
 
-            @if (!loading && groups().length === 0) {
+            @if (!loading() && groups().length === 0) {
               <tr>
                 <td
                   class="iz-grouped-table__empty"
-                  [attr.colspan]="groupCollapsible ? columns.length + 1 : columns.length"
+                  [attr.colspan]="groupCollapsible() ? columns().length + 1 : columns().length"
                 >
                   No data available
                 </td>
@@ -140,39 +141,25 @@ export interface IzTableGroup {
 })
 export class IzGroupedTableComponent {
   /** Column definitions. */
-  @Input() columns: IzGroupedTableColumn[] = [];
+  readonly columns = input<IzGroupedTableColumn[]>([]);
 
   /** Row data records. */
-  @Input()
-  set rows(value: Record<string, unknown>[]) {
-    this._rows.set(value);
-  }
-  get rows(): Record<string, unknown>[] {
-    return this._rows();
-  }
+  readonly rows = input<Record<string, unknown>[]>([]);
 
   /** Shows loading overlay when true. */
-  @Input({ transform: booleanAttribute }) loading = false;
+  readonly loading = input(false, { transform: booleanAttribute });
 
   /** The column key to group rows by. */
-  @Input()
-  set groupBy(value: string) {
-    this._groupBy.set(value);
-  }
-  get groupBy(): string {
-    return this._groupBy();
-  }
+  readonly groupBy = input<string>('');
 
   /** Allows groups to be collapsed/expanded. */
-  @Input({ transform: booleanAttribute }) groupCollapsible = true;
+  readonly groupCollapsible = input(true, { transform: booleanAttribute });
 
-  private readonly _rows = signal<Record<string, unknown>[]>([]);
-  private readonly _groupBy = signal<string>('');
   private readonly _collapsedGroups = signal<Set<string>>(new Set());
 
   protected readonly groups = computed<IzTableGroup[]>(() => {
-    const rows = this._rows();
-    const groupBy = this._groupBy();
+    const rows = this.rows();
+    const groupBy = this.groupBy();
     const collapsed = this._collapsedGroups();
 
     if (!groupBy) {

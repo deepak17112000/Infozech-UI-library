@@ -65,9 +65,9 @@
   width: 1.5rem;
   height: 1.5rem;
   border-radius: var(--iz-radius-full);
-  border: 2px solid var(--iz-color-border-default);
-  background: var(--iz-color-surface-primary);
-  color: var(--iz-color-text-secondary);
+  border: 2px solid var(--iz-border-primary);
+  background: var(--iz-bg-primary);
+  color: var(--iz-text-secondary);
   flex-shrink: 0;
   z-index: 1;
   transition: border-color var(--iz-duration-fast) var(--iz-easing-default),
@@ -75,8 +75,8 @@
 }
 
 .iz-timeline__item--pending .iz-timeline__dot {
-  border-color: var(--iz-color-border-default);
-  background: var(--iz-color-surface-secondary);
+  border-color: var(--iz-border-primary);
+  background: var(--iz-bg-secondary);
 }
 
 .iz-timeline__item--active .iz-timeline__dot {
@@ -89,13 +89,13 @@
 .iz-timeline__item--completed .iz-timeline__dot {
   border-color: var(--iz-color-success-500);
   background: var(--iz-color-success-500);
-  color: var(--iz-color-text-on-primary);
+  color: var(--iz-text-on-brand);
 }
 
 .iz-timeline__item--error .iz-timeline__dot {
-  border-color: var(--iz-color-danger-500);
-  background: var(--iz-color-danger-50);
-  color: var(--iz-color-danger-600);
+  border-color: var(--iz-color-error-500);
+  background: var(--iz-color-error-50);
+  color: var(--iz-color-error-600);
 }
 
 .iz-timeline__dot-icon {
@@ -105,7 +105,7 @@
 
 /* ── Connector line ── */
 .iz-timeline__connector {
-  background: var(--iz-color-border-default);
+  background: var(--iz-border-primary);
   flex-shrink: 0;
 }
 
@@ -159,17 +159,17 @@
 .iz-timeline__label {
   font-size: var(--iz-font-size-sm);
   font-weight: var(--iz-font-weight-semibold);
-  color: var(--iz-color-text-primary);
+  color: var(--iz-text-primary);
 }
 
 .iz-timeline__date {
   font-size: var(--iz-font-size-xs);
-  color: var(--iz-color-text-secondary);
+  color: var(--iz-text-secondary);
 }
 
 .iz-timeline__description {
   margin: var(--iz-spacing-1) 0 0 0;
   font-size: var(--iz-font-size-xs);
-  color: var(--iz-color-text-secondary);
+  color: var(--iz-text-secondary);
   line-height: var(--iz-line-height-relaxed, 1.5);
 }

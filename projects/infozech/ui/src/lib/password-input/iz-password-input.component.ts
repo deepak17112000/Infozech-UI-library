@@ -1,20 +1,23 @@
 import {
   ChangeDetectionStrategy, ChangeDetectorRef, Component, forwardRef,
-  Input, inject, booleanAttribute,
+  inject, booleanAttribute,
+  input, model
 } from '@angular/core';
 import { NG_VALUE_ACCESSOR, ControlValueAccessor } from '@angular/forms';
+import { IzIconComponent } from '../icon/iz-icon.component';
 
 @Component({
   selector: 'iz-password-input',
   standalone: true,
+  imports: [IzIconComponent],
   changeDetection: ChangeDetectionStrategy.OnPush,
   providers: [{ provide: NG_VALUE_ACCESSOR, useExisting: forwardRef(() => IzPasswordInputComponent), multi: true }],
   template: `
-    <div class="iz-field" [class.iz-field--error]="state === 'error'" [class.iz-field--disabled]="disabled">
-      @if (label) {
+    <div class="iz-field" [class.iz-field--error]="state() === 'error'" [class.iz-field--disabled]="disabled()">
+      @if (label()) {
         <label class="iz-field__label" [for]="inputId">
-          {{ label }}
-          @if (required) { <span class="iz-field__required" aria-hidden="true">*</span> }
+          {{ label() }}
+          @if (required()) { <span class="iz-field__required" aria-hidden="true">*</span> }
         </label>
       }
       <div class="iz-field__input-wrap">
@@ -22,11 +25,11 @@ import { NG_VALUE_ACCESSOR, ControlValueAccessor } from '@angular/forms';
           class="iz-field__input"
           [id]="inputId"
           [type]="show ? 'text' : 'password'"
-          [placeholder]="placeholder"
-          [disabled]="disabled"
-          [attr.aria-required]="required || null"
-          [attr.aria-invalid]="state === 'error' || null"
-          [attr.aria-describedby]="hint || errorMessage ? inputId + '-hint' : null"
+          [placeholder]="placeholder()"
+          [disabled]="disabled()"
+          [attr.aria-required]="required() || null"
+          [attr.aria-invalid]="state() === 'error' || null"
+          [attr.aria-describedby]="hint() || errorMessage() ? inputId + '-hint' : null"
           [value]="value"
           (input)="onInput($event)"
           (blur)="onTouched()"
@@ -37,15 +40,15 @@ import { NG_VALUE_ACCESSOR, ControlValueAccessor } from '@angular/forms';
           [attr.aria-label]="show ? 'Hide password' : 'Show password'"
           (click)="show = !show"
         >
-          {{ show ? '🙈' : '👁' }}
+          <iz-icon [name]="show ? 'eye-off' : 'eye'" [size]="18" />
         </button>
       </div>
-      @if (state === 'error' && errorMessage) {
-        <span class="iz-field__hint iz-field__hint--error" [id]="inputId + '-hint'" role="alert">{{ errorMessage }}</span>
-      } @else if (hint) {
-        <span class="iz-field__hint" [id]="inputId + '-hint'">{{ hint }}</span>
+      @if (state() === 'error' && errorMessage()) {
+        <span class="iz-field__hint iz-field__hint--error" [id]="inputId + '-hint'" role="alert">{{ errorMessage() }}</span>
+      } @else if (hint()) {
+        <span class="iz-field__hint" [id]="inputId + '-hint'">{{ hint() }}</span>
       }
-      @if (showStrength && value) {
+      @if (showStrength() && value) {
         <div class="iz-pwd-strength" [attr.aria-label]="'Password strength: ' + strengthLabel">
           @for (i of [0,1,2,3]; track i) {
             <div class="iz-pwd-strength__bar" [class]="strengthClass(i)"></div>
@@ -58,14 +61,14 @@ import { NG_VALUE_ACCESSOR, ControlValueAccessor } from '@angular/forms';
   styleUrl: './iz-password-input.component.css',
 })
 export class IzPasswordInputComponent implements ControlValueAccessor {
-  @Input() label = 'Password';
-  @Input() placeholder = '';
-  @Input() hint = '';
-  @Input() errorMessage = '';
-  @Input() state: 'default' | 'error' = 'default';
-  @Input({ transform: booleanAttribute }) required = false;
-  @Input({ transform: booleanAttribute }) disabled = false;
-  @Input({ transform: booleanAttribute }) showStrength = false;
+  readonly label = input('Password');
+  readonly placeholder = input('');
+  readonly hint = input('');
+  readonly errorMessage = input('');
+  readonly state = input<'default' | 'error'>('default');
+  readonly required = input(false, { transform: booleanAttribute });
+  readonly disabled = model(false);
+  readonly showStrength = input(false, { transform: booleanAttribute });
 
   protected value = '';
   protected show = false;
@@ -103,5 +106,5 @@ export class IzPasswordInputComponent implements ControlValueAccessor {
   writeValue(v: string): void { this.value = v ?? ''; this.cdr.markForCheck(); }
   registerOnChange(fn: (v: string) => void): void { this.onChange = fn; }
   registerOnTouched(fn: () => void): void { this.onTouched = fn; }
-  setDisabledState(d: boolean): void { this.disabled = d; this.cdr.markForCheck(); }
+  setDisabledState(d: boolean): void { this.disabled.set(d); this.cdr.markForCheck(); }
 }

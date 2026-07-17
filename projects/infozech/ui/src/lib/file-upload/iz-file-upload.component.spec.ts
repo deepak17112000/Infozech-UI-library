@@ -24,14 +24,14 @@ describe('IzFileUploadComponent', () => {
   it('should create', () => expect(component).toBeTruthy());
 
   it('defaults: accept=*, multiple=false, maxSizeMb=10, disabled=false', () => {
-    expect(component.accept).toBe('*');
-    expect(component.multiple).toBeFalse();
-    expect(component.maxSizeMb).toBe(10);
-    expect(component.disabled).toBeFalse();
+    expect(component.accept()).toBe('*');
+    expect(component.multiple()).toBeFalse();
+    expect(component.maxSizeMb()).toBe(10);
+    expect(component.disabled()).toBeFalse();
   });
 
   it('renders label when label is set', () => {
-    component.label = 'Upload Document';
+    fixture.componentRef.setInput('label', 'Upload Document');
     fixture.detectChanges();
     const label = nativeEl.querySelector('.iz-file-upload__label');
     expect(label).not.toBeNull();
@@ -39,13 +39,13 @@ describe('IzFileUploadComponent', () => {
   });
 
   it('does not render label element when label is empty', () => {
-    component.label = '';
+    fixture.componentRef.setInput('label', '');
     fixture.detectChanges();
     expect(nativeEl.querySelector('.iz-file-upload__label')).toBeNull();
   });
 
   it('adds disabled class to the zone when disabled is true', () => {
-    component.disabled = true;
+    fixture.componentRef.setInput('disabled', true);
     fixture.detectChanges();
     const zone = nativeEl.querySelector('.iz-file-upload__zone');
     expect(zone!.classList).toContain('iz-file-upload__zone--disabled');
@@ -54,7 +54,7 @@ describe('IzFileUploadComponent', () => {
   it('does not emit filesSelected for files exceeding maxSizeMb', () => {
     const spy = jasmine.createSpy('filesSelected');
     component.filesSelected.subscribe(spy);
-    component.maxSizeMb = 1; // 1 MB limit
+    fixture.componentRef.setInput('maxSizeMb', 1); // 1 MB limit
     const bigFile = makeFile('big.txt', 2 * 1024 * 1024); // 2 MB
     (component as unknown as { processFiles: (f: File[]) => void })['processFiles']([bigFile]);
     expect(spy).not.toHaveBeenCalled();
@@ -63,14 +63,14 @@ describe('IzFileUploadComponent', () => {
   it('emits filesSelected with valid files', () => {
     const spy = jasmine.createSpy('filesSelected');
     component.filesSelected.subscribe(spy);
-    component.maxSizeMb = 10;
+    fixture.componentRef.setInput('maxSizeMb', 10);
     const file = makeFile('doc.pdf', 512 * 1024); // 512 KB
     (component as unknown as { processFiles: (f: File[]) => void })['processFiles']([file]);
     expect(spy).toHaveBeenCalledWith([file]);
   });
 
   it('shows size error message for oversized file', () => {
-    component.maxSizeMb = 1;
+    fixture.componentRef.setInput('maxSizeMb', 1);
     const bigFile = makeFile('huge.zip', 3 * 1024 * 1024);
     (component as unknown as { processFiles: (f: File[]) => void })['processFiles']([bigFile]);
     fixture.detectChanges();
@@ -80,7 +80,7 @@ describe('IzFileUploadComponent', () => {
   });
 
   it('lists selected file names in the file list', () => {
-    component.multiple = true;
+    fixture.componentRef.setInput('multiple', true);
     const f1 = makeFile('report.pdf', 100 * 1024);
     const f2 = makeFile('photo.png',  200 * 1024);
     (component as unknown as { processFiles: (f: File[]) => void })['processFiles']([f1, f2]);
@@ -100,17 +100,17 @@ describe('IzFileUploadComponent', () => {
   });
 
   it('formats file size as MB for large files', () => {
-    const size = component['formatSize'](2 * 1024 * 1024);
+    const size = (component as any).formatSize(2 * 1024 * 1024);
     expect(size).toBe('2.0 MB');
   });
 
   it('formats file size as KB for medium files', () => {
-    const size = component['formatSize'](512 * 1024);
+    const size = (component as any).formatSize(512 * 1024);
     expect(size).toBe('512 KB');
   });
 
   it('formats file size as B for tiny files', () => {
-    const size = component['formatSize'](500);
+    const size = (component as any).formatSize(500);
     expect(size).toBe('500 B');
   });
 
@@ -124,7 +124,7 @@ describe('IzFileUploadComponent', () => {
   });
 
   it('removes drag-over class on dragleave event', () => {
-    component['isDragOver'] = true;
+    (component as any).isDragOver = true;
     fixture.detectChanges();
     const zone = nativeEl.querySelector<HTMLElement>('.iz-file-upload__zone')!;
     zone.dispatchEvent(new DragEvent('dragleave', { bubbles: true }));
@@ -133,7 +133,7 @@ describe('IzFileUploadComponent', () => {
   });
 
   it('replaces selected files in single-file mode', () => {
-    component.multiple = false;
+    fixture.componentRef.setInput('multiple', false);
     const f1 = makeFile('first.txt',  50 * 1024);
     const f2 = makeFile('second.txt', 60 * 1024);
     (component as unknown as { processFiles: (f: File[]) => void })['processFiles']([f1]);
@@ -144,7 +144,7 @@ describe('IzFileUploadComponent', () => {
   });
 
   it('appends files in multiple mode', () => {
-    component.multiple = true;
+    fixture.componentRef.setInput('multiple', true);
     const f1 = makeFile('a.txt', 10 * 1024);
     const f2 = makeFile('b.txt', 10 * 1024);
     (component as unknown as { processFiles: (f: File[]) => void })['processFiles']([f1]);

@@ -1,6 +1,7 @@
 .iz-card {
   background-color: var(--iz-bg-primary);
-  border-radius: var(--iz-radius-lg);
+  border: var(--iz-border-width) solid transparent;
+  border-radius: var(--iz-radius-sm);       /* Figma: 4 */
   overflow: hidden;
   display: flex;
   flex-direction: column;
@@ -8,15 +9,38 @@
 
 /* Variants */
 .iz-card--default {
-  border: 1px solid var(--iz-border-primary);
+  border-color: var(--iz-border-primary);   /* grey-200 */
+  box-shadow: var(--iz-shadow-xs);          /* subtle Figma card shadow */
 }
 
 .iz-card--outlined {
-  border: 2px solid var(--iz-brand-primary);
+  border-color: var(--iz-border-primary);
 }
 
 .iz-card--elevated {
   box-shadow: var(--iz-shadow-md);
+}
+
+/* Tone — tinted background + border for status / filter cards (Figma) */
+.iz-card--tone-brand {
+  background-color: var(--iz-color-primary-50);
+  border-color:     var(--iz-color-primary-300);
+}
+.iz-card--tone-success {
+  background-color: var(--iz-color-success-50);
+  border-color:     var(--iz-color-success-300);
+}
+.iz-card--tone-warning {
+  background-color: var(--iz-color-warning-50);
+  border-color:     var(--iz-color-warning-300);
+}
+.iz-card--tone-error {
+  background-color: var(--iz-color-error-50);
+  border-color:     var(--iz-color-error-300);
+}
+.iz-card--tone-neutral {
+  background-color: var(--iz-bg-secondary);
+  border-color:     var(--iz-color-grey-300);
 }
 
 /* Padding */
@@ -49,8 +73,8 @@
 }
 
 .iz-card--clickable:focus-visible {
-  outline: 2px solid var(--iz-brand-primary);
-  outline-offset: 2px;
+  outline: var(--iz-focus-ring-width) solid var(--iz-focus-ring-color);
+  outline-offset: var(--iz-focus-ring-offset);
 }
 
 /* Header */

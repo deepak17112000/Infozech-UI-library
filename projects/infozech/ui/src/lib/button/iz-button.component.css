@@ -4,7 +4,7 @@
   display:         inline-flex;
   align-items:     center;
   justify-content: center;
-  gap:             var(--iz-spacing-2);
+  gap:             var(--iz-spacing-3);
   border:          1px solid transparent;
   border-radius:   var(--iz-radius-sm);
   font-family:     var(--iz-font-family-sans);
@@ -17,8 +17,14 @@
                    border-color     var(--iz-transition-fast),
                    color            var(--iz-transition-fast),
                    box-shadow       var(--iz-transition-fast);
-  outline:         none;
   user-select:     none;
+}
+
+/* Remove the default outline only when the token-based focus ring is shown;
+   keep a visible outline fallback for browsers without :focus-visible. */
+.iz-btn:focus-visible {
+  outline: var(--iz-focus-ring-width) solid var(--iz-focus-ring-color);
+  outline-offset: 1px;
 }
 
 /* ── Sizes ─────────────────────────────────── */

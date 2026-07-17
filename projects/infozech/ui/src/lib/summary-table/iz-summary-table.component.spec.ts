@@ -26,9 +26,9 @@ describe('IzSummaryTableComponent', () => {
 
     fixture = TestBed.createComponent(IzSummaryTableComponent);
     component = fixture.componentInstance;
-    component.columns = COLUMNS;
-    component.rows = ROWS;
-    component.showSummary = true;
+    fixture.componentRef.setInput('columns', COLUMNS);
+    fixture.componentRef.setInput('rows', ROWS);
+    fixture.componentRef.setInput('showSummary', true);
     fixture.detectChanges();
   });
 
@@ -42,7 +42,7 @@ describe('IzSummaryTableComponent', () => {
   });
 
   it('should not render tfoot when showSummary is false', () => {
-    component.showSummary = false;
+    fixture.componentRef.setInput('showSummary', false);
     fixture.detectChanges();
 
     const foot = fixture.nativeElement.querySelector('.iz-sum-table__foot');
@@ -70,13 +70,13 @@ describe('IzSummaryTableComponent', () => {
   });
 
   it('should return 0 for sum when rows is empty', () => {
-    component.rows = [];
+    fixture.componentRef.setInput('rows', []);
     fixture.detectChanges();
     expect(component.summaryRow['revenue']).toBe(0);
   });
 
   it('should return 0 for avg when rows is empty', () => {
-    component.rows = [];
+    fixture.componentRef.setInput('rows', []);
     fixture.detectChanges();
     expect(component.summaryRow['avg_price']).toBe(0);
   });

@@ -18,9 +18,9 @@
   font-size: var(--iz-font-size-lg);
   font-weight: var(--iz-font-weight-semibold);
   font-family: var(--iz-font-family-mono, monospace);
-  color: var(--iz-color-text-primary);
-  background: var(--iz-color-surface-primary);
-  border: var(--iz-border-width) solid var(--iz-color-border-default);
+  color: var(--iz-text-primary);
+  background: var(--iz-bg-primary);
+  border: var(--iz-border-width) solid var(--iz-border-primary);
   border-radius: var(--iz-radius-md);
   outline: none;
   transition: border-color var(--iz-duration-fast) var(--iz-easing-default),
@@ -39,9 +39,9 @@
 }
 
 .iz-otp__cell--disabled {
-  background: var(--iz-color-surface-disabled);
-  border-color: var(--iz-color-border-disabled);
-  color: var(--iz-color-text-disabled);
+  background: var(--iz-bg-disabled);
+  border-color: var(--iz-border-secondary);
+  color: var(--iz-text-disabled);
   cursor: not-allowed;
 }
 

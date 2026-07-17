@@ -29,7 +29,7 @@
   font-family: var(--iz-font-family-sans);
   transition: opacity var(--iz-transition-fast);
 }
-.iz-error-state__btn--primary { background: var(--iz-brand-primary); color: #fff; border: none; }
+.iz-error-state__btn--primary { background: var(--iz-brand-primary); color: var(--iz-text-on-brand); border: none; }
 .iz-error-state__btn--primary:hover { opacity: 0.9; }
 .iz-error-state__btn--ghost { background: transparent; color: var(--iz-text-primary); border: 1px solid var(--iz-border-primary); }
 .iz-error-state__btn--ghost:hover { background: var(--iz-bg-secondary); }

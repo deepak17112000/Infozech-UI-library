@@ -1,37 +1,151 @@
-<div class="iz-filters">
-  <div class="iz-filters__fields">
-    @for (f of filters; track f.id) {
-      <div class="iz-filters__field">
-        <label class="iz-filters__label" [for]="'flt-' + f.id">{{ f.label }}</label>
+<!-- Field template (reuses existing form components) -->
+<ng-template #field let-f>
+  <div class="iz-filters__field">
+    @switch (f.type) {
+      @case ('select') {
+        <iz-select
+          [label]="f.label"
+          [placeholder]="f.placeholder || 'Select'"
+          [options]="f.options || []"
+          [ngModel]="f.value"
+          [ngModelOptions]="{ standalone: true }"
+          (ngModelChange)="onVal(f, $event)"
+        />
+      }
+      @case ('date') {
+        <iz-date-picker
+          [label]="f.label"
+          [placeholder]="f.placeholder || 'Choose Date'"
+          [ngModel]="f.value"
+          [ngModelOptions]="{ standalone: true }"
+          (ngModelChange)="onVal(f, $event)"
+        />
+      }
+      @default {
+        <iz-text-input
+          [label]="f.label"
+          [placeholder]="f.placeholder || ''"
+          [ngModel]="f.value"
+          [ngModelOptions]="{ standalone: true }"
+          (ngModelChange)="onVal(f, $event)"
+        />
+      }
+    }
+  </div>
+</ng-template>
 
-        @if (f.type === 'select') {
-          <select
-            class="iz-filters__select"
-            [id]="'flt-' + f.id"
-            [value]="f.value"
-            (change)="onFilterChange(f, $event)"
-          >
-            <option value="">All</option>
-            @for (o of f.options; track o.value) {
-              <option [value]="o.value">{{ o.label }}</option>
-            }
-          </select>
-        } @else {
-          <input
-            class="iz-filters__input"
-            [id]="'flt-' + f.id"
-            [type]="f.type === 'date' ? 'date' : 'text'"
-            [value]="f.value"
-            (input)="onFilterChange(f, $event)"
+@if (type() === 'drawer') {
+  <section class="iz-filters iz-filters--drawer" [style.width]="width()" role="region" [attr.aria-label]="title()">
+    <!-- Header -->
+    <header class="iz-filters__header">
+      <h2 class="iz-filters__title">{{ title() }}</h2>
+      <div class="iz-filters__header-actions">
+        @if (showSavedFilters()) {
+          <iz-button
+            type="secondary"
+            size="small"
+            [label]="'Saved Filters'"
+            iconTrailing="chevron-down"
+            (clicked)="savedFiltersClick.emit()"
+          />
+        }
+        @if (showClose()) {
+          <iz-button
+            type="tertiary"
+            size="small"
+            iconPosition="only"
+            iconLeading="close"
+            [label]="'Close filters'"
+            (clicked)="closed.emit()"
           />
         }
       </div>
-    }
-  </div>
+    </header>
 
-  @if (showReset) {
-    <button class="iz-filters__reset" type="button" (click)="reset.emit()">
-      Reset
-    </button>
-  }
-</div>
+    <!-- Body -->
+    <div class="iz-filters__body">
+      <button
+        class="iz-filters__section-toggle"
+        type="button"
+        [attr.aria-expanded]="primaryOpen()"
+        (click)="togglePrimary()"
+      >
+        Primary Filters
+        <iz-icon [name]="primaryOpen() ? 'chevron-up' : 'chevron-down'" [size]="18" />
+      </button>
+      @if (primaryOpen()) {
+        <div class="iz-filters__fields">
+          @for (f of primaryFilters(); track f.id) {
+            <ng-container *ngTemplateOutlet="field; context: { $implicit: f }" />
+          }
+        </div>
+      }
+
+      @if (additionalFilters().length) {
+        <button
+          class="iz-filters__section-toggle"
+          type="button"
+          [attr.aria-expanded]="additionalOpen()"
+          (click)="toggleAdditional()"
+        >
+          Additional Filters
+          <iz-icon [name]="additionalOpen() ? 'chevron-up' : 'chevron-down'" [size]="18" />
+        </button>
+        @if (additionalOpen()) {
+          <div class="iz-filters__fields">
+            @for (f of additionalFilters(); track f.id) {
+              <ng-container *ngTemplateOutlet="field; context: { $implicit: f }" />
+            }
+          </div>
+        }
+      }
+    </div>
+
+    <!-- Footer -->
+    <footer class="iz-filters__footer">
+      <iz-button type="secondary" size="small" [label]="'Save Filter'" (clicked)="onSave()" />
+      <div class="iz-filters__footer-right">
+        <iz-button type="secondary" size="small" [label]="'Clear All'" (clicked)="onClearAll()" />
+        <iz-button type="primary" size="small" [label]="'Apply Filter'" (clicked)="onApply()" />
+      </div>
+    </footer>
+  </section>
+} @else {
+  <!-- Bar -->
+  <div class="iz-filters iz-filters--bar" role="region" aria-label="Filter bar">
+    <div class="iz-filters__bar-left">
+      <iz-button
+        type="secondary"
+        size="small"
+        iconLeading="filter"
+        [label]="filterLabel()"
+        (clicked)="filterClick.emit()"
+      />
+      @for (c of chips(); track c.id) {
+        <iz-tag [icon]="c.icon || ''" [removable]="true" size="md" (removed)="chipRemove.emit(c.id)">
+          {{ c.label }}
+        </iz-tag>
+      }
+    </div>
+
+    <div class="iz-filters__bar-right">
+      @if (views().length) {
+        <iz-button-group
+          [options]="views()"
+          [value]="viewValue()"
+          size="small"
+          ariaLabel="View options"
+          (valueChange)="viewValue.set($event)"
+        />
+      }
+      @if (showSync()) {
+        <iz-toggle
+          size="sm"
+          [label]="syncLabel()"
+          [checked]="sync()"
+          (checkedChange)="sync.set($event)"
+        />
+      }
+    </div>
+  </div>
+}

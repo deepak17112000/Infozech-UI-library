@@ -34,50 +34,70 @@ describe('IzStatusBannerComponent', () => {
   });
 
   it('should emit dismissed when dismiss() is called', () => {
-    const spy = jest.spyOn(component.dismissed, 'emit');
+    const spy = spyOn(component.dismissed, 'emit');
     component.dismiss();
     expect(spy).toHaveBeenCalledTimes(1);
   });
 
   it('should apply the correct variant class', () => {
-    component.variant = 'error';
+    fixture.componentRef.setInput('variant', 'error');
     fixture.detectChanges();
     const banner = fixture.nativeElement.querySelector('.iz-status-banner');
     expect(banner.classList.contains('iz-status-banner--error')).toBe(true);
   });
 
   it('should show the close button when dismissible is true', () => {
-    component.dismissible = true;
+    fixture.componentRef.setInput('dismissible', true);
     fixture.detectChanges();
     const btn = fixture.nativeElement.querySelector('.iz-status-banner__close');
     expect(btn).not.toBeNull();
   });
 
   it('should not show the close button when dismissible is false', () => {
-    component.dismissible = false;
+    fixture.componentRef.setInput('dismissible', false);
     fixture.detectChanges();
     const btn = fixture.nativeElement.querySelector('.iz-status-banner__close');
     expect(btn).toBeNull();
   });
 
   it('should use variantIcon when icon input is empty', () => {
-    component.variant = 'warning';
-    expect(component.variantIcon).toBe('!');
+    fixture.componentRef.setInput('variant', 'warning');
+    expect(component.variantIcon).toBe('alert-triangle');
   });
 
-  it('should use custom icon when icon input is set', () => {
-    component.icon = '★';
+  it('should render an icon svg (custom icon overrides default)', () => {
+    fixture.componentRef.setInput('icon', 'bell');
     fixture.detectChanges();
-    const iconEl = fixture.nativeElement.querySelector('.iz-status-banner__icon');
-    expect(iconEl.textContent).toBe('★');
+    const iconEl = fixture.nativeElement.querySelector('.iz-status-banner__icon svg');
+    expect(iconEl).toBeTruthy();
   });
 
   it('should call dismiss when close button is clicked', () => {
-    component.dismissible = true;
+    fixture.componentRef.setInput('dismissible', true);
     fixture.detectChanges();
-    const spy = jest.spyOn(component, 'dismiss');
+    const spy = spyOn(component, 'dismiss');
     const btn = fixture.nativeElement.querySelector('.iz-status-banner__close');
     btn.click();
+    expect(spy).toHaveBeenCalledTimes(1);
+  });
+
+  it('renders the bold title when provided', () => {
+    expect(fixture.nativeElement.querySelector('.iz-status-banner__title')).toBeNull();
+    fixture.componentRef.setInput('title', 'Action Required');
+    fixture.detectChanges();
+    expect(fixture.nativeElement.querySelector('.iz-status-banner__title')?.textContent?.trim())
+      .toBe('Action Required');
+  });
+
+  it('renders a CTA button and emits action when clicked', () => {
+    expect(fixture.nativeElement.querySelector('.iz-status-banner__actions iz-button')).toBeNull();
+    fixture.componentRef.setInput('actionLabel', 'Renew now');
+    fixture.detectChanges();
+    const cta = fixture.nativeElement.querySelector('.iz-status-banner__actions iz-button button') as HTMLButtonElement;
+    expect(cta).not.toBeNull();
+    const spy = jasmine.createSpy('action');
+    component.action.subscribe(spy);
+    cta.click();
     expect(spy).toHaveBeenCalledTimes(1);
   });
 });

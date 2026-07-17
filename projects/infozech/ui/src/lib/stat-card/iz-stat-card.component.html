@@ -1,22 +1,25 @@
-<div class="iz-stat-card">
-  <div class="iz-stat-card__header">
-    @if (icon) {
-      <span class="iz-stat-card__icon" aria-hidden="true">{{ icon }}</span>
-    }
-    <span class="iz-stat-card__label">{{ label }}</span>
-  </div>
+<div [class]="'iz-stat-card iz-stat-card--' + type() + (bordered() ? ' iz-stat-card--bordered' : '')">
+  <span class="iz-stat-card__icon" [class]="'iz-stat-card__icon iz-stat-card__icon--' + tint()" aria-hidden="true">
+    <iz-icon [name]="icon()" [size]="20" />
+  </span>
 
-  <div class="iz-stat-card__value" [attr.aria-label]="label + ': ' + value">
-    {{ value }}
-  </div>
-
-  @if (change) {
-    <div class="iz-stat-card__trend" [class]="'iz-stat-card__trend--' + trend">
-      <span class="iz-stat-card__trend-icon" aria-hidden="true">{{ trendIcon }}</span>
-      <span class="iz-stat-card__change">{{ formattedChange }}%</span>
-      @if (changeLabel) {
-        <span class="iz-stat-card__change-label">{{ changeLabel }}</span>
+  <div class="iz-stat-card__body">
+    <div class="iz-stat-card__title">
+      <span class="iz-stat-card__heading">{{ heading() }}</span>
+      @if (subheading()) {
+        <span class="iz-stat-card__subheading">{{ subheading() }}</span>
       }
     </div>
-  }
+
+    @if (rows().length) {
+      <div class="iz-stat-card__rows">
+        @for (row of rows(); track row.label) {
+          <div class="iz-stat-card__row">
+            <span class="iz-stat-card__row-label">{{ row.label }}</span>
+            <span class="iz-stat-card__row-value">{{ row.value }}</span>
+          </div>
+        }
+      </div>
+    }
+  </div>
 </div>

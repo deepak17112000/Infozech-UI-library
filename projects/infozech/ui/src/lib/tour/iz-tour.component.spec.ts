@@ -1,3 +1,4 @@
+import { ChangeDetectionStrategy } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { IzTourComponent, IzTourStep } from './iz-tour.component';
 
@@ -14,12 +15,14 @@ describe('IzTourComponent', () => {
   beforeEach(async () => {
     await TestBed.configureTestingModule({
       imports: [IzTourComponent],
-    }).compileComponents();
+    })
+      .overrideComponent(IzTourComponent, { set: { changeDetection: ChangeDetectionStrategy.Default } })
+      .compileComponents();
 
     fixture = TestBed.createComponent(IzTourComponent);
     component = fixture.componentInstance;
-    component.steps = MOCK_STEPS;
-    component.active = true;
+    fixture.componentRef.setInput('steps', MOCK_STEPS);
+    fixture.componentRef.setInput('active', true);
     fixture.detectChanges();
   });
 
@@ -28,7 +31,7 @@ describe('IzTourComponent', () => {
   });
 
   it('should not render overlay when active is false', () => {
-    component.active = false;
+    fixture.componentRef.setInput('active', false);
     fixture.detectChanges();
     const overlay = fixture.nativeElement.querySelector('.iz-tour-overlay');
     expect(overlay).toBeNull();
@@ -67,19 +70,19 @@ describe('IzTourComponent', () => {
   });
 
   it('should emit completed when finish() is called', () => {
-    const spy = jest.spyOn(component.completed, 'emit');
+    const spy = spyOn(component.completed, 'emit');
     component.finish();
     expect(spy).toHaveBeenCalledTimes(1);
   });
 
   it('should emit skipped when skip() is called', () => {
-    const spy = jest.spyOn(component.skipped, 'emit');
+    const spy = spyOn(component.skipped, 'emit');
     component.skip();
     expect(spy).toHaveBeenCalledTimes(1);
   });
 
   it('should initialise currentStep from startStep input', () => {
-    component.startStep = 2;
+    fixture.componentRef.setInput('startStep', 2);
     component.ngOnInit();
     expect(component.currentStep).toBe(2);
   });
@@ -90,7 +93,7 @@ describe('IzTourComponent', () => {
   });
 
   it('should return null for currentStepData when steps is empty', () => {
-    component.steps = [];
+    fixture.componentRef.setInput('steps', []);
     expect(component.currentStepData).toBeNull();
   });
 

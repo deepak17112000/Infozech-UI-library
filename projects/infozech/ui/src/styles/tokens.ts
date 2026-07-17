@@ -48,6 +48,9 @@ export const IZ_COLOR_TEAL = {
   900: '#054116',
 } as const;
 
+/** Figma "Secondary Brand Color" (styles Secondary/Brand 25–900) — same ramp as teal, Figma name. */
+export const IZ_COLOR_SECONDARY = IZ_COLOR_TEAL;
+
 export const IZ_COLOR_ERROR = {
   25:  '#FFFAFA',
   50:  '#FEF3F2',
@@ -57,7 +60,7 @@ export const IZ_COLOR_ERROR = {
   400: '#F97066',
   500: '#F04438',
   600: '#D92D20',
-  700: '#B32318',
+  700: '#B42318',
   800: '#912018',
   900: '#7A271A',
 } as const;
@@ -73,7 +76,7 @@ export const IZ_COLOR_WARNING = {
   600: '#DC6803',
   700: '#B54708',
   800: '#93370D',
-  900: '#792E0D',
+  900: '#7A2E0E',
 } as const;
 
 export const IZ_COLOR_SUCCESS = {
@@ -85,12 +88,12 @@ export const IZ_COLOR_SUCCESS = {
   400: '#32D583',
   500: '#12B76A',
   600: '#039855',
-  700: '#027948',
+  700: '#027A48',
   800: '#05603A',
   900: '#054F31',
 } as const;
 
-export const IZ_COLOR_PURPLE = {
+export const IZ_COLOR_BLUEGRAY = {
   25:  '#FCFCFD',
   50:  '#F8F9FC',
   100: '#EAECF5',
@@ -102,6 +105,90 @@ export const IZ_COLOR_PURPLE = {
   700: '#363F72',
   800: '#293056',
   900: '#101323',
+} as const;
+
+export const IZ_COLOR_PURPLE = {
+  25:  '#FAFAFF',
+  50:  '#F4F3FF',
+  100: '#EBE9FE',
+  200: '#D9D6FE',
+  300: '#BDB4FE',
+  400: '#9B8AFB',
+  500: '#7A5AF8',
+  600: '#6938EF',
+  700: '#5925DC',
+  800: '#4A1FB8',
+  900: '#3E1C96',
+} as const;
+
+export const IZ_COLOR_BLUE = {
+  25:  '#F5FAFF',
+  50:  '#EFF8FF',
+  100: '#D1E9FF',
+  200: '#B2DDFF',
+  300: '#84CAFF',
+  400: '#53B1FD',
+  500: '#2E90FA',
+  600: '#1570EF',
+  700: '#175CD3',
+  800: '#1849A9',
+  900: '#194185',
+} as const;
+
+export const IZ_COLOR_INDIGO = {
+  25:  '#F5F8FF',
+  50:  '#EEF4FF',
+  100: '#E0EAFF',
+  200: '#C7D7FE',
+  300: '#A4BCFD',
+  400: '#8098F9',
+  500: '#6172F3',
+  600: '#444CE7',
+  700: '#3538CD',
+  800: '#2D31A6',
+  900: '#2D3282',
+} as const;
+
+export const IZ_COLOR_PINK = {
+  25:  '#FEF6FB',
+  50:  '#FDF2FA',
+  100: '#FCE7F6',
+  200: '#FCCEEE',
+  300: '#FAA7E0',
+  400: '#F670C7',
+  500: '#EE46BC',
+  600: '#DD2590',
+  700: '#C11574',
+  800: '#9E165F',
+  900: '#851651',
+} as const;
+
+export const IZ_COLOR_ROSE = {
+  25:  '#FFF5F6',
+  50:  '#FFF1F3',
+  100: '#FFE4E8',
+  200: '#FECDD6',
+  300: '#FEA3B4',
+  400: '#FD6F8E',
+  500: '#F63D68',
+  600: '#E31B54',
+  700: '#C01048',
+  800: '#A11043',
+  900: '#89123E',
+} as const;
+
+export const IZ_COLOR_ORANGE = {
+  25:  '#FFFAF5',
+  50:  '#FFF6ED',
+  100: '#FFEAD5',
+  200: '#FDDCAB',
+  300: '#FEB273',
+  400: '#FD853A',
+  500: '#FB6514',
+  600: '#EC4A0A',
+  700: '#C4320A',
+  800: '#9C2A10',
+  900: '#7E2410',
 } as const;
 
 export const IZ_COLOR_INFO = {
@@ -219,13 +306,76 @@ export const IZ_TRANSITION = {
   slow:   '300ms ease',
 } as const;
 
+/* ── Semantic Tokens ─────────────────────────────
+ * Role-based aliases that resolve through the CSS cascade, so values track the
+ * active theme (light / `[data-theme="dark"]`). Values are `var(--…)` references
+ * — read them at runtime via `getComputedStyle`, or use the names with `izToken`.
+ * Kept in sync with the SEMANTIC TOKENS section of `tokens.css`.
+ */
+export const IZ_SEMANTIC = {
+  brandPrimary:        'var(--iz-brand-primary)',
+  brandPrimaryHover:   'var(--iz-brand-primary-hover)',
+  brandPrimaryActive:  'var(--iz-brand-primary-active)',
+  brandPrimarySubtle:  'var(--iz-brand-primary-subtle)',
+  brandPrimaryBorder:  'var(--iz-brand-primary-border)',
+
+  textPrimary:    'var(--iz-text-primary)',
+  textSecondary:  'var(--iz-text-secondary)',
+  textTertiary:   'var(--iz-text-tertiary)',
+  textDisabled:   'var(--iz-text-disabled)',
+  textInverse:    'var(--iz-text-inverse)',
+  textOnBrand:    'var(--iz-text-on-brand)',
+  textLink:       'var(--iz-text-link)',
+  textLinkHover:  'var(--iz-text-link-hover)',
+
+  bgPrimary:        'var(--iz-bg-primary)',
+  bgSecondary:      'var(--iz-bg-secondary)',
+  bgTertiary:       'var(--iz-bg-tertiary)',
+  bgOverlay:        'var(--iz-bg-overlay)',
+  bgOverlayLoading: 'var(--iz-bg-overlay-loading)',
+  bgBrand:          'var(--iz-bg-brand)',
+  bgBrandSubtle:    'var(--iz-bg-brand-subtle)',
+
+  borderPrimary:   'var(--iz-border-primary)',
+  borderSecondary: 'var(--iz-border-secondary)',
+  borderStrong:    'var(--iz-border-strong)',
+  borderBrand:     'var(--iz-border-brand)',
+  borderError:     'var(--iz-border-error)',
+
+  stateErrorBg:     'var(--iz-state-error-bg)',
+  stateErrorBorder: 'var(--iz-state-error-border)',
+  stateErrorText:   'var(--iz-state-error-text)',
+  stateErrorIcon:   'var(--iz-state-error-icon)',
+  stateWarningBg:     'var(--iz-state-warning-bg)',
+  stateWarningBorder: 'var(--iz-state-warning-border)',
+  stateWarningText:   'var(--iz-state-warning-text)',
+  stateWarningIcon:   'var(--iz-state-warning-icon)',
+  stateSuccessBg:     'var(--iz-state-success-bg)',
+  stateSuccessBorder: 'var(--iz-state-success-border)',
+  stateSuccessText:   'var(--iz-state-success-text)',
+  stateSuccessIcon:   'var(--iz-state-success-icon)',
+  stateInfoBg:     'var(--iz-state-info-bg)',
+  stateInfoBorder: 'var(--iz-state-info-border)',
+  stateInfoText:   'var(--iz-state-info-text)',
+  stateInfoIcon:   'var(--iz-state-info-icon)',
+
+  focusRingColor:  'var(--iz-focus-ring-color)',
+  focusRingWidth:  'var(--iz-focus-ring-width)',
+  focusRingOffset: 'var(--iz-focus-ring-offset)',
+
+  scrollShadow: 'var(--iz-scroll-shadow)',
+} as const;
+
 /* ── Type helpers ────────────────────────────── */
 
 export type IzColorShade = 25 | 50 | 100 | 200 | 300 | 400 | 500 | 600 | 700 | 800 | 900;
-export type IzColorRole  = 'grey' | 'primary' | 'teal' | 'error' | 'warning' | 'success' | 'purple' | 'info';
+export type IzColorRole  =
+  | 'grey' | 'primary' | 'teal' | 'error' | 'warning' | 'success' | 'info'
+  | 'bluegray' | 'blue' | 'indigo' | 'purple' | 'pink' | 'rose' | 'orange';
 export type IzSpacingKey = keyof typeof IZ_SPACING;
 export type IzRadiusKey  = keyof typeof IZ_RADIUS;
 export type IzShadowKey  = keyof typeof IZ_SHADOW;
+export type IzSemanticKey = keyof typeof IZ_SEMANTIC;
 
 /** CSS variable reference helper: `izToken('--iz-color-primary-600')` → `var(--iz-color-primary-600)` */
 export function izToken(token: string): string {

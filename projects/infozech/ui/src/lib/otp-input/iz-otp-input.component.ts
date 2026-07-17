@@ -3,17 +3,15 @@ import {
   ChangeDetectionStrategy,
   ChangeDetectorRef,
   Component,
+  effect,
   ElementRef,
-  EventEmitter,
   forwardRef,
   inject,
-  Input,
-  OnChanges,
-  Output,
   QueryList,
-  SimpleChanges,
   ViewChildren,
-  booleanAttribute,
+  input,
+  model,
+  output
 } from '@angular/core';
 import { ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms';
 
@@ -45,7 +43,7 @@ export type IzOtpType = 'numeric' | 'alphanumeric';
   template: `
     <div
       class="iz-otp"
-      [class.iz-otp--disabled]="disabled"
+      [class.iz-otp--disabled]="disabled()"
       role="group"
       aria-label="One-time password input"
     >
@@ -54,14 +52,14 @@ export type IzOtpType = 'numeric' | 'alphanumeric';
           #otpCell
           class="iz-otp__cell"
           [class.iz-otp__cell--filled]="cell.length > 0"
-          [class.iz-otp__cell--disabled]="disabled"
-          [type]="type === 'numeric' ? 'tel' : 'text'"
-          [attr.inputmode]="type === 'numeric' ? 'numeric' : 'text'"
+          [class.iz-otp__cell--disabled]="disabled()"
+          [type]="type() === 'numeric' ? 'tel' : 'text'"
+          [attr.inputmode]="type() === 'numeric' ? 'numeric' : 'text'"
           maxlength="1"
           autocomplete="one-time-code"
           [value]="cell"
-          [disabled]="disabled || null"
-          [attr.aria-label]="'Digit ' + (i + 1) + ' of ' + length"
+          [disabled]="disabled() || null"
+          [attr.aria-label]="'Digit ' + (i + 1) + ' of ' + length()"
           (keydown)="onKeyDown($event, i)"
           (input)="onCellInput($event, i)"
           (paste)="onPaste($event, i)"
@@ -72,21 +70,21 @@ export type IzOtpType = 'numeric' | 'alphanumeric';
   `,
   styleUrl: './iz-otp-input.component.css',
 })
-export class IzOtpInputComponent implements ControlValueAccessor, OnChanges, AfterViewInit {
+export class IzOtpInputComponent implements ControlValueAccessor, AfterViewInit {
   /** Number of OTP digits/characters. */
-  @Input() length = 6;
+  readonly length = input(6);
 
   /** Restrict to numeric only or allow alphanumeric. */
-  @Input() type: IzOtpType = 'numeric';
+  readonly type = input<IzOtpType>('numeric');
 
   /** Disables all cells. */
-  @Input({ transform: booleanAttribute }) disabled = false;
+  readonly disabled = model(false);
 
   /** Emits the full OTP string when all cells are filled. */
-  @Output() readonly completed = new EventEmitter<string>();
+  readonly completed = output<string>();
 
   /** Emits the current (possibly partial) OTP value on every change. */
-  @Output() readonly valueChange = new EventEmitter<string>();
+  readonly valueChange = output<string>();
 
   @ViewChildren('otpCell') private readonly cellRefs!: QueryList<ElementRef<HTMLInputElement>>;
 
@@ -94,13 +92,25 @@ export class IzOtpInputComponent implements ControlValueAccessor, OnChanges, Aft
 
   private readonly cdr = inject(ChangeDetectorRef);
 
+  /**
+   * Keep the `cells` array sized to `length()`. Signal inputs do not trigger
+   * `ngOnChanges`, so this reactive sync replaces the former lifecycle hook and
+   * also seeds the initial cells from the default length.
+   */
+  private readonly _syncCells = effect(() => {
+    const newLen = this.length();
+    const old = this.cells;
+    this.cells = Array.from({ length: newLen }, (_, i) => old[i] ?? '');
+    this.cdr.markForCheck();
+  });
+
   // ── ControlValueAccessor ─────────────────────────────────────────────
   protected onChange: (value: string) => void = () => undefined;
   protected onTouched: () => void             = () => undefined;
 
   writeValue(value: string | null): void {
-    const str = (value ?? '').slice(0, this.length);
-    this.cells = Array.from({ length: this.length }, (_, i) => str[i] ?? '');
+    const str = (value ?? '').slice(0, this.length());
+    this.cells = Array.from({ length: this.length() }, (_, i) => str[i] ?? '');
     this.cdr.markForCheck();
   }
 
@@ -113,20 +123,11 @@ export class IzOtpInputComponent implements ControlValueAccessor, OnChanges, Aft
   }
 
   setDisabledState(isDisabled: boolean): void {
-    this.disabled = isDisabled;
+    this.disabled.set(isDisabled);
     this.cdr.markForCheck();
   }
 
   // ── Lifecycle ────────────────────────────────────────────────────────
-  ngOnChanges(changes: SimpleChanges): void {
-    if (changes['length']) {
-      const newLen = this.length;
-      const old    = this.cells;
-      this.cells   = Array.from({ length: newLen }, (_, i) => old[i] ?? '');
-      this.cdr.markForCheck();
-    }
-  }
-
   ngAfterViewInit(): void {
     // Sync initial DOM values with cells array
     this.syncCellDom();
@@ -148,7 +149,7 @@ export class IzOtpInputComponent implements ControlValueAccessor, OnChanges, Aft
 
     this.emit();
 
-    if (char && index < this.length - 1) {
+    if (char && index < this.length() - 1) {
       this.focusCell(index + 1);
     }
   }
@@ -169,7 +170,7 @@ export class IzOtpInputComponent implements ControlValueAccessor, OnChanges, Aft
     } else if (event.key === 'ArrowLeft' && index > 0) {
       this.focusCell(index - 1);
       event.preventDefault();
-    } else if (event.key === 'ArrowRight' && index < this.length - 1) {
+    } else if (event.key === 'ArrowRight' && index < this.length() - 1) {
       this.focusCell(index + 1);
       event.preventDefault();
     } else if (event.key === 'Delete') {
@@ -187,7 +188,7 @@ export class IzOtpInputComponent implements ControlValueAccessor, OnChanges, Aft
       .toUpperCase();
 
     let offset = 0;
-    for (let i = startIndex; i < this.length && offset < pasted.length; i++) {
+    for (let i = startIndex; i < this.length() && offset < pasted.length; i++) {
       const char = pasted[offset];
       if (this.isValidChar(char)) {
         this.cells[i] = char;
@@ -199,7 +200,7 @@ export class IzOtpInputComponent implements ControlValueAccessor, OnChanges, Aft
 
     this.emit();
     // Focus last filled cell or next empty
-    const lastFilled = Math.min(startIndex + offset, this.length - 1);
+    const lastFilled = Math.min(startIndex + offset, this.length() - 1);
     this.focusCell(lastFilled);
     this.cdr.markForCheck();
   }
@@ -213,7 +214,7 @@ export class IzOtpInputComponent implements ControlValueAccessor, OnChanges, Aft
   // ── Helpers ──────────────────────────────────────────────────────────
   private isValidChar(char: string): boolean {
     if (!char) return false;
-    if (this.type === 'numeric') return /^\d$/.test(char);
+    if (this.type() === 'numeric') return /^\d$/.test(char);
     return /^[a-zA-Z0-9]$/.test(char);
   }
 
@@ -238,7 +239,7 @@ export class IzOtpInputComponent implements ControlValueAccessor, OnChanges, Aft
     this.valueChange.emit(value);
     this.onTouched();
 
-    if (value.length === this.length && !value.includes('')) {
+    if (value.length === this.length() && !this.cells.includes('')) {
       this.completed.emit(value);
     }
 

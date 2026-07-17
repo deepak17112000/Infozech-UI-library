@@ -2,49 +2,65 @@ import {
   ChangeDetectionStrategy,
   ChangeDetectorRef,
   Component,
-  EventEmitter,
-  Input,
-  Output,
   booleanAttribute,
   inject,
+  input,
+  output
 } from '@angular/core';
+import { IzIconComponent, IzIconName } from '../icon/iz-icon.component';
+import { IzButtonComponent } from '../button/iz-button.component';
+
+export type IzStatusBannerVariant = 'info' | 'success' | 'warning' | 'error';
 
 /**
- * IzStatusBannerComponent — Full-width top-of-page system status bar.
- *
- * Used for maintenance notices, outage alerts, or global information banners.
- * Supports info, success, warning, and error variants with an optional dismiss button.
- * Accepts a custom icon or falls back to the variant default.
- *
- * Figma node: 9009:16937
+ * System Status Banner — Figma node `9009:16937`: a full-width, **light-tinted** banner with a
+ * status icon, a **bold colored title**, a supporting message, and an optional primary **CTA**
+ * button (reuses `iz-button`) on the right; optionally dismissible. Variants: info / success /
+ * warning / error.
  *
  * @example
- * <iz-status-banner variant="warning" [dismissible]="true" (dismissed)="onDismissed()">
- *   Scheduled maintenance on Sunday 02:00–04:00 UTC.
- * </iz-status-banner>
+ * <iz-status-banner variant="warning" title="Action Required"
+ *   message="The lease of this site is expiring today."
+ *   actionLabel="Renew now" (action)="renew()" (dismissed)="hide()" />
  */
 @Component({
   selector: 'iz-status-banner',
   standalone: true,
+  imports: [IzIconComponent, IzButtonComponent],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     @if (visible) {
-      <div
-        class="iz-status-banner iz-status-banner--{{ variant }}"
-        role="banner"
-      >
-        <span class="iz-status-banner__icon" aria-hidden="true">{{ icon || variantIcon }}</span>
-        <p class="iz-status-banner__message">
-          {{ message }}<ng-content></ng-content>
-        </p>
-        @if (dismissible) {
-          <button
-            class="iz-status-banner__close"
-            type="button"
-            aria-label="Dismiss"
-            (click)="dismiss()"
-          >✕</button>
-        }
+      <div class="iz-status-banner iz-status-banner--{{ variant() }}" role="banner">
+        <span class="iz-status-banner__icon" aria-hidden="true">
+          <iz-icon [name]="icon() || variantIcon" [size]="18" />
+        </span>
+
+        <div class="iz-status-banner__content">
+          @if (title()) {
+            <p class="iz-status-banner__title">{{ title() }}</p>
+          }
+          <p class="iz-status-banner__message">{{ message() }}<ng-content></ng-content></p>
+        </div>
+
+        <div class="iz-status-banner__actions">
+          @if (actionLabel()) {
+            <iz-button
+              type="primary"
+              size="small"
+              [label]="actionLabel()"
+              iconTrailing="arrow-right"
+              (clicked)="action.emit()"
+            />
+          }
+          @if (dismissible()) {
+            <button
+              class="iz-status-banner__close"
+              type="button"
+              aria-label="Dismiss"
+              (click)="dismiss()"
+            ><iz-icon name="close" [size]="16" /></button>
+          }
+        </div>
       </div>
     }
   `,
@@ -53,33 +69,42 @@ import {
 export class IzStatusBannerComponent {
   private readonly cdr = inject(ChangeDetectorRef);
 
+  /** Bold title shown above the message (Figma). */
+  readonly title = input<string>('');
+
   /** Primary status message text. Can also project content via ng-content. */
-  @Input() message: string = '';
+  readonly message = input<string>('');
 
   /** Visual variant controlling background color and icon. */
-  @Input() variant: 'info' | 'success' | 'warning' | 'error' = 'info';
+  readonly variant = input<IzStatusBannerVariant>('info');
 
   /** When true, shows a dismiss button that hides the banner. */
-  @Input({ transform: booleanAttribute }) dismissible: boolean = true;
+  readonly dismissible = input<boolean, unknown>(true, { transform: booleanAttribute });
 
-  /** Custom icon string. Falls back to variant default when empty. */
-  @Input() icon: string = '';
+  /** Override the variant's default icon. */
+  readonly icon = input<IzIconName | ''>('');
+
+  /** Label for the primary CTA button (hidden when empty). */
+  readonly actionLabel = input<string>('');
+
+  /** Emitted when the CTA button is clicked. */
+  readonly action = output<void>();
 
   /** Emitted when the user dismisses the banner. */
-  @Output() dismissed = new EventEmitter<void>();
+  readonly dismissed = output<void>();
 
   /** Controls banner visibility after dismissal. */
-  visible: boolean = true;
+  visible = true;
 
-  /** Returns the default icon character for the current variant. */
-  get variantIcon(): string {
-    const icons: Record<'info' | 'success' | 'warning' | 'error', string> = {
-      info: 'ⓘ',
-      success: '✓',
-      warning: '!',
-      error: '✕',
+  /** Returns the default icon for the current variant. */
+  get variantIcon(): IzIconName {
+    const icons: Record<IzStatusBannerVariant, IzIconName> = {
+      info: 'info',
+      success: 'check-circle',
+      warning: 'alert-triangle',
+      error: 'x-circle',
     };
-    return icons[this.variant];
+    return icons[this.variant()];
   }
 
   /** Hides the banner and emits the dismissed event. */

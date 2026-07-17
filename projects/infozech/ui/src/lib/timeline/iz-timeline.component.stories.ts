@@ -55,9 +55,9 @@ export const WithIcons: Story = {
   args: {
     orientation: 'vertical',
     items: [
-      { label: 'Created', date: 'Jan 1', status: 'completed', icon: '✓' },
-      { label: 'In Review', date: 'Jan 3', status: 'active', icon: '👁' },
-      { label: 'Approved', status: 'pending', icon: '🏆' },
+      { label: 'Created', date: 'Jan 1', status: 'completed', icon: 'check' },
+      { label: 'In Review', date: 'Jan 3', status: 'active', icon: 'eye' },
+      { label: 'Approved', status: 'pending', icon: 'check' },
     ],
   },
 };

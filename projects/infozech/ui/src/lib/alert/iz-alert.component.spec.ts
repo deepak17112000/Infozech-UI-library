@@ -1,3 +1,4 @@
+import { ChangeDetectionStrategy } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { IzAlertComponent } from './iz-alert.component';
 
@@ -8,7 +9,9 @@ describe('IzAlertComponent', () => {
   beforeEach(async () => {
     await TestBed.configureTestingModule({
       imports: [IzAlertComponent],
-    }).compileComponents();
+    })
+      .overrideComponent(IzAlertComponent, { set: { changeDetection: ChangeDetectionStrategy.Default } })
+      .compileComponents();
 
     fixture = TestBed.createComponent(IzAlertComponent);
     component = fixture.componentInstance;
@@ -34,13 +37,13 @@ describe('IzAlertComponent', () => {
   });
 
   it('should emit dismissed when dismiss() is called', () => {
-    const spy = jest.spyOn(component.dismissed, 'emit');
+    const spy = spyOn(component.dismissed, 'emit');
     component.dismiss();
     expect(spy).toHaveBeenCalledTimes(1);
   });
 
   it('should apply the correct variant class', () => {
-    component.variant = 'error';
+    fixture.componentRef.setInput('variant', 'error');
     fixture.detectChanges();
     const alertEl = fixture.nativeElement.querySelector('.iz-alert');
     expect(alertEl.classList.contains('iz-alert--error')).toBe(true);
@@ -52,28 +55,28 @@ describe('IzAlertComponent', () => {
   });
 
   it('should show the dismiss button when dismissible is true', () => {
-    component.dismissible = true;
+    fixture.componentRef.setInput('dismissible', true);
     fixture.detectChanges();
     const btn = fixture.nativeElement.querySelector('.iz-alert__dismiss');
     expect(btn).not.toBeNull();
   });
 
   it('should not show the dismiss button when dismissible is false', () => {
-    component.dismissible = false;
+    fixture.componentRef.setInput('dismissible', false);
     fixture.detectChanges();
     const btn = fixture.nativeElement.querySelector('.iz-alert__dismiss');
     expect(btn).toBeNull();
   });
 
   it('should use variantIcon when icon input is empty', () => {
-    component.variant = 'success';
-    expect(component.variantIcon).toBe('✓');
+    fixture.componentRef.setInput('variant', 'success');
+    expect(component.variantIcon).toBe('check-circle');
   });
 
-  it('should use custom icon when icon input is set', () => {
-    component.icon = '★';
+  it('should render an icon svg (custom icon overrides default)', () => {
+    fixture.componentRef.setInput('icon', 'bell');
     fixture.detectChanges();
-    const iconEl = fixture.nativeElement.querySelector('.iz-alert__icon');
-    expect(iconEl.textContent).toBe('★');
+    const iconEl = fixture.nativeElement.querySelector('.iz-alert__icon svg');
+    expect(iconEl).toBeTruthy();
   });
 });

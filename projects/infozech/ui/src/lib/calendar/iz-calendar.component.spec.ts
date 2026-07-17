@@ -20,7 +20,7 @@ describe('IzCalendarComponent', () => {
   });
 
   it('should default to month mode', () => {
-    expect(component.mode).toBe('month');
+    expect(component.mode()).toBe('month');
   });
 
   it('should render 42 day cells in month view', () => {
@@ -43,7 +43,7 @@ describe('IzCalendarComponent', () => {
     component.dateSelect.subscribe(spy);
     const future = new Date();
     future.setDate(future.getDate() - 1);
-    component.min = new Date();
+    fixture.componentRef.setInput('min', new Date());
     fixture.detectChanges();
 
     // A past date should be disabled
@@ -58,7 +58,7 @@ describe('IzCalendarComponent', () => {
     const initial = new Date(
       (component as unknown as { viewDate: Date }).viewDate.getTime()
     );
-    component.navigateNext();
+    (component as any).navigateNext();
     const after = (component as unknown as { viewDate: Date }).viewDate;
     expect(after.getMonth()).toBe((initial.getMonth() + 1) % 12);
   });
@@ -67,24 +67,24 @@ describe('IzCalendarComponent', () => {
     const initial = new Date(
       (component as unknown as { viewDate: Date }).viewDate.getTime()
     );
-    component.navigatePrev();
+    (component as any).navigatePrev();
     const after = (component as unknown as { viewDate: Date }).viewDate;
     const expected = initial.getMonth() === 0 ? 11 : initial.getMonth() - 1;
     expect(after.getMonth()).toBe(expected);
   });
 
   it('should switch to week mode', () => {
-    component.setMode('week');
+    (component as any).setMode('week');
     fixture.detectChanges();
-    expect(component.mode).toBe('week');
+    expect(component.mode()).toBe('week');
     const weekGrid = fixture.nativeElement.querySelector('.iz-calendar__week-grid');
     expect(weekGrid).toBeTruthy();
   });
 
   it('should switch to day mode', () => {
-    component.setMode('day');
+    (component as any).setMode('day');
     fixture.detectChanges();
-    expect(component.mode).toBe('day');
+    expect(component.mode()).toBe('day');
     const dayView = fixture.nativeElement.querySelector('.iz-calendar__day-view');
     expect(dayView).toBeTruthy();
   });
@@ -96,10 +96,8 @@ describe('IzCalendarComponent', () => {
 
   it('should mark selected date cell with --selected class', () => {
     const d = new Date();
-    component.value = d;
-    component.ngOnChanges({
-      value: { currentValue: d, previousValue: null, firstChange: true, isFirstChange: () => true },
-    });
+    fixture.componentRef.setInput('value', d);
+    fixture.detectChanges();
     fixture.detectChanges();
     const selected = fixture.nativeElement.querySelector('.iz-calendar__day--selected');
     expect(selected).toBeTruthy();
@@ -108,7 +106,7 @@ describe('IzCalendarComponent', () => {
   it('should show event dot when events are provided', () => {
     const today = new Date();
     const events: CalendarEvent[] = [{ date: today, label: 'Test event', color: '#f00' }];
-    component.events = events;
+    fixture.componentRef.setInput('events', events);
     fixture.detectChanges();
     const dots = fixture.nativeElement.querySelectorAll('.iz-calendar__event-dot');
     expect(dots.length).toBeGreaterThan(0);

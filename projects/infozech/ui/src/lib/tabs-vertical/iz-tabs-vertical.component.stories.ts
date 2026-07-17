@@ -2,10 +2,10 @@ import type { Meta, StoryObj } from '@storybook/angular';
 import { IzTabsVerticalComponent } from './iz-tabs-vertical.component';
 
 const TABS = [
-  { label: 'Profile', value: 'profile', icon: '👤' },
-  { label: 'Security', value: 'security', icon: '🔒' },
-  { label: 'Notifications', value: 'notifications', icon: '🔔', badge: '2' },
-  { label: 'Billing', value: 'billing', icon: '💳', disabled: true },
+  { label: 'Profile', value: 'profile', icon: 'user' },
+  { label: 'Security', value: 'security', icon: 'settings' },
+  { label: 'Notifications', value: 'notifications', icon: 'bell', badge: '2' },
+  { label: 'Billing', value: 'billing', icon: 'grid', disabled: true },
 ];
 
 const meta: Meta<IzTabsVerticalComponent> = {

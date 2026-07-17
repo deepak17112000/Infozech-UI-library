@@ -1,9 +1,10 @@
 import {
   ChangeDetectionStrategy,
   Component,
-  Input,
   booleanAttribute,
+  input
 } from '@angular/core';
+import { IzIconComponent } from '../icon/iz-icon.component';
 
 /**
  * Expandable Table component — each row has a toggle to reveal a detail panel beneath it.
@@ -25,27 +26,28 @@ export interface IzTableColumn {
 @Component({
   selector: 'iz-expandable-table',
   standalone: true,
+  imports: [IzIconComponent],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './iz-expandable-table.component.html',
   styleUrl: './iz-expandable-table.component.css',
 })
 export class IzExpandableTableComponent {
   /** Column definitions. */
-  @Input() columns: IzTableColumn[] = [];
+  readonly columns = input<IzTableColumn[]>([]);
 
   /** Row data objects. */
-  @Input() rows: Record<string, unknown>[] = [];
+  readonly rows = input<Record<string, unknown>[]>([]);
 
   /** The property key used as a unique row identifier. */
-  @Input() expandedKey = 'id';
+  readonly expandedKey = input('id');
 
   /** Whether the table shows striped rows. */
-  @Input({ transform: booleanAttribute }) striped = false;
+  readonly striped = input(false, { transform: booleanAttribute });
 
   protected expandedIds = new Set<string | number>();
 
   protected toggle(row: Record<string, unknown>): void {
-    const id = row[this.expandedKey] as string | number;
+    const id = row[this.expandedKey()] as string | number;
     if (this.expandedIds.has(id)) {
       this.expandedIds.delete(id);
     } else {
@@ -54,7 +56,7 @@ export class IzExpandableTableComponent {
   }
 
   protected isExpanded(row: Record<string, unknown>): boolean {
-    return this.expandedIds.has(row[this.expandedKey] as string | number);
+    return this.expandedIds.has(row[this.expandedKey()] as string | number);
   }
 
   protected detailText(row: Record<string, unknown>): string {

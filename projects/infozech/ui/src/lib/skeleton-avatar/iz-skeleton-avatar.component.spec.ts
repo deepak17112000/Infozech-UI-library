@@ -12,12 +12,12 @@ describe('IzSkeletonAvatarComponent', () => {
 
   it('should create', () => expect(fixture.componentInstance).toBeTruthy());
   it('applies size class', () => {
-    fixture.componentInstance.size = 'xl';
+    fixture.componentRef.setInput('size', 'xl');
     fixture.detectChanges();
     expect(fixture.nativeElement.querySelector('.iz-skeleton-avatar--xl')).toBeTruthy();
   });
   it('applies shape class', () => {
-    fixture.componentInstance.shape = 'square';
+    fixture.componentRef.setInput('shape', 'square');
     fixture.detectChanges();
     expect(fixture.nativeElement.querySelector('.iz-skeleton-avatar--square')).toBeTruthy();
   });

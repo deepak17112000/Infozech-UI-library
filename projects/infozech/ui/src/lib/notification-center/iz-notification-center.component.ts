@@ -1,11 +1,11 @@
 import {
   ChangeDetectionStrategy,
   Component,
-  EventEmitter,
-  Input,
-  Output,
   booleanAttribute,
+  input,
+  output
 } from '@angular/core';
+import { IzIconComponent } from '../icon/iz-icon.component';
 
 /** A single notification item displayed in the notification center. */
 export interface IzNotification {
@@ -21,6 +21,10 @@ export interface IzNotification {
   read: boolean;
   /** Optional variant controlling the dot accent color. */
   variant?: 'info' | 'success' | 'warning' | 'error';
+  /** Optional avatar image URL (Figma shows a 48px avatar). */
+  avatar?: string;
+  /** Optional initials fallback when no avatar image is given. */
+  initials?: string;
 }
 
 /**
@@ -43,9 +47,10 @@ export interface IzNotification {
 @Component({
   selector: 'iz-notification-center',
   standalone: true,
+  imports: [IzIconComponent],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    @if (open) {
+    @if (open()) {
       <div
         class="iz-notif-panel"
         role="region"
@@ -63,20 +68,30 @@ export interface IzNotification {
             type="button"
             aria-label="Close"
             (click)="closed.emit()"
-          >✕</button>
+          ><iz-icon name="close" [size]="18" /></button>
         </div>
         <div class="iz-notif-panel__list">
-          @if (notifications.length === 0) {
+          @if (notifications().length === 0) {
             <div class="iz-notif-panel__empty">No notifications</div>
           }
-          @for (n of notifications; track n.id) {
+          @for (n of notifications(); track n.id) {
             <button
               class="iz-notif iz-notif--{{ n.variant || 'info' }}"
               [class.iz-notif--unread]="!n.read"
               type="button"
               (click)="notificationRead.emit(n.id)"
             >
-              <span class="iz-notif__dot" aria-hidden="true"></span>
+              @if (n.avatar || n.initials) {
+                <span class="iz-notif__avatar" aria-hidden="true">
+                  @if (n.avatar) {
+                    <img class="iz-notif__avatar-img" [src]="n.avatar" alt="" />
+                  } @else {
+                    {{ n.initials }}
+                  }
+                </span>
+              } @else {
+                <span class="iz-notif__dot" aria-hidden="true"></span>
+              }
               <div class="iz-notif__body">
                 <p class="iz-notif__title">{{ n.title }}</p>
                 <p class="iz-notif__message">{{ n.message }}</p>
@@ -92,17 +107,17 @@ export interface IzNotification {
 })
 export class IzNotificationCenterComponent {
   /** List of notifications to display. */
-  @Input() notifications: IzNotification[] = [];
+  readonly notifications = input<IzNotification[]>([]);
 
   /** Controls panel visibility. */
-  @Input({ transform: booleanAttribute }) open: boolean = false;
+  readonly open = input<boolean, unknown>(false, { transform: booleanAttribute });
 
   /** Emits the id of the notification the user clicked. */
-  @Output() notificationRead = new EventEmitter<string>();
+  readonly notificationRead = output<string>();
 
   /** Emitted when the user clicks "Mark all as read". */
-  @Output() allRead = new EventEmitter<void>();
+  readonly allRead = output<void>();
 
   /** Emitted when the user closes the panel. */
-  @Output() closed = new EventEmitter<void>();
+  readonly closed = output<void>();
 }

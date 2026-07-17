@@ -1,3 +1,4 @@
+import { ChangeDetectionStrategy } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { IzOtpInputComponent } from './iz-otp-input.component';
 
@@ -8,7 +9,9 @@ describe('IzOtpInputComponent', () => {
   beforeEach(async () => {
     await TestBed.configureTestingModule({
       imports: [IzOtpInputComponent],
-    }).compileComponents();
+    })
+      .overrideComponent(IzOtpInputComponent, { set: { changeDetection: ChangeDetectionStrategy.Default } })
+      .compileComponents();
 
     fixture = TestBed.createComponent(IzOtpInputComponent);
     component = fixture.componentInstance;
@@ -20,7 +23,7 @@ describe('IzOtpInputComponent', () => {
   });
 
   it('should render the correct number of cells based on length input', () => {
-    component.length = 4;
+    fixture.componentRef.setInput('length', 4);
     fixture.detectChanges();
     const cells = fixture.nativeElement.querySelectorAll('.iz-otp__cell');
     expect(cells.length).toBe(4);
@@ -33,7 +36,7 @@ describe('IzOtpInputComponent', () => {
 
   it('should emit completed when all cells are filled', () => {
     const completedSpy = jasmine.createSpy('completed');
-    component.length = 4;
+    fixture.componentRef.setInput('length', 4);
     component.completed.subscribe(completedSpy);
     fixture.detectChanges();
 
@@ -58,7 +61,7 @@ describe('IzOtpInputComponent', () => {
   });
 
   it('should apply disabled class when disabled input is true', () => {
-    component.disabled = true;
+    fixture.componentRef.setInput('disabled', true);
     fixture.detectChanges();
     const host = fixture.nativeElement.querySelector('.iz-otp');
     expect(host.classList).toContain('iz-otp--disabled');
@@ -66,7 +69,7 @@ describe('IzOtpInputComponent', () => {
 
   it('should set disabled state via ControlValueAccessor', () => {
     component.setDisabledState(true);
-    expect(component.disabled).toBeTrue();
+    expect(component.disabled()).toBeTrue();
   });
 
   it('should populate cells from writeValue', () => {
@@ -78,12 +81,10 @@ describe('IzOtpInputComponent', () => {
   });
 
   it('should resize cells array when length changes', () => {
-    component.length = 4;
+    fixture.componentRef.setInput('length', 4);
     fixture.detectChanges();
-    component.length = 6;
-    component.ngOnChanges({
-      length: { currentValue: 6, previousValue: 4, firstChange: false, isFirstChange: () => false },
-    });
+    fixture.componentRef.setInput('length', 6);
+    fixture.detectChanges();
     const cells = (component as unknown as { cells: string[] }).cells;
     expect(cells.length).toBe(6);
   });

@@ -1,74 +1,67 @@
 import {
   ChangeDetectionStrategy,
   Component,
-  Input,
+  booleanAttribute,
+  input,
 } from '@angular/core';
-import { CommonModule } from '@angular/common';
+import { IzIconComponent, IzIconName } from '../icon/iz-icon.component';
 
-export type IzStatCardTrend = 'up' | 'down' | 'neutral';
+/** A label→value metric row inside a stat card. */
+export interface IzStatCardRow {
+  label: string;
+  value: string | number;
+}
+
+/** Tint applied to the circular icon badge. */
+export type IzStatCardTint =
+  | 'teal' | 'primary' | 'success' | 'warning' | 'error' | 'info' | 'purple';
+
+/** Layout of the stat card. */
+export type IzStatCardType = 'detailed' | 'overview';
 
 /**
- * Stat Card / KPI Card component for displaying key performance indicators
- * with optional trend indicators.
+ * Stat Card / KPI Card — a metric summary card with a circular tinted icon
+ * badge, heading/sub-heading, and label→value rows.
  *
- * Figma node: 9009:16901
+ * Figma: node 9009:16901 ("Stats Cards"). Detailed = stacked rows; Overview =
+ * inline rows. Card: radius-sm, grey-200 border, white surface, 14px padding;
+ * icon badge: 40px circle, teal-100 fill / teal-700 glyph (tint configurable).
  *
  * @example
  * <iz-stat-card
- *   label="Revenue"
- *   value="$12,345"
- *   [change]="12.5"
- *   changeLabel="vs last month"
- *   trend="up"
- *   icon="💰"
- * ></iz-stat-card>
+ *   heading="Jobs"
+ *   subheading="This week"
+ *   icon="settings"
+ *   [rows]="[{label:'Open',value:12},{label:'Completed',value:125}]"
+ * />
  */
 @Component({
   selector: 'iz-stat-card',
   standalone: true,
-  imports: [CommonModule],
+  imports: [IzIconComponent],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './iz-stat-card.component.html',
   styleUrls: ['./iz-stat-card.component.css'],
 })
 export class IzStatCardComponent {
-  /**
-   * Label describing the metric (e.g. "Total Revenue").
-   */
-  @Input({ required: true }) label!: string;
+  /** Card heading (title). */
+  readonly heading = input.required<string>();
 
-  /**
-   * The primary value to display (e.g. "$12,345" or 95).
-   */
-  @Input({ required: true }) value!: string | number;
+  /** Optional sub-heading shown under the heading (Detailed type). */
+  readonly subheading = input<string>('');
 
-  /**
-   * Percentage change value. Pass 0 to hide the trend row.
-   */
-  @Input() change: number = 0;
+  /** Icon shown in the circular badge. */
+  readonly icon = input<IzIconName>('grid');
 
-  /**
-   * Contextual label for the change (e.g. "vs last month").
-   */
-  @Input() changeLabel: string = '';
+  /** Tint of the icon badge. */
+  readonly tint = input<IzStatCardTint>('teal');
 
-  /**
-   * Optional emoji or icon character shown in the icon area.
-   */
-  @Input() icon: string = '';
+  /** Metric rows (label → value). */
+  readonly rows = input<IzStatCardRow[]>([]);
 
-  /**
-   * Direction of the trend arrow.
-   */
-  @Input() trend: IzStatCardTrend = 'neutral';
+  /** Layout: 'detailed' (stacked rows) or 'overview' (inline rows). */
+  readonly type = input<IzStatCardType>('detailed');
 
-  get trendIcon(): string {
-    if (this.trend === 'up') return '↑';
-    if (this.trend === 'down') return '↓';
-    return '→';
-  }
-
-  get formattedChange(): string {
-    return this.change > 0 ? `+${this.change}` : `${this.change}`;
-  }
+  /** Whether to draw the card border. */
+  readonly bordered = input(true, { transform: booleanAttribute });
 }

@@ -1,12 +1,12 @@
 .iz-search {
   position: relative; display: flex; align-items: center;
-  border: 1px solid var(--iz-border-primary); border-radius: var(--iz-radius-sm);
+  border: var(--iz-border-width) solid var(--iz-color-grey-300); border-radius: var(--iz-radius-sm);
   background: var(--iz-bg-primary);
   transition: border-color var(--iz-transition-fast), box-shadow var(--iz-transition-fast);
 }
 .iz-search:focus-within {
   border-color: var(--iz-brand-primary);
-  box-shadow: 0 0 0 3px color-mix(in srgb, var(--iz-brand-primary) 15%, transparent);
+  box-shadow: 0 0 0 var(--iz-focus-ring-width) var(--iz-color-primary-100);
 }
 .iz-search--sm { height: 36px; }
 .iz-search--md { height: 40px; }

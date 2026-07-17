@@ -1,19 +1,19 @@
 import {
   ChangeDetectionStrategy,
+  ChangeDetectorRef,
   Component,
+  effect,
   ElementRef,
-  EventEmitter,
   HostListener,
-  Input,
-  OnChanges,
-  OnDestroy,
-  Output,
-  SimpleChanges,
+  inject,
   ViewChild,
-  booleanAttribute,
+  input,
+  model,
+  output
 } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
+import { IzIconComponent, IzIconName } from '../icon/iz-icon.component';
 
 /**
  * Command Palette — global search and command launcher modal.
@@ -28,7 +28,7 @@ import { FormsModule } from '@angular/forms';
 
 export interface IzCommand {
   label: string;
-  icon?: string;
+  icon?: IzIconName;
   category?: string;
   shortcut?: string;
   action: () => void;
@@ -37,10 +37,10 @@ export interface IzCommand {
 @Component({
   selector: 'iz-command-palette',
   standalone: true,
-  imports: [CommonModule, FormsModule],
+  imports: [CommonModule, FormsModule, IzIconComponent],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    @if (open) {
+    @if (open()) {
       <div
         class="iz-cmd-backdrop"
         role="presentation"
@@ -49,14 +49,14 @@ export interface IzCommand {
         <div
           class="iz-cmd-modal"
           role="dialog"
-          [attr.aria-label]="ariaLabel"
+          [attr.aria-label]="ariaLabel()"
           aria-modal="true"
           (click)="$event.stopPropagation()"
         >
           <!-- Search input -->
           <div class="iz-cmd-search">
             <span class="iz-cmd-search__icon" aria-hidden="true">
-              <i class="iz-icon">search</i>
+              <iz-icon name="search" [size]="18" />
             </span>
             <input
               #searchInput
@@ -66,9 +66,9 @@ export interface IzCommand {
               aria-autocomplete="list"
               [attr.aria-controls]="listId"
               [attr.aria-activedescendant]="activeItemId"
-              [attr.aria-label]="searchLabel"
+              [attr.aria-label]="searchLabel()"
               type="text"
-              [placeholder]="placeholder"
+              [placeholder]="placeholder()"
               [(ngModel)]="query"
               (ngModelChange)="onQueryChange()"
               (keydown)="onKeydown($event)"
@@ -82,7 +82,7 @@ export interface IzCommand {
                 aria-label="Clear search"
                 (click)="clearQuery()"
               >
-                <i class="iz-icon">close</i>
+                <iz-icon name="close" [size]="16" />
               </button>
             }
           </div>
@@ -92,11 +92,11 @@ export interface IzCommand {
             class="iz-cmd-results"
             [id]="listId"
             role="listbox"
-            [attr.aria-label]="resultsLabel"
+            [attr.aria-label]="resultsLabel()"
           >
             @if (filteredGroups.length === 0) {
               <div class="iz-cmd-empty" role="status" aria-live="polite">
-                {{ emptyText }}
+                {{ emptyText() }}
               </div>
             }
 
@@ -117,7 +117,7 @@ export interface IzCommand {
                   >
                     @if (cmd.icon) {
                       <span class="iz-cmd-item__icon" aria-hidden="true">
-                        <i class="iz-icon">{{ cmd.icon }}</i>
+                        <iz-icon [name]="cmd.icon" [size]="18" />
                       </span>
                     }
                     <span class="iz-cmd-item__label">{{ cmd.label }}</span>
@@ -147,33 +147,32 @@ export interface IzCommand {
   `,
   styleUrl: './iz-command-palette.component.css',
 })
-export class IzCommandPaletteComponent implements OnChanges, OnDestroy {
+export class IzCommandPaletteComponent {
   /** All available commands. */
-  @Input() commands: IzCommand[] = [];
+  readonly commands = input<IzCommand[]>([]);
 
   /** Controls the open/closed state. Supports two-way binding. */
-  @Input({ transform: booleanAttribute }) open = false;
+  readonly open = model(false);
 
   /** Placeholder text for the search input. */
-  @Input() placeholder = 'Type a command or search…';
+  readonly placeholder = input('Type a command or search…');
 
   /** Text shown when no results match the query. */
-  @Input() emptyText = 'No commands found.';
+  readonly emptyText = input('No commands found.');
 
   /** Accessible label for the dialog. */
-  @Input() ariaLabel = 'Command palette';
+  readonly ariaLabel = input('Command palette');
 
   /** Accessible label for the search input. */
-  @Input() searchLabel = 'Search commands';
+  readonly searchLabel = input('Search commands');
 
   /** Accessible label for the results listbox. */
-  @Input() resultsLabel = 'Command results';
+  readonly resultsLabel = input('Command results');
 
-  /** Emits the new open state; supports [(open)] two-way binding. */
-  @Output() readonly openChange = new EventEmitter<boolean>();
+  // openChange removed — model() auto-emits `openChange` with the new value.
 
   /** Emits when the palette is closed. */
-  @Output() readonly closed = new EventEmitter<void>();
+  readonly closed = output<void>();
 
   @ViewChild('searchInput') private _searchInput?: ElementRef<HTMLInputElement>;
 
@@ -184,29 +183,34 @@ export class IzCommandPaletteComponent implements OnChanges, OnDestroy {
 
   readonly listId = `iz-cmd-list-${Math.random().toString(36).slice(2, 9)}`;
 
-  ngOnChanges(changes: SimpleChanges): void {
-    if (changes['open']?.currentValue === true) {
+  private readonly cdr = inject(ChangeDetectorRef);
+  private _wasOpen = false;
+
+  /**
+   * Reactively rebuild the filtered groups when `commands()` changes, and reset
+   * + focus the search on the rising edge of `open()`. Signal inputs do not fire
+   * `ngOnChanges`, so this effect replaces the former lifecycle hook.
+   */
+  private readonly _syncGroups = effect(() => {
+    const isOpen = this.open();
+    this.commands(); // track so the list rebuilds when commands change
+    this._buildFilteredGroups();
+    if (isOpen && !this._wasOpen) {
       this.query = '';
       this._buildFilteredGroups();
       this._resetActive();
-      // Focus search input after render
       setTimeout(() => this._searchInput?.nativeElement.focus(), 0);
     }
-    if (changes['commands']) {
-      this._buildFilteredGroups();
-    }
-  }
-
-  ngOnDestroy(): void {
-    // No subscriptions to clean up — all via template bindings
-  }
+    this._wasOpen = isOpen;
+    this.cdr.markForCheck();
+  });
 
   @HostListener('document:keydown', ['$event'])
   onGlobalKeydown(event: KeyboardEvent): void {
     const isCtrlK = (event.ctrlKey || event.metaKey) && event.key === 'k';
     if (isCtrlK) {
       event.preventDefault();
-      this.open ? this.closePalette() : this.openPalette();
+      this.open() ? this.closePalette() : this.openPalette();
     }
   }
 
@@ -277,8 +281,7 @@ export class IzCommandPaletteComponent implements OnChanges, OnDestroy {
   }
 
   private openPalette(): void {
-    this.open = true;
-    this.openChange.emit(true);
+    this.open.set(true);
     this.query = '';
     this._buildFilteredGroups();
     this._resetActive();
@@ -286,16 +289,15 @@ export class IzCommandPaletteComponent implements OnChanges, OnDestroy {
   }
 
   private closePalette(): void {
-    this.open = false;
-    this.openChange.emit(false);
+    this.open.set(false);
     this.closed.emit();
   }
 
   private _buildFilteredGroups(): void {
     const q = this.query.trim().toLowerCase();
     const filtered = q
-      ? this.commands.filter((c) => c.label.toLowerCase().includes(q))
-      : [...this.commands];
+      ? this.commands().filter((c) => c.label.toLowerCase().includes(q))
+      : [...this.commands()];
 
     const groupMap = new Map<string, IzCommand[]>();
     for (const cmd of filtered) {

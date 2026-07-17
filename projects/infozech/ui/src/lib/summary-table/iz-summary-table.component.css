@@ -9,53 +9,53 @@
   width: 100%;
   border-collapse: collapse;
   font-size: var(--iz-font-size-sm, 0.875rem);
-  color: var(--iz-text-primary, #111827);
+  color: var(--iz-text-primary);
 }
 
 /* Header */
 .iz-sum-table__head {
-  background: var(--iz-bg-secondary, #f9fafb);
+  background: var(--iz-bg-secondary);
 }
 
 .iz-sum-table__th {
   padding: var(--iz-spacing-3, 0.75rem) var(--iz-spacing-4, 1rem);
   text-align: left;
   font-weight: var(--iz-font-weight-semibold, 600);
-  color: var(--iz-text-secondary, #374151);
-  border-bottom: 2px solid var(--iz-border-primary, #e5e7eb);
+  color: var(--iz-text-secondary);
+  border-bottom: 2px solid var(--iz-border-primary);
   white-space: nowrap;
 }
 
 /* Body */
 .iz-sum-table__td {
   padding: var(--iz-spacing-3, 0.75rem) var(--iz-spacing-4, 1rem);
-  color: var(--iz-text-primary, #111827);
-  border-bottom: 1px solid var(--iz-border-primary, #e5e7eb);
+  color: var(--iz-text-primary);
+  border-bottom: 1px solid var(--iz-border-primary);
 }
 
 .iz-sum-table__row:hover .iz-sum-table__td {
-  background-color: var(--iz-bg-secondary, #f9fafb);
+  background-color: var(--iz-bg-secondary);
 }
 
 /* Empty state */
 .iz-sum-table__empty {
   padding: var(--iz-spacing-8, 2rem) var(--iz-spacing-4, 1rem);
   text-align: center;
-  color: var(--iz-text-tertiary, #6b7280);
+  color: var(--iz-text-tertiary);
   font-size: var(--iz-font-size-sm, 0.875rem);
 }
 
 /* Footer / Summary row */
 .iz-sum-table__foot {
-  background: var(--iz-bg-secondary, #f9fafb);
+  background: var(--iz-bg-secondary);
 }
 
 .iz-sum-table__summary-row {
-  border-top: 2px solid var(--iz-border-primary, #e5e7eb);
+  border-top: 2px solid var(--iz-border-primary);
 }
 
 .iz-sum-table__summary-td {
   padding: var(--iz-spacing-3, 0.75rem) var(--iz-spacing-4, 1rem);
   font-weight: var(--iz-font-weight-semibold, 600);
-  color: var(--iz-text-primary, #111827);
+  color: var(--iz-text-primary);
 }
