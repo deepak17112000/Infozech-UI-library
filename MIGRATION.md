@@ -95,6 +95,30 @@ is exposed (e.g. `iz-toggle`, `iz-tabs`, `iz-pagination`, `iz-sidebar`).
 
 ---
 
+## v3.0.0 → 3.1.0 (self-contained styles + bundled Inter — no breaking changes)
+
+> Purely additive. Nothing breaks if you change nothing. But you can now **delete the manual token
+> paste** and use one line.
+
+**New, simpler setup (recommended):** in `angular.json`, set the app's `styles` to the shipped
+stylesheet — it bundles tokens + base typography + the Inter font (all inside the package):
+
+```jsonc
+"styles": [
+  "node_modules/@deepak17112000/ui/styles/styles.css",
+  "src/styles.scss"
+]
+```
+
+Then **remove** the big `:root { --iz-… }` token block you previously pasted into `src/styles.scss`
+(and any `@fontsource` import) — it's now shipped. Variables-only consumers can use
+`@deepak17112000/ui/styles/tokens.css` instead of the umbrella `styles.css`.
+
+This fixes the "everything renders in serif" issue: the shipped `base.css` applies
+`font-family: var(--iz-font-family-sans)` to `<body>`, and Inter ships in the package (no CDN/install).
+
+---
+
 ## v3.x → v4.x (Angular 20/21)
 
 > Template — fill when the Angular peer-dependency major is raised.

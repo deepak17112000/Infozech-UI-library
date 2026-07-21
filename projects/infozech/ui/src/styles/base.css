@@ -1,0 +1,39 @@
+/**
+ * @deepak17112000/ui — Base typography & reset.
+ * Applies the design tokens to the document so the app actually USES them (without this, text falls
+ * back to the browser default serif). Minimal on purpose — it only sets document-level defaults;
+ * component styling comes from the components themselves.
+ */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: var(--iz-font-family-sans);
+  font-size: var(--iz-font-size-sm);
+  font-weight: var(--iz-font-weight-regular);
+  line-height: var(--iz-line-height-normal);
+  color: var(--iz-text-primary);
+  background-color: var(--iz-bg-primary);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Headings inherit the sans stack + primary text colour (weights left to the app). */
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--iz-font-family-sans);
+  color: var(--iz-text-primary);
+}
+
+code, kbd, pre, samp {
+  font-family: var(--iz-font-family-mono);
+}

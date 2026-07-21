@@ -1,0 +1,16 @@
+/**
+ * @deepak17112000/ui — one-line stylesheet for consuming apps.
+ *
+ * Add this single entry to your app's `angular.json` "styles" array:
+ *   "node_modules/@deepak17112000/ui/styles/styles.css"
+ *
+ * It bundles everything the design system needs:
+ *   1. fonts.css  — the Inter font (variable, shipped inside the package; no external request)
+ *   2. tokens.css — all --iz-* design tokens (light + dark mode)
+ *   3. base.css   — base typography + reset that applies the tokens to <body>
+ *
+ * Prefer only the raw token variables (no font, no base)? Use "styles/tokens.css" instead.
+ */
+@import './fonts.css';
+@import './tokens.css';
+@import './base.css';

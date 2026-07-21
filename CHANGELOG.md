@@ -53,6 +53,33 @@ the Infozech Figma design system 1:1 (verified via the Figma MCP). Visual + some
 
 ---
 
+## [3.1.0] — 2026-07-21
+
+**Self-contained styling & bundled font (no consumer workaround).** The package now *ships* its
+stylesheet and the Inter font, so a consuming app needs a single `angular.json` line instead of
+pasting a token block. No component API changes; additive → minor bump.
+
+### Added
+- **Shipped stylesheet: `@deepak17112000/ui/styles/styles.css`** — one entry for consumers'
+  `angular.json` that bundles everything:
+  - **`styles/tokens.css`** — now **actually shipped** (previously the `./styles` export pointed at a
+    file `ng-package.json` never copied; fixed via `assets`).
+  - **`styles/base.css`** — base typography + reset that *applies* the tokens to `<body>`
+    (`font-family: var(--iz-font-family-sans)`, colors, box-sizing). Fixes apps rendering in the
+    browser-default **serif** because nothing applied `--iz-font-family-sans`.
+  - **`styles/fonts.css` + bundled Inter** — the Inter variable font (latin + latin-ext `.woff2`,
+    weights 100–900, SIL OFL) ships **inside the package** (`styles/fonts/inter/`); no CDN, no font
+    install, works offline.
+- `exports` now expose `./styles` (→ `styles.css`, the umbrella) and `./styles/tokens.css` (variables
+  only). **Consumer setup collapses to one line:**
+  `"node_modules/@deepak17112000/ui/styles/styles.css"` in `angular.json`.
+
+### Notes
+- Consumers on `3.0.0` who pasted the token block manually can delete it and add the single
+  `angular.json` line (see MIGRATION 3.0.0→3.1.0). Nothing breaks if they keep the paste.
+
+---
+
 ## [3.0.0] — 2026-07-13
 
 **Figma-fidelity completion (still Angular 19).** Every Figma page with a real design is now

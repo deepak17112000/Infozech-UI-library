@@ -1,6 +1,10 @@
 {
   "$schema": "../../../node_modules/ng-packagr/ng-package.schema.json",
   "dest": "../../../dist/infozech/ui",
+  "assets": [
+    { "input": "src/styles", "glob": "**/*.{css,woff2}", "output": "styles" },
+    { "input": "src/styles/fonts/inter", "glob": "LICENSE", "output": "styles/fonts/inter" }
+  ],
   "lib": {
     "entryFile": "src/public-api.ts"
   }

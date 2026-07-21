@@ -56,14 +56,20 @@ Create/update **`.npmrc`** in the project root:
 Export a GitHub token with `read:packages` scope as `GITHUB_TOKEN`, then:
 
 ```bash
-npm install @deepak17112000/ui@2.0.0        # pin a version (recommended)
-# or, to track the latest published 2.x:
-npm install @deepak17112000/ui
+npm install @deepak17112000/ui@^3.1.0       # 3.1.0+ ships the stylesheet + Inter font
 ```
 
-> **v2.0.0** is the Figma-fidelity overhaul (see `CHANGELOG.md` / `MIGRATION.md`). It introduces
-> the **`iz-icon`** component and changes some component APIs (notably `iz-stat-card`, `iz-top-nav`,
-> `iz-button` icons). Use bundled `iz-icon` names — never emoji or Material icon strings.
+> ⚠️ **GitHub Packages always requires a token — even for a *public* package.** An anonymous
+> `npm install` returns `401 Unauthorized`. Every consumer authenticates with **their own** GitHub
+> PAT that has **`read:packages`** (read-only, safe). **Never** use or share the publisher's
+> `write:packages` token.
+
+> **v3.1.0** is the current release — self-contained styling (**ships tokens + base typography + the
+> Inter font**, so setup is one `angular.json` line — see §2) on top of the complete Figma-fidelity
+> program (all Figma-framed components rebuilt/verified 1:1; brand primary navy `#204385`; one bundled
+> `iz-icon` system, no emoji/font glyphs). See `CHANGELOG.md` / `MIGRATION.md` (incl. the v2→v3
+> breaking table: `iz-filters` API, `iz-editable-table` default `inline` mode, `iz-breadcrumb` chevron,
+> tinted `iz-status-banner`/`iz-toast`). Use bundled `iz-icon` names — never emoji or Material strings.
 
 **Peer dependencies** (must already be in your app — Angular 19):
 
@@ -78,36 +84,33 @@ Repo (issues / new-component requests): `https://github.com/deepak17112000/Infoz
 
 ---
 
-## 2. Register styles & theming
+## 2. Register styles & theming  ← **required (one line)**
 
-> ⚠️ **v1.0.0 packaging gap — `styles/tokens.css` is NOT shipped.**
-> Do **not** add it to `angular.json` — the file does not exist in the published package and
-> will break your build. Instead, copy the full `:root` token block from **Section 5** into
-> your global stylesheet manually. Wrap the entire block with `/* stylelint-disable */` …
-> `/* stylelint-enable */` so Stylelint does not flag the raw hex values inside it.
-> Track the fix at `https://github.com/deepak17112000/Infozech-UI-library`.
-
-Your `angular.json` styles should be:
+The package **ships its stylesheet + the Inter font** (v3.1.0+). Add **one line** to `angular.json`
+→ `projects.<app>.architect.build.options.styles`:
 
 ```jsonc
 "styles": [
+  "node_modules/@deepak17112000/ui/styles/styles.css",
   "src/styles.scss"
 ]
 ```
 
-And your `src/styles.scss` (or `styles.css`) must open with:
+That single file bundles **all `--iz-*` design tokens** (light + dark), **base typography** (applies
+the tokens to `<body>` — without this, text renders in the browser-default serif), and the **Inter
+font** (variable, bundled inside the package — no CDN, no font install). Nothing to paste.
 
-```css
-/* stylelint-disable */
-:root {
-  /* paste the full token block from Section 5 here */
-}
-/* stylelint-enable */
-```
+- Want **variables only** (no font/base reset)? Use `…/@deepak17112000/ui/styles/tokens.css` instead
+  and set your own `body { font-family: var(--iz-font-family-sans); }`.
+- **Dark mode:** `<html data-theme="dark">` (or `class="iz-dark"`).
+- **Re-brand:** override tokens in your global stylesheet — never component classes.
+
+> Older `3.0.0`? The stylesheet wasn't shipped then — upgrade with `npm i @deepak17112000/ui@^3.1.0`
+> and delete any manually-pasted token block. (See `MIGRATION.md` 3.0.0→3.1.0.)
 
 ---
 
-### Icons — no setup needed (v2.0.0+)
+### Icons — no setup needed (v2.0.0+, complete in v3)
 
 Icons are **bundled inline SVGs** via the `iz-icon` component — **no icon font, CDN, or
 license required.** Pass a bundled name (`IzIconName`, see §4 Foundations) and icons inherit
@@ -210,7 +213,7 @@ Use **only** these. `(2-way)` marks `model()` inputs usable with `[(prop)]`.
 > user · user-plus · file · info · check-circle · alert-circle · alert-triangle · x-circle · copy.
 > Use these everywhere an icon is needed.
 
-> ### One icon system (v2.0.0+ / fully enforced in 2.x)
+> ### One icon system (v2.0.0+ / fully enforced from 3.0.0)
 >
 > **Every icon input across the library takes an `IzIconName`** (bundled inline SVG) and every icon
 > the components render internally goes through `iz-icon` — there are **no emoji, Material-font, or
@@ -356,13 +359,13 @@ Reference as CSS: `color: var(--iz-text-primary);` — or in TS via `import { IZ
 
 | Group | Tokens |
 |-------|--------|
-| Color palette | `--iz-color-{grey\|primary\|teal\|error\|warning\|success\|info\|bluegray\|blue\|indigo\|purple\|pink\|orange}-{25…900}` (purple = true `#7A5AF8…`; bluegray = the old purple shade) |
+| Color palette | `--iz-color-{grey\|primary\|secondary\|teal\|error\|warning\|success\|info\|bluegray\|blue\|indigo\|purple\|pink\|orange}-{25…900}` (primary = brand navy, `600 = #204385`; **secondary = brand green**, `600 = #0B974C`, aliases the `teal` ramp; purple = true `#7A5AF8…`; bluegray = the old purple shade) |
 | Spacing | `--iz-spacing-{0,0-5,1,1-5,2,2-5,3…64}` (base 2px) |
 | Radius | `--iz-radius-{none,xs,sm,md,lg,xl,2xl,3xl,full}` |
 | Typography | `--iz-font-family-sans\|mono`, `--iz-font-size-{xs…7xl}`, `--iz-font-weight-{regular,medium,semibold,bold}`, `--iz-line-height-*`, `--iz-letter-spacing-*` |
 | Shadow | `--iz-shadow-{xs,sm,md,lg,xl,2xl,inner}` |
 | Z-index | `--iz-z-{base,raised,dropdown,sticky,overlay,popover,modal,toast,tooltip}` |
-| Semantic — brand | `--iz-brand-primary`, `-hover`, `-active`, `-subtle`, `-border` |
+| Semantic — brand | `--iz-brand-primary{,-hover,-active,-subtle,-border}` (navy) · `--iz-brand-secondary{,-hover,-active,-subtle,-border}` (green) |
 | Semantic — text | `--iz-text-{primary,secondary,tertiary,disabled,inverse,on-brand,link,link-hover,placeholder}` |
 | Semantic — bg | `--iz-bg-{primary,secondary,tertiary,disabled,overlay,overlay-loading,brand,brand-subtle}` |
 | Semantic — border | `--iz-border-{primary,secondary,strong,brand,error}` |
@@ -559,3 +562,19 @@ jobs:
 | `background: var(--iz-bg-secondary);` | `background: #f9fafb;` |
 | Override `--iz-brand-primary` token to re-brand | Override `.iz-btn--primary { background: … }` |
 | Need something new? Request it in `@deepak17112000/ui` | Hand-roll a custom button/table/modal in the app |
+
+---
+
+---
+
+## Design tokens — shipped, not pasted (v3.1.0+)
+
+The full `--iz-*` token set (light + dark) and the Inter font ship inside the package and load via the
+single `angular.json` line in §2 (`…/@deepak17112000/ui/styles/styles.css`). **There is no token block
+to copy any more.** Token *names* are listed in §5; the values live in the shipped
+`styles/tokens.css`. To inspect them, open `node_modules/@deepak17112000/ui/styles/tokens.css` after
+install, or the library repo's `projects/infozech/ui/src/styles/tokens.css`.
+
+> **Prefer the lean split setup?** The repo's `consumer-template/` folder ships a small `CLAUDE.md`
+> plus `.claude/rules/iz-components.md` / `iz-styling.md` — drop those into a project instead of this
+> single large file (this file remains the full human reference).
