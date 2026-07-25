@@ -5,6 +5,7 @@ Copy the contents of this folder into the **root** of your consuming Angular 19 
 ```
 your-app/
 ├── CLAUDE.md                       ← the contract + one-time setup (small, always loaded)
+├── SECURITY-AUDIT.md               ← how to read `npm audit` on Angular 19 (dev-only noise, safe fixes)
 └── .claude/
     └── rules/
         ├── iz-components.md        ← component catalog / allowlist

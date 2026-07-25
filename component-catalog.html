@@ -1,0 +1,282 @@
+<title>Infozech Design System — Verified Component List (from git package)</title>
+<style>
+  :root{
+    --bg:#f5f7fb; --surface:#ffffff; --ink:#101828; --ink-2:#344054; --muted:#667085;
+    --border:#e4e8ef; --border-strong:#d3d9e4; --accent:#204385; --accent-soft:#eaf0f8;
+    --green:#0b974c; --amber:#b54708; --amber-bg:#fffaeb; --amber-bd:#f2e2c0;
+    --mono:ui-monospace,"JetBrains Mono","SF Mono",Menlo,Consolas,monospace;
+    --sans:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    --shadow:0 1px 2px rgba(16,24,40,.06),0 1px 3px rgba(16,24,40,.04);
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);line-height:1.5;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:980px;margin:0 auto;padding:0 24px}
+  code,.mono{font-family:var(--mono)}
+
+  header.hero{padding:48px 0 24px;border-bottom:1px solid var(--border)}
+  .eyebrow{font-size:12px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--accent)}
+  h1{margin:10px 0 8px;font-size:clamp(26px,4vw,38px);font-weight:800;letter-spacing:-.02em;text-wrap:balance}
+  .sub{color:var(--muted);font-size:15.5px;max-width:66ch}
+  .pkg{background:var(--accent-soft);border:1px solid var(--border);border-radius:6px;padding:1px 7px;font-size:13px;color:var(--ink-2)}
+  .stats{display:flex;gap:28px;margin-top:22px;flex-wrap:wrap}
+  .stat .n{font-size:34px;font-weight:800;color:var(--green);line-height:1;font-variant-numeric:tabular-nums}
+  .stat .l{font-size:12.5px;color:var(--muted);margin-top:3px}
+
+  .prov{margin-top:20px;background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:14px 16px;box-shadow:var(--shadow)}
+  .prov h3{margin:0 0 8px;font-size:12px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);font-weight:700}
+  .prov dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:4px 14px;font-size:13px}
+  .prov dt{color:var(--muted)} .prov dd{margin:0;color:var(--ink-2);word-break:break-all}
+  .prov .cmd{grid-column:1/-1;margin-top:6px;background:#0d1526;color:#c9d6ef;border-radius:6px;padding:8px 11px;font-size:12px;overflow-x:auto;white-space:pre}
+
+  .correction{margin-top:14px;background:var(--amber-bg);border:1px solid var(--amber-bd);border-radius:10px;padding:12px 16px;font-size:13px;color:#7a4a12}
+  .correction b{color:var(--amber)}
+
+  .toolbar{position:sticky;top:0;z-index:20;background:rgba(245,247,251,.92);backdrop-filter:saturate(1.4) blur(8px);
+    border-bottom:1px solid var(--border);padding:12px 0}
+  .toolbar .row{display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+  .search{flex:1 1 240px;display:flex;align-items:center;gap:8px;background:var(--surface);border:1px solid var(--border-strong);
+    border-radius:9px;padding:8px 12px;box-shadow:var(--shadow)}
+  .search:focus-within{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
+  .search svg{color:var(--muted);flex:0 0 auto}
+  .search input{border:0;outline:0;background:transparent;font:15px var(--sans);width:100%;color:var(--ink)}
+  .showing{color:var(--muted);font-size:13px;font-variant-numeric:tabular-nums;white-space:nowrap}
+  .chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+  .chip{font-size:12.5px;color:var(--ink-2);text-decoration:none;background:var(--surface);border:1px solid var(--border);
+    border-radius:999px;padding:5px 11px;white-space:nowrap}
+  .chip:hover{border-color:var(--accent);color:var(--accent);background:var(--accent-soft)}
+  .chip b{color:var(--muted);font-weight:600;margin-left:3px}
+
+  main{padding:6px 0 44px}
+  section.grp{padding-top:30px;scroll-margin-top:118px}
+  .grp-head{display:flex;align-items:center;gap:10px;margin:0 0 10px}
+  .grp-head h2{margin:0;font-size:17px;font-weight:700}
+  .count{font-size:12px;font-weight:600;color:var(--accent);background:var(--accent-soft);border:1px solid var(--border);
+    border-radius:999px;padding:1px 9px;font-variant-numeric:tabular-nums}
+
+  table.tbl{width:100%;border-collapse:collapse;background:var(--surface);border:1px solid var(--border);border-radius:10px;overflow:hidden;box-shadow:var(--shadow)}
+  table.tbl th{text-align:left;font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);
+    background:#fbfcfe;padding:8px 14px;border-bottom:1px solid var(--border)}
+  table.tbl td{padding:9px 14px;border-bottom:1px solid #f0f2f6;font-size:13.5px;vertical-align:top}
+  table.tbl tr:last-child td{border-bottom:0}
+  table.tbl tr.hide{display:none}
+  .cls{color:var(--ink);font-weight:600}
+  .sel{color:var(--accent);background:var(--accent-soft);border:1px solid var(--border);border-radius:5px;padding:1px 6px;font-size:12.5px}
+  .note{color:var(--muted);font-size:12px}
+  .empty{display:none;color:var(--muted);padding:36px 0;text-align:center}
+
+  footer{border-top:1px solid var(--border);padding:24px 0 56px;color:var(--muted);font-size:12.5px}
+  footer a{color:var(--accent);text-decoration:none} footer a:hover{text-decoration:underline}
+</style>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="eyebrow">Infozech Design System</div>
+    <h1>Verified Component List</h1>
+    <p class="sub">Pulled directly from the <b>published git package</b> — not local source files, not
+      re-typed by hand. Every row below is extracted from the Angular compiler's own output
+      (<code>ɵcmp</code> declarations) inside the actual downloaded <span class="pkg">@deepak17112000/ui@3.1.0</span> tarball.</p>
+    <div class="stats">
+      <div class="stat"><div class="n" id="total">95</div><div class="l">Components (verified)</div></div>
+      <div class="stat"><div class="n" style="color:var(--accent)">9</div><div class="l">Groups</div></div>
+      <div class="stat"><div class="n" style="font-size:20px;color:var(--ink)">v3.1.0</div><div class="l">Angular 19</div></div>
+    </div>
+
+    <div class="prov">
+      <h3>Provenance — how this list was produced</h3>
+      <dl>
+        <dt>Registry</dt><dd>npm.pkg.github.com</dd>
+        <dt>Package</dt><dd>@deepak17112000/ui@3.1.0</dd>
+        <dt>Tarball shasum</dt><dd class="mono">7c7e2738827c257db75d0049542587b1f16c6d25</dd>
+        <dt>Files in tarball</dt><dd>108 (via <code>npm pack</code>)</dd>
+        <dt>Extraction</dt><dd>grep every shipped <code>.d.ts</code> for the compiler-emitted
+          <code>ɵɵComponentDeclaration&lt;Class, "selector"&gt;</code> — the selector string is the
+          TypeScript compiler's own output, not retyped.</dd>
+        <div class="cmd">npm pack @deepak17112000/ui@3.1.0 --registry=https://npm.pkg.github.com
+grep -rhoE 'ComponentDeclaration&lt;[A-Za-z0-9_]+,\s*"[^"]*"' package/lib</div>
+      </dl>
+    </div>
+
+    <div class="correction">
+      <b>Correction vs. the earlier version of this page:</b> that version listed 94 components, read
+      from the local <code>public-api.ts</code> file list (one entry per file). This git-verified pass
+      found <b>95</b> — <code>lib/carousel/iz-carousel.component.ts</code> also exports a second,
+      sub-component <code>IzCarouselSlideComponent</code> (selector <code>iz-carousel-slide</code>),
+      re-exported transitively through <code>public-api.d.ts</code>. It's used inside
+      <code>&lt;iz-carousel&gt;</code> via content projection, not used standalone. Everything else
+      matched exactly — the tarball's own <code>public-api.d.ts</code> is byte-identical to local.
+    </div>
+  </div>
+</header>
+
+<div class="toolbar">
+  <div class="wrap">
+    <div class="row">
+      <label class="search">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
+        <input id="q" type="search" placeholder="Search 95 components — class or selector…" autocomplete="off" aria-label="Search components">
+      </label>
+      <span class="showing" id="showing"></span>
+    </div>
+    <nav class="chips" id="chips" aria-label="Jump to group"></nav>
+  </div>
+</div>
+
+<main class="wrap">
+  <div id="catalog"></div>
+  <div class="empty" id="empty">No component matches that search.</div>
+</main>
+
+<footer>
+  <div class="wrap">
+    Group labels (Buttons &amp; Actions, Forms &amp; Inputs, …) are organizational — applied by me,
+    matching the library's own folder/module grouping — everything else (class name, selector) is
+    extracted verbatim from the downloaded tarball. Re-verify yourself with the commands above.
+    Repo: <a href="https://github.com/deepak17112000/Infozech-UI-library" target="_blank" rel="noopener">Infozech-UI-library</a>.
+  </div>
+</footer>
+
+<script>
+/* DATA: [group, [[ClassName, selector(s), note], ...]] — class + selector extracted verbatim from
+   the tarball's compiled .d.ts (ɵɵComponentDeclaration). Group = organizational label only. */
+const DATA = [
+["Foundations",[["IzIconComponent","iz-icon",""]]],
+["Buttons & Actions",[
+  ["IzButtonComponent","iz-button",""],
+  ["IzButtonGroupComponent","iz-button-group, iz-split-button","two selectors on one class"],
+  ["IzLinkButtonComponent","iz-link-button",""]]],
+["Forms & Inputs",[
+  ["IzTextInputComponent","iz-text-input",""],
+  ["IzTextareaComponent","iz-textarea",""],
+  ["IzNumberInputComponent","iz-number-input",""],
+  ["IzPasswordInputComponent","iz-password-input",""],
+  ["IzSearchInputComponent","iz-search-input",""],
+  ["IzSelectComponent","iz-select",""],
+  ["IzSearchableSelectComponent","iz-searchable-select",""],
+  ["IzMultiSelectComponent","iz-multi-select",""],
+  ["IzCheckboxComponent","iz-checkbox",""],
+  ["IzRadioGroupComponent","iz-radio-group",""],
+  ["IzToggleComponent","iz-toggle",""],
+  ["IzSliderComponent","iz-slider",""],
+  ["IzDatePickerComponent","iz-date-picker",""],
+  ["IzFileUploadComponent","iz-file-upload",""],
+  ["IzOtpInputComponent","iz-otp-input",""],
+  ["IzFormLayoutComponent","iz-form-layout",""],
+  ["IzFormFieldComponent","iz-form-field",""]]],
+["Navigation",[
+  ["IzTopNavComponent","iz-top-nav",""],
+  ["IzTabsStripComponent","iz-tabs-strip",""],
+  ["IzHeaderStripComponent","iz-header-strip",""],
+  ["IzSidebarComponent","iz-sidebar",""],
+  ["IzMegaMenuComponent","iz-mega-menu",""],
+  ["IzDropdownMenuComponent","iz-dropdown-menu",""],
+  ["IzContextMenuComponent","iz-context-menu",""],
+  ["IzCommandPaletteComponent","iz-command-palette",""],
+  ["IzBreadcrumbComponent","iz-breadcrumb",""],
+  ["IzTabsComponent","iz-tabs",""],
+  ["IzTabsVerticalComponent","iz-tabs-vertical",""],
+  ["IzStepperComponent","iz-stepper",""],
+  ["IzStepperVerticalComponent","iz-stepper-vertical",""],
+  ["IzPaginationComponent","iz-pagination",""],
+  ["IzScrollbarComponent","iz-scrollbar",""]]],
+["Data Display",[
+  ["IzCardComponent","iz-card",""],
+  ["IzDataDisplayGroupComponent","iz-data-display-group",""],
+  ["IzStatCardComponent","iz-stat-card",""],
+  ["IzAvatarGroupComponent","iz-avatar-group",""],
+  ["IzBadgeComponent","iz-badge",""],
+  ["IzFiltersComponent","iz-filters",""],
+  ["IzTagComponent","iz-tag",""],
+  ["IzTooltipComponent","iz-tooltip",""],
+  ["IzAccordionComponent","iz-accordion",""],
+  ["IzTreeViewComponent","iz-tree-view",""],
+  ["IzTimelineComponent","iz-timeline",""],
+  ["IzCarouselComponent","iz-carousel",""],
+  ["IzCarouselSlideComponent","iz-carousel-slide","new find — sub-component of iz-carousel, same file"],
+  ["IzCalendarComponent","iz-calendar",""],
+  ["IzDescriptionListComponent","iz-description-list",""],
+  ["IzCodeBlockComponent","iz-code-block",""],
+  ["IzImageComponent","iz-image",""],
+  ["IzVideoPlayerComponent","iz-video-player",""]]],
+["Tables & Grids",[
+  ["IzTableCellComponent","iz-table-cell",""],
+  ["IzTableComponent","iz-table",""],
+  ["IzExpandableTableComponent","iz-expandable-table",""],
+  ["IzEditableTableComponent","iz-editable-table",""],
+  ["IzFrozenTableComponent","iz-frozen-table",""],
+  ["IzPaginatedTableComponent","iz-paginated-table",""],
+  ["IzVirtualTableComponent","iz-virtual-table",""],
+  ["IzResizableTableComponent","iz-resizable-table",""],
+  ["IzGroupedTableComponent","iz-grouped-table",""],
+  ["IzSummaryTableComponent","iz-summary-table",""]]],
+["Feedback & Overlays",[
+  ["IzAlertComponent","iz-alert",""],
+  ["IzToastComponent","iz-toast",""],
+  ["IzModalComponent","iz-modal",""],
+  ["IzConfirmDialogComponent","iz-confirm-dialog",""],
+  ["IzNotificationCenterComponent","iz-notification-center",""],
+  ["IzPopconfirmComponent","iz-popconfirm",""],
+  ["IzStatusBannerComponent","iz-status-banner",""],
+  ["IzTourComponent","iz-tour",""]]],
+["Loaders & Progress",[
+  ["IzSpinnerComponent","iz-spinner",""],
+  ["IzProgressBarComponent","iz-progress-bar",""],
+  ["IzStepProgressComponent","iz-step-progress",""],
+  ["IzDrawerComponent","iz-drawer",""],
+  ["IzDrawerHeaderComponent","iz-drawer-header",""],
+  ["IzDrawerFooterComponent","iz-drawer-footer",""],
+  ["IzUploadProgressComponent","iz-upload-progress",""],
+  ["IzSkeletonTextComponent","iz-skeleton-text",""],
+  ["IzSkeletonCardComponent","iz-skeleton-card",""],
+  ["IzSkeletonTableComponent","iz-skeleton-table",""],
+  ["IzSkeletonAvatarComponent","iz-skeleton-avatar",""],
+  ["IzLoadingOverlayComponent","iz-loading-overlay",""]]],
+["Layout & Structure",[
+  ["IzPageLayoutComponent","iz-page-layout",""],
+  ["IzContainerComponent","iz-container",""],
+  ["IzDividerComponent","iz-divider",""],
+  ["IzPanelComponent","iz-panel",""],
+  ["IzSplitterComponent","iz-splitter",""],
+  ["IzPageHeaderComponent","iz-page-header",""],
+  ["IzStickyHeaderComponent","iz-sticky-header",""],
+  ["IzDashboardLayoutComponent","iz-dashboard-layout",""],
+  ["IzCardGridComponent","iz-card-grid",""],
+  ["IzEmptyStateComponent","iz-empty-state",""],
+  ["IzErrorStateComponent","iz-error-state",""]]],
+];
+
+const slug=s=>s.toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
+const esc=s=>s.replace(/[&<>]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]));
+const total=DATA.reduce((n,[,items])=>n+items.length,0);
+document.getElementById("total").textContent=total;
+
+const catalog=document.getElementById("catalog"),chips=document.getElementById("chips");
+DATA.forEach(([group,items])=>{
+  const id="g-"+slug(group);
+  chips.insertAdjacentHTML("beforeend",`<a class="chip" href="#${id}">${esc(group)}<b>${items.length}</b></a>`);
+  const rows=items.map(([cls,sel,note])=>{
+    const hay=(cls+" "+sel+" "+note).toLowerCase();
+    return `<tr data-hay="${esc(hay)}">
+      <td class="cls mono">${esc(cls)}</td>
+      <td>${sel.split(", ").map(s=>`<span class="sel">&lt;${esc(s)}&gt;</span>`).join(" ")}</td>
+      <td class="note">${esc(note)}</td>
+    </tr>`;
+  }).join("");
+  catalog.insertAdjacentHTML("beforeend",
+    `<section class="grp" id="${id}">
+       <div class="grp-head"><h2>${esc(group)}</h2><span class="count">${items.length}</span></div>
+       <table class="tbl"><thead><tr><th>Class (compiled)</th><th>Selector (compiler-emitted)</th><th>Note</th></tr></thead>
+       <tbody>${rows}</tbody></table>
+     </section>`);
+});
+
+const q=document.getElementById("q"),showing=document.getElementById("showing"),emptyMsg=document.getElementById("empty");
+const allRows=[...document.querySelectorAll("tbody tr")],allSecs=[...document.querySelectorAll("section.grp")];
+function apply(){
+  const term=q.value.trim().toLowerCase();let shown=0;
+  allRows.forEach(r=>{const hit=!term||r.dataset.hay.includes(term);r.classList.toggle("hide",!hit);if(hit)shown++;});
+  allSecs.forEach(s=>{s.style.display=[...s.querySelectorAll("tbody tr")].some(r=>!r.classList.contains("hide"))?"":"none";});
+  showing.textContent=term?`Showing ${shown} of ${total}`:`${total} components`;
+  emptyMsg.style.display=shown===0?"block":"none";
+}
+q.addEventListener("input",apply);apply();
+</script>

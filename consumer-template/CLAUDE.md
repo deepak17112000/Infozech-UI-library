@@ -54,6 +54,11 @@ font** (bundled in the package — no CDN, no font install). Nothing else to pas
 <html data-theme="dark">   <!-- or class="iz-dark" -->
 ```
 
+**5. `npm audit` looks scary? It isn't.** Most findings are Angular **build tooling** (dev-only, not
+shipped) and **none** come from this package (it ships only `tslib`). **Never run `npm audit fix
+--force`** — it jumps to Angular 21 and breaks the 19 stack. Full playbook →
+[`SECURITY-AUDIT.md`](SECURITY-AUDIT.md).
+
 ---
 
 ## Usage (standalone imports)
