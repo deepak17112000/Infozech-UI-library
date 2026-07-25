@@ -164,4 +164,72 @@ describe('IzTableComponent', () => {
     const table = fixture.nativeElement.querySelector('.iz-table');
     expect(table.classList.contains('iz-table--bordered')).toBeTrue();
   });
+
+  it('should render a checkbox column and select-all when selectable is true', () => {
+    fixture.componentRef.setInput('selectable', true);
+    fixture.detectChanges();
+
+    const headerCheckbox = fixture.nativeElement.querySelector('.iz-table__th--checkbox input') as HTMLInputElement;
+    expect(headerCheckbox).toBeTruthy();
+
+    const emitted: Record<string, unknown>[][] = [];
+    component.selectionChange.subscribe((s: Record<string, unknown>[]) => emitted.push(s));
+    headerCheckbox.click();
+    fixture.detectChanges();
+
+    expect(emitted[emitted.length - 1].length).toBe(ROWS.length);
+    const rowCheckboxes = fixture.nativeElement.querySelectorAll('.iz-table__td--checkbox input');
+    expect(rowCheckboxes.length).toBe(ROWS.length);
+    expect((rowCheckboxes[0] as HTMLInputElement).checked).toBeTrue();
+  });
+
+  it('should render eye/kebab action buttons and emit rowAction, without triggering rowClick', () => {
+    fixture.componentRef.setInput('columns', [
+      { key: 'name', label: 'Name' },
+      { key: 'actions', label: 'Actions', cellType: 'actions' as const },
+    ]);
+    fixture.componentRef.setInput('rows', [{ name: 'Alice' }]);
+    fixture.detectChanges();
+
+    const rowActions: { row: Record<string, unknown>; action: string }[] = [];
+    component.rowAction.subscribe((a) => rowActions.push(a));
+    let rowClicked = false;
+    component.rowClick.subscribe(() => (rowClicked = true));
+
+    const buttons = fixture.nativeElement.querySelectorAll('.iz-table__action-btn') as NodeListOf<HTMLButtonElement>;
+    expect(buttons.length).toBe(2);
+    buttons[0].click();
+
+    expect(rowActions.length).toBe(1);
+    expect(rowActions[0].action).toBe('view');
+    expect(rowActions[0].row['name']).toBe('Alice');
+    expect(rowClicked).toBeFalse();
+  });
+
+  it('should mark a frozen:"right" column sticky in both header and body', () => {
+    fixture.componentRef.setInput('columns', [
+      { key: 'name', label: 'Name' },
+      { key: 'actions', label: 'Actions', cellType: 'actions' as const, frozen: 'right' as const },
+    ]);
+    fixture.componentRef.setInput('rows', [{ name: 'Alice' }]);
+    fixture.detectChanges();
+
+    const frozenTh = fixture.nativeElement.querySelectorAll('.iz-table__th')[1] as HTMLElement;
+    expect(frozenTh.classList.contains('iz-table__cell--frozen-right')).toBeTrue();
+    const frozenTd = fixture.nativeElement.querySelectorAll('.iz-table__td')[1] as HTMLElement;
+    expect(frozenTd.classList.contains('iz-table__cell--frozen-right')).toBeTrue();
+  });
+
+  it('should render a status cell as an iz-badge when cellType is status', () => {
+    fixture.componentRef.setInput('columns', [
+      { key: 'name', label: 'Name' },
+      { key: 'status', label: 'Status', cellType: 'status', badgeVariant: 'success' as const },
+    ]);
+    fixture.componentRef.setInput('rows', [{ name: 'Alice', status: 'Paid' }]);
+    fixture.detectChanges();
+
+    const badge = fixture.nativeElement.querySelector('iz-badge');
+    expect(badge).toBeTruthy();
+    expect(badge.textContent.trim()).toBe('Paid');
+  });
 });

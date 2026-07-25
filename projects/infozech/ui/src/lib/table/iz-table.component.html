@@ -19,11 +19,17 @@
 
     <thead class="iz-table__head">
       <tr>
+        @if (selectable()) {
+          <th class="iz-table__th iz-table__th--checkbox" scope="col">
+            <input type="checkbox" [checked]="allSelected" (change)="toggleAll()" aria-label="Select all rows" />
+          </th>
+        }
         @for (col of columns(); track col.key) {
           <th
             class="iz-table__th"
             scope="col"
             [class.iz-table__th--sortable]="col.sortable"
+            [class.iz-table__cell--frozen-right]="col.frozen === 'right'"
             [style.width]="col.width"
             [style.textAlign]="col.align || 'left'"
             [attr.aria-sort]="sortable(col)"
@@ -44,12 +50,38 @@
       @for (row of rows(); track $index) {
         <tr
           class="iz-table__row"
+          [class.iz-table__row--selected]="isRowSelected(row)"
           (click)="rowClick.emit(row)"
           role="row"
         >
+          @if (selectable()) {
+            <td class="iz-table__td iz-table__td--checkbox" (click)="$event.stopPropagation()">
+              <input type="checkbox" [checked]="isRowSelected(row)" (change)="toggleRow(row)" aria-label="Select row" />
+            </td>
+          }
           @for (col of columns(); track col.key) {
-            <td class="iz-table__td" [style.textAlign]="col.align || 'left'">
-              {{ row[col.key] }}
+            <td
+              class="iz-table__td"
+              [class.iz-table__cell--frozen-right]="col.frozen === 'right'"
+              [style.textAlign]="col.align || 'left'"
+            >
+              @if (col.cellType === 'actions') {
+                <span class="iz-table__actions" (click)="$event.stopPropagation()">
+                  <button type="button" class="iz-table__action-btn" aria-label="View" (click)="rowAction.emit({ row, action: 'view' })">
+                    <iz-icon name="eye" [size]="16" />
+                  </button>
+                  <button type="button" class="iz-table__action-btn" aria-label="More actions" (click)="rowAction.emit({ row, action: 'more' })">
+                    <iz-icon name="ellipsis-v" [size]="16" />
+                  </button>
+                </span>
+              } @else {
+                <iz-table-cell
+                  [type]="col.cellType || 'text'"
+                  [value]="cellValue(row, col.key)"
+                  [align]="col.align || 'left'"
+                  [badgeVariant]="resolveBadgeVariant(col, row)"
+                />
+              }
             </td>
           }
         </tr>
@@ -57,7 +89,7 @@
 
       @if (rows().length === 0 && !loading()) {
         <tr>
-          <td class="iz-table__empty" [attr.colspan]="columns().length">No data</td>
+          <td class="iz-table__empty" [attr.colspan]="columns().length + (selectable() ? 1 : 0)">No data</td>
         </tr>
       }
     </tbody>

@@ -68,6 +68,63 @@
   line-height: var(--iz-line-height-tight);
 }
 
+/* Actions column — built-in eye (view) + kebab (more) buttons */
+.iz-table__actions {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--iz-spacing-2);
+}
+.iz-table__action-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border: none;
+  background: transparent;
+  border-radius: var(--iz-radius-sm);
+  color: var(--iz-text-tertiary);
+  cursor: pointer;
+  transition: background-color var(--iz-transition-fast), color var(--iz-transition-fast);
+}
+.iz-table__action-btn:hover {
+  background: var(--iz-bg-secondary);
+  color: var(--iz-text-primary);
+}
+.iz-table__action-btn:focus-visible {
+  outline: var(--iz-focus-ring-width) solid var(--iz-focus-ring-color);
+  outline-offset: -2px;
+}
+
+/* Frozen-right column (e.g. Actions) — stays pinned while the rest scroll horizontally */
+.iz-table__cell--frozen-right {
+  position: sticky;
+  right: 0;
+  z-index: var(--iz-z-raised);
+  background: var(--iz-bg-primary);
+  box-shadow: -6px 0 8px -6px rgba(16, 24, 40, 0.12);
+}
+.iz-table__head .iz-table__cell--frozen-right {
+  background: var(--iz-bg-secondary);
+}
+.iz-table--striped .iz-table__body .iz-table__row:nth-child(even) .iz-table__cell--frozen-right {
+  background: var(--iz-bg-secondary);
+}
+.iz-table__row--selected .iz-table__cell--frozen-right {
+  background: var(--iz-bg-brand-subtle);
+}
+
+/* Checkbox column */
+.iz-table__th--checkbox,
+.iz-table__td--checkbox {
+  width: 1%;
+  padding-right: 0;
+}
+.iz-table__row--selected {
+  background: var(--iz-bg-brand-subtle);
+}
+
 /* Variants */
 .iz-table--striped .iz-table__body .iz-table__row:nth-child(even) {
   background: var(--iz-bg-secondary);

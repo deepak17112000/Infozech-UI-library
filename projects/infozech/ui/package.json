@@ -1,8 +1,13 @@
 {
   "name": "@deepak17112000/ui",
-  "version": "3.1.0",
+  "version": "3.2.0",
   "description": "Infozech Design System — Angular 19 component library",
-  "keywords": ["angular", "design-system", "infozech", "ui"],
+  "keywords": [
+    "angular",
+    "design-system",
+    "infozech",
+    "ui"
+  ],
   "author": "Infozech",
   "license": "UNLICENSED",
   "publishConfig": {
@@ -13,13 +18,15 @@
     "url": "https://github.com/deepak17112000/Infozech-UI-library.git"
   },
   "peerDependencies": {
-    "@angular/cdk":    "^19.0.0",
+    "@angular/cdk": "^19.0.0",
     "@angular/common": "^19.0.0",
-    "@angular/core":   "^19.0.0",
-    "@angular/forms":  "^19.0.0"
+    "@angular/core": "^19.0.0",
+    "@angular/forms": "^19.0.0"
   },
   "peerDependenciesMeta": {
-    "@angular/cdk": { "optional": false }
+    "@angular/cdk": {
+      "optional": false
+    }
   },
   "dependencies": {
     "tslib": "^2.3.0"
@@ -29,7 +36,9 @@
   ],
   "ng-update": {
     "migrations": "./schematics/migrations/migration-collection.json",
-    "packageGroup": ["@deepak17112000/ui"]
+    "packageGroup": [
+      "@deepak17112000/ui"
+    ]
   },
   "exports": {
     "./styles": "./styles/styles.css",

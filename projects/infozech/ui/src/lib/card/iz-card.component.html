@@ -5,17 +5,15 @@
   [attr.tabindex]="clickable() ? 0 : null"
   [attr.role]="clickable() ? 'button' : null"
 >
-  @if (title()) {
-    <div class="iz-card__header">
-      <ng-content select="[izCardHeader]"></ng-content>
-      <h3 class="iz-card__title">{{ title() }}</h3>
-      @if (subtitle()) {
-        <p class="iz-card__subtitle">{{ subtitle() }}</p>
-      }
-    </div>
-  } @else {
+  <div class="iz-card__header">
     <ng-content select="[izCardHeader]"></ng-content>
-  }
+    @if (title()) {
+      <h3 class="iz-card__title">{{ title() }}</h3>
+    }
+    @if (subtitle()) {
+      <p class="iz-card__subtitle">{{ subtitle() }}</p>
+    }
+  </div>
 
   <div class="iz-card__body">
     <ng-content></ng-content>

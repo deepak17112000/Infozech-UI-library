@@ -23,11 +23,12 @@ import { IzTagComponent } from '../tag/iz-tag.component';
  * <iz-table-cell type="severity" value="Critical" badgeVariant="error" />
  * <iz-table-cell type="tag" value="Network" />
  * <iz-table-cell type="avatar" value="Olivia Rhyne" />
+ * <iz-table-cell type="status-icon" value="Done" badgeVariant="success" />
  * <iz-table-cell type="text" value="Name" [sortable]="true" (sort)="onSort()" />
  */
 
 export type IzTableCellType  =
-  'text' | 'number' | 'date' | 'badge' | 'actions' | 'checkbox' | 'status' | 'severity' | 'tag' | 'avatar';
+  'text' | 'number' | 'date' | 'badge' | 'actions' | 'checkbox' | 'status' | 'severity' | 'tag' | 'avatar' | 'status-icon';
 export type IzTableCellAlign = 'left' | 'center' | 'right';
 
 @Component({
@@ -49,6 +50,25 @@ export type IzTableCellAlign = 'left' | 'center' | 'right';
         <span class="iz-table-cell__badge">{{ displayValue }}</span>
       } @else if (type() === 'status' || type() === 'severity') {
         <iz-badge [variant]="badgeVariant()" appearance="light" size="sm">{{ displayValue }}</iz-badge>
+      } @else if (type() === 'status-icon') {
+        <span
+          [class]="'iz-table-cell__status-dot iz-table-cell__status-dot--' + badgeVariant()"
+          role="img"
+          [attr.aria-label]="displayValue"
+        >
+          @if (badgeVariant() === 'success') {
+            <svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true">
+              <circle cx="10" cy="10" r="10" fill="currentColor" />
+              <path d="M5.8 10.3 8.6 13l5.6-5.8" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          } @else {
+            <svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true">
+              <circle cx="10" cy="10" r="10" fill="currentColor" />
+              <path d="M10 5v5.5" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" />
+              <circle cx="10" cy="14.2" r="1.05" fill="#fff" />
+            </svg>
+          }
+        </span>
       } @else if (type() === 'tag') {
         <iz-tag size="sm">{{ displayValue }}</iz-tag>
       } @else if (type() === 'avatar') {

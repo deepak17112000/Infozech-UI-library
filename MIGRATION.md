@@ -14,6 +14,27 @@ The `ng-update` schematic will automatically:
 
 ---
 
+## v3.1.0 → v3.2.0 (Table & Card Figma-fidelity — still Angular 19)
+
+Minor, backward-compatible release — `ng update` / `npm i @deepak17112000/ui@^3` picks it up. All new
+`iz-table` / `iz-paginated-table` inputs are **optional**; existing table usage renders unchanged.
+
+**One visual change to check:** `iz-sidebar` now matches Figma — an **icon-beside-label list at 240px**
+(was an 80px icon-over-label rail). Public inputs are unchanged; only the `width` default moved
+`80px → 240px`.
+- If your layout depended on the 80px rail, set it back explicitly: `<iz-sidebar [width]="'80px'" …>`
+  (note: the item layout is still the new beside-label list; the narrow rail styling is not restored by
+  width alone — restyle if you need the old rail).
+
+**New (opt-in) table capabilities** — no action needed unless you want them: `selectable` (checkbox
+column), per-column `cellType` (status/severity/status-icon/tag/avatar/actions), `badgeVariant`,
+`frozen:'right'`, and `iz-paginated-table` now includes the full Figma pagination footer.
+
+**Fix:** `iz-card`'s `[izCardHeader]` slot now renders even when the card has no `title` (previously it
+was dropped). If you worked around this by always setting a `title`, you can remove that workaround.
+
+---
+
 ## Within v1.x — signals migration (no consumer action)
 
 As of `1.0.0`, all components use the Angular 19 signal API (`input()` / `output()` /

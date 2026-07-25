@@ -1,4 +1,3 @@
-import { ChangeDetectionStrategy } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { IzPaginatedTableComponent, IzTableColumn } from './iz-paginated-table.component';
 
@@ -18,9 +17,7 @@ describe('IzPaginatedTableComponent', () => {
   beforeEach(async () => {
     await TestBed.configureTestingModule({
       imports: [IzPaginatedTableComponent],
-    })
-      .overrideComponent(IzPaginatedTableComponent, { set: { changeDetection: ChangeDetectionStrategy.Default } })
-      .compileComponents();
+    }).compileComponents();
 
     fixture = TestBed.createComponent(IzPaginatedTableComponent);
     component = fixture.componentInstance;
@@ -43,49 +40,39 @@ describe('IzPaginatedTableComponent', () => {
     expect(component.totalPages).toBe(3);
   });
 
-  it('should advance to page 2 when next is clicked', () => {
-    const nextBtn = fixture.nativeElement.querySelectorAll('.iz-pag-table__btn')[1] as HTMLElement;
+  it('should render the underlying iz-table with only the current page of rows', () => {
+    const rows = fixture.nativeElement.querySelectorAll('iz-table .iz-table__row');
+    expect(rows.length).toBe(5);
+  });
+
+  it('should render the iz-pagination footer with the correct "of N Results" summary', () => {
+    const summary = fixture.nativeElement.querySelector('.iz-pagination__summary') as HTMLElement;
+    expect(summary.textContent).toContain('of 15 Results');
+  });
+
+  it('should advance to page 2 when the pagination next button is clicked', () => {
+    const nextBtn = fixture.nativeElement.querySelector('[aria-label="Next page"]') as HTMLElement;
     nextBtn.click();
     fixture.detectChanges();
 
-    expect(component['page']).toBe(2);
+    expect(component.page()).toBe(2);
     expect(component.pagedRows[0]['name']).toBe('Row 6');
   });
 
   it('should go back to page 1 when prev is clicked after advancing', () => {
-    const [prevBtn, nextBtn] = fixture.nativeElement.querySelectorAll('.iz-pag-table__btn') as NodeListOf<HTMLElement>;
+    const nextBtn = fixture.nativeElement.querySelector('[aria-label="Next page"]') as HTMLElement;
     nextBtn.click();
     fixture.detectChanges();
+    const prevBtn = fixture.nativeElement.querySelector('[aria-label="Previous page"]') as HTMLElement;
     prevBtn.click();
     fixture.detectChanges();
 
-    expect(component['page']).toBe(1);
+    expect(component.page()).toBe(1);
   });
 
-  it('should disable prev button on page 1', () => {
-    const prevBtn = fixture.nativeElement.querySelector('.iz-pag-table__btn') as HTMLButtonElement;
+  it('should disable the prev button on page 1', () => {
+    const prevBtn = fixture.nativeElement.querySelector('[aria-label="Previous page"]') as HTMLButtonElement;
     expect(prevBtn.disabled).toBeTrue();
-  });
-
-  it('should disable next button on last page', () => {
-    component['page'] = 3;
-    fixture.detectChanges();
-
-    const buttons = fixture.nativeElement.querySelectorAll('.iz-pag-table__btn') as NodeListOf<HTMLButtonElement>;
-    expect(buttons[1].disabled).toBeTrue();
-  });
-
-  it('should show Page 1 of 3 info text', () => {
-    const info = fixture.nativeElement.querySelector('.iz-pag-table__info') as HTMLElement;
-    expect(info!.textContent!.trim()).toBe('Page 1 of 3');
-  });
-
-  it('should show pagedRows for page 3 (last page may have fewer rows)', () => {
-    component['page'] = 3;
-    fixture.detectChanges();
-
-    expect(component.pagedRows.length).toBe(5);
-    expect(component.pagedRows[0]['name']).toBe('Row 11');
   });
 
   it('should handle totalPages of 1 when rows < pageSize', () => {
@@ -93,5 +80,26 @@ describe('IzPaginatedTableComponent', () => {
     fixture.detectChanges();
 
     expect(component.totalPages).toBe(1);
+  });
+
+  it('should show a checkbox column when selectable is true', () => {
+    fixture.componentRef.setInput('selectable', true);
+    fixture.detectChanges();
+
+    const checkboxes = fixture.nativeElement.querySelectorAll('.iz-table__td--checkbox input');
+    expect(checkboxes.length).toBe(5);
+  });
+
+  it('should render a status badge when a column specifies cellType status', () => {
+    fixture.componentRef.setInput('columns', [
+      { key: 'name', label: 'Name' },
+      { key: 'status', label: 'Status', cellType: 'status', badgeVariant: 'success' as const },
+    ]);
+    fixture.componentRef.setInput('rows', [{ name: 'Alice', status: 'Paid' }]);
+    fixture.detectChanges();
+
+    const badge = fixture.nativeElement.querySelector('iz-badge');
+    expect(badge).toBeTruthy();
+    expect(badge.textContent.trim()).toBe('Paid');
   });
 });

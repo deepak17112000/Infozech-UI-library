@@ -43,20 +43,21 @@
   border-color:     var(--iz-color-grey-300);
 }
 
-/* Padding */
-.iz-card--pad-sm .iz-card__header,
+/* Padding — the header collapses (no padding) when it has no content (no title, no izCardHeader
+   slot), mirroring the footer's :not(:empty) treatment, so headerless cards have no phantom gap. */
+.iz-card--pad-sm .iz-card__header:not(:empty),
 .iz-card--pad-sm .iz-card__body,
 .iz-card--pad-sm .iz-card__footer {
   padding: var(--iz-spacing-4);
 }
 
-.iz-card--pad-md .iz-card__header,
+.iz-card--pad-md .iz-card__header:not(:empty),
 .iz-card--pad-md .iz-card__body,
 .iz-card--pad-md .iz-card__footer {
   padding: var(--iz-spacing-6);
 }
 
-.iz-card--pad-lg .iz-card__header,
+.iz-card--pad-lg .iz-card__header:not(:empty),
 .iz-card--pad-lg .iz-card__body,
 .iz-card--pad-lg .iz-card__footer {
   padding: var(--iz-spacing-8);
@@ -78,7 +79,7 @@
 }
 
 /* Header */
-.iz-card__header {
+.iz-card__header:not(:empty) {
   padding-bottom: 0;
 }
 

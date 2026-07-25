@@ -120,6 +120,35 @@ describe('IzTableCellComponent', () => {
     expect(host.classList.contains('iz-table-cell--badge')).toBeTrue();
   });
 
+  it('should render a filled colored circle (no text) for status-icon type', () => {
+    fixture.componentRef.setInput('type', 'status-icon');
+    fixture.componentRef.setInput('value', 'Done');
+    fixture.componentRef.setInput('badgeVariant', 'success');
+    fixture.detectChanges();
+
+    const dot = fixture.nativeElement.querySelector('.iz-table-cell__status-dot');
+    expect(dot).toBeTruthy();
+    expect(dot.classList.contains('iz-table-cell__status-dot--success')).toBeTrue();
+    expect(dot.getAttribute('aria-label')).toBe('Done');
+    // filled circle rendered as an inline SVG with a white check path
+    expect(dot.querySelector('svg circle[fill="currentColor"]')).toBeTruthy();
+    expect(dot.querySelector('svg path[stroke="#fff"]')).toBeTruthy();
+    expect(fixture.nativeElement.querySelector('.iz-table-cell__text')).toBeNull();
+  });
+
+  it('should render an exclamation mark for a non-success status-icon (e.g. error)', () => {
+    fixture.componentRef.setInput('type', 'status-icon');
+    fixture.componentRef.setInput('value', 'Failed');
+    fixture.componentRef.setInput('badgeVariant', 'error');
+    fixture.detectChanges();
+
+    const dot = fixture.nativeElement.querySelector('.iz-table-cell__status-dot');
+    expect(dot.classList.contains('iz-table-cell__status-dot--error')).toBeTrue();
+    // exclamation = a vertical line path + a dot circle, both white
+    const whiteEls = dot.querySelectorAll('svg [fill="#fff"], svg [stroke="#fff"]');
+    expect(whiteEls.length).toBeGreaterThanOrEqual(2);
+  });
+
   it('should return empty string for null value', () => {
     fixture.componentRef.setInput('value', '' as unknown as string);
     fixture.detectChanges();

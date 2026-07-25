@@ -16,11 +16,12 @@ export interface IzSidebarItem {
 }
 
 /**
- * Sidebar / Left Nav — collapsible vertical navigation.
+ * Sidebar / Left Nav — vertical navigation list.
  *
- * Figma: node 9009:16887. Provide `items` for the built-in nav (icon + label rows,
- * brand active state, collapsed → icon-only), or project custom content. White
- * surface, right border. Use `[sidebarLogo]` / `[sidebarFooter]` slots for branding.
+ * Figma: node 9009:16887. Provide `items` for the built-in nav — each row is an icon
+ * BESIDE its label (not stacked), with the active item getting a full rounded brand-tinted
+ * highlight. White surface, right border. Use `[sidebarLogo]` / `[sidebarFooter]` slots for
+ * branding.
  *
  * @example
  * <iz-sidebar [items]="nav" [(activeId)]="active" [(collapsed)]="collapsed"
@@ -43,8 +44,8 @@ export class IzSidebarComponent {
   readonly activeId = model<string>('');
   /** Reserved for a future collapsed variant (not rendered yet). */
   readonly collapsed = model<boolean>(false);
-  /** Reserved width input (the rail is currently a fixed 80px). */
-  readonly width = input<string>('80px');
+  /** Panel width — Figma's list-style nav needs room for icon + label side by side. */
+  readonly width = input<string>('240px');
   /** Reserved collapsed width (unused until the collapsed variant returns). */
   readonly collapsedWidth = input<string>('64px');
 

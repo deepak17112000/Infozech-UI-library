@@ -1,4 +1,4 @@
-<aside class="iz-sidebar" aria-label="Sidebar navigation">
+<aside class="iz-sidebar" [style.width]="width()" aria-label="Sidebar navigation">
   <div class="iz-sidebar__logo">
     <ng-content select="[sidebarLogo]"></ng-content>
   </div>
@@ -13,7 +13,7 @@
         (click)="select(item)"
       >
         <span class="iz-sidebar__item-icon">
-          <iz-icon [name]="item.icon" [size]="22" />
+          <iz-icon [name]="item.icon" [size]="20" />
           @if (item.badge !== undefined) {
             <span class="iz-sidebar__item-badge">{{ item.badge }}</span>
           }

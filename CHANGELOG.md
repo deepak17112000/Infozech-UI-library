@@ -4,6 +4,49 @@ All notable changes to `@deepak17112000/ui` are documented here.
 The format follows [Keep a Changelog](https://keepachangelog.com/), and the project
 adheres to [Semantic Versioning](https://semver.org/).
 
+> **Angular compatibility (by design):** this library targets **Angular 19** — `peerDependencies` pin
+> `@angular/{cdk,common,core,forms} ^19.0.0`, and every published `1.x`–`3.x` release supports Angular
+> 19 so the whole Infozech stack stays on one Angular major, **in sync**. Widening support to Angular
+> 20/21 is a deliberate future task (done once the stack moves majors together), **not** per-project.
+> `npm audit` on a consuming app reports mostly **dev-only build-tooling** findings that do **not** come
+> from this package (it ships only `tslib`) — see `consumer-template/SECURITY-AUDIT.md` for the safe
+> Angular-19 playbook. **Do not run `npm audit fix --force`** (it forces Angular 21).
+
+## [3.2.0] — 2026-07-25
+
+**Table & Card Figma-fidelity pass.** Reconciled the Basic Table and Card components 1:1 with their
+Figma nodes (9009:16917, 9009:16900), verified by side-by-side screenshot. Backward-compatible
+(all new inputs are optional; existing usage keeps working) — hence a minor bump, so `^3.x`
+consumers pick it up automatically.
+
+### Added
+- **`iz-table`** — richer data-table capabilities matching the Figma "Basic Table":
+  - `selectable` input → leading checkbox column with header "select all"; `selectionChange` output.
+  - per-column `cellType` (`status` / `severity` / `status-icon` / `tag` / `avatar` / `checkbox` /
+    `actions` / `text` / `number` / `date` / `badge`) reusing `iz-table-cell` — colored status pills,
+    filled status circles, avatars, tags, and a built-in eye/kebab **Actions** cluster (`rowAction`
+    output) instead of plain text.
+  - per-column `badgeVariant` (fixed variant or a `(row) => variant` function) for status cells.
+  - per-column `frozen: 'right'` → pins a column (e.g. Actions) to the right edge while the rest
+    scroll horizontally.
+- **`iz-table-cell`** — new `status-icon` cell type (a **filled** red/green/amber circle with a white
+  ✓ / ! mark, per Figma's per-cell step indicators).
+- **`iz-paginated-table`** — rebuilt to **compose** `iz-table` + `iz-pagination`, so it inherits every
+  new `iz-table` capability and gains the exact Figma pagination footer (page-size selector,
+  "of N Results", numbered pages with ellipsis). New `selectable`, `page`/`pageSize` two-way models,
+  `sortChange`/`rowClick`/`selectionChange` outputs.
+
+### Fixed
+- **`iz-card`** — the `[izCardHeader]` slot was silently dropped when a card had **no `title`** (a
+  duplicate `ng-content` in the title/no-title branches orphaned the projected content). The header
+  slot now renders in all cases; empty headers collapse (no phantom padding). Regression test added.
+
+### Changed (visual — no API change)
+- **`iz-sidebar`** — corrected to the Figma design: an **icon-beside-label** nav list (default width
+  `240px`) with a full rounded active-item highlight, replacing the previous 80px icon-over-label rail.
+  Same inputs; the `width` input default changed `80px → 240px`. Consuming apps that relied on the
+  narrow rail should set `[width]="'80px'"` (or restyle) — see MIGRATION.
+
 ## [2.0.0] — 2026-06-28
 
 **Figma-fidelity overhaul (milestone).** Re-implemented the most-used components to match

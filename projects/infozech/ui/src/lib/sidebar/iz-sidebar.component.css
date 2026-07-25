@@ -1,9 +1,10 @@
-/* iz-sidebar — Figma node 9009:16887 (stacked rail). Tokens only. */
+/* iz-sidebar — Figma node 9009:16887 (icon-beside-label nav list). Tokens only. */
 
 .iz-sidebar {
   display: flex;
   flex-direction: column;
-  width: 80px;
+  width: 240px;
+  flex-shrink: 0;
   height: 100%;
   background: var(--iz-bg-primary);
   border-right: var(--iz-border-width) solid var(--iz-border-primary);
@@ -28,35 +29,39 @@
   flex: 1;
 }
 
-/* Stacked item: icon centered, label beneath */
+/* List item: icon beside its label, left-aligned */
 .iz-sidebar__item {
   position: relative;
   display: flex;
-  flex-direction: column;
+  flex-direction: row;
   align-items: center;
-  gap: var(--iz-spacing-2);
+  gap: var(--iz-spacing-3);
   width: 100%;
-  padding: var(--iz-spacing-4) var(--iz-spacing-1);
+  padding: var(--iz-spacing-3) var(--iz-spacing-4);
   border: none;
   background: transparent;
   border-radius: var(--iz-radius-sm);
   color: var(--iz-text-secondary);
   cursor: pointer;
-  text-align: center;
+  text-align: left;
   transition: background-color var(--iz-transition-fast), color var(--iz-transition-fast);
 }
 
 .iz-sidebar__item-icon {
   position: relative;
   display: inline-flex;
+  flex: 0 0 auto;
 }
 
 .iz-sidebar__item-label {
-  font-size: var(--iz-font-size-xs);
+  font-size: var(--iz-font-size-sm);
   font-weight: var(--iz-font-weight-medium);
   line-height: var(--iz-line-height-tight);
-  width: 100%;
-  word-break: break-word;
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 .iz-sidebar__item:hover {
@@ -68,21 +73,11 @@
   outline-offset: -2px;
 }
 
-/* Active: subtle highlight + brand color + right-edge accent bar */
+/* Active: full rounded brand-tinted highlight (Figma — no separate accent bar) */
 .iz-sidebar__item--active {
   background: var(--iz-bg-brand-subtle);
   color: var(--iz-brand-primary);
   font-weight: var(--iz-font-weight-semibold);
-}
-.iz-sidebar__item--active::after {
-  content: '';
-  position: absolute;
-  top: var(--iz-spacing-2);
-  bottom: var(--iz-spacing-2);
-  right: 0;
-  width: 3px;
-  border-radius: var(--iz-radius-full);
-  background: var(--iz-brand-primary);
 }
 
 /* Badge: small corner indicator on the icon */

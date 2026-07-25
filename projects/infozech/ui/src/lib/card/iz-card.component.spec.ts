@@ -1,3 +1,4 @@
+import { Component } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { IzCardComponent } from './iz-card.component';
 
@@ -92,5 +93,20 @@ describe('IzCardComponent', () => {
     fixture.detectChanges();
     el = fixture.nativeElement.querySelector('.iz-card');
     expect(el.classList.contains('iz-card--tone-brand')).toBeTrue();
+  });
+
+  it('projects izCardHeader content even when NO title is set (regression: duplicate ng-content bug)', () => {
+    @Component({
+      standalone: true,
+      imports: [IzCardComponent],
+      template: `<iz-card><span izCardHeader class="my-head">Header slot</span>Body</iz-card>`,
+    })
+    class HostComponent {}
+
+    const host = TestBed.createComponent(HostComponent);
+    host.detectChanges();
+    const head = host.nativeElement.querySelector('.my-head');
+    expect(head).toBeTruthy();
+    expect(head.textContent.trim()).toBe('Header slot');
   });
 });

@@ -103,6 +103,20 @@
   line-height: 1;
 }
 
+/* Status-icon cell — FILLED colored circle + white mark (Figma's per-cell step/approval indicators).
+   The circle is `fill="currentColor"`, so the variant class only sets `color`. */
+.iz-table-cell__status-dot {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 0;
+}
+.iz-table-cell__status-dot--success { color: var(--iz-color-success-500); }
+.iz-table-cell__status-dot--error   { color: var(--iz-color-error-500); }
+.iz-table-cell__status-dot--warning { color: var(--iz-color-warning-500); }
+.iz-table-cell__status-dot--info,
+.iz-table-cell__status-dot--default  { color: var(--iz-color-info-500); }
+
 /* Avatar cell — Figma "Avatar with Label" (round initials + name) */
 .iz-table-cell__avatar {
   display: inline-flex;
