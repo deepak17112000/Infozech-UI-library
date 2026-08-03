@@ -12,6 +12,15 @@ adheres to [Semantic Versioning](https://semver.org/).
 > from this package (it ships only `tslib`) — see `consumer-template/SECURITY-AUDIT.md` for the safe
 > Angular-19 playbook. **Do not run `npm audit fix --force`** (it forces Angular 21).
 
+## [3.3.1] — 2026-08-03
+
+**Exact Figma nav icons.** Replaced the nine domain nav icons (`dashboard`, `requests`, `sites`,
+`landlords`, `properties`, `tickets`, `reports`, `config`, `billing`) with the **actual vectors
+exported from the Figma "Side Navigation Bar" component** (node 9009:16887, the 32×32 "Site Navigation
+Icons" instances) — the 3.3.0 versions were hand-traced approximations. Geometry is Figma's own;
+colours map to `--iz-brand-primary` (navy) + `--iz-brand-secondary` (green). No API change; icon names
+unchanged, so `^3.x` consumers pick it up automatically.
+
 ## [3.3.0] — 2026-08-03
 
 **Sidebar Figma-fidelity + domain nav icons.** Rebuilt `iz-sidebar` to match its Figma component
