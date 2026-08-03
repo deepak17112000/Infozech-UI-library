@@ -12,6 +12,31 @@ adheres to [Semantic Versioning](https://semver.org/).
 > from this package (it ships only `tslib`) — see `consumer-template/SECURITY-AUDIT.md` for the safe
 > Angular-19 playbook. **Do not run `npm audit fix --force`** (it forces Angular 21).
 
+## [3.3.0] — 2026-08-03
+
+**Sidebar Figma-fidelity + domain nav icons.** Rebuilt `iz-sidebar` to match its Figma component
+("Side Navigation Bar", node 9009:16887) — an **80px vertical rail with icon-over-label items** and a
+brand accent bar on the active item's right edge — and shipped the two-tone domain icons that nav uses.
+Verified by side-by-side screenshot vs the Figma node. Public inputs/outputs are unchanged and the new
+icon names are additive, so this is a minor bump; `^3.x` consumers pick it up automatically.
+
+> **Correction:** 3.2.0 moved the sidebar to a 240px icon-beside-label list on the belief that was the
+> Figma design. Re-pulling the actual node (9009:16887) showed the real design is the **80px stacked
+> rail** restored here.
+
+### Added
+- **`iz-icon`** — 9 two-tone domain nav icons (navy/slate primary via `currentColor`, green accent via
+  `--iz-brand-secondary`): `dashboard`, `requests`, `sites`, `landlords`, `properties`, `tickets`,
+  `reports`, `config`, `billing`. Additive to `IzIconName` (existing names unchanged).
+- **`iz-sidebar`** — the `collapsed` model is now rendered as a **56px icon-only rail**
+  (`collapsedWidth`, default `56px`), toggled via `[(collapsed)]`.
+
+### Changed (visual — no API change)
+- **`iz-sidebar`** — items now stack an **icon over a centered 10px label** in an **80px rail**, with the
+  active item drawn as a light-grey fill + a navy bar on its **right edge** (Figma). The `width` input
+  default changed `240px → 80px` (and `collapsedWidth` `64px → 56px`). Apps that relied on the 240px
+  list should set `[width]="'240px'"` (or restyle) — see MIGRATION.
+
 ## [3.2.0] — 2026-07-25
 
 **Table & Card Figma-fidelity pass.** Reconciled the Basic Table and Card components 1:1 with their

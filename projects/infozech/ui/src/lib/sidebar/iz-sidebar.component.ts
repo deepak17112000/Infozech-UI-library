@@ -1,6 +1,7 @@
 import {
   ChangeDetectionStrategy,
   Component,
+  computed,
   input,
   model,
   output,
@@ -16,12 +17,12 @@ export interface IzSidebarItem {
 }
 
 /**
- * Sidebar / Left Nav — vertical navigation list.
+ * Sidebar / Left Nav — a compact vertical rail.
  *
- * Figma: node 9009:16887. Provide `items` for the built-in nav — each row is an icon
- * BESIDE its label (not stacked), with the active item getting a full rounded brand-tinted
- * highlight. White surface, right border. Use `[sidebarLogo]` / `[sidebarFooter]` slots for
- * branding.
+ * Figma: node 9009:16887 ("Side Navigation Bar"). Each item stacks its icon ON TOP of a small
+ * centered label; the active item gets a light-grey fill with a brand accent bar on its right
+ * edge. Default width `80px`; set `collapsed` for the icon-only `56px` variant. White surface,
+ * right border. Use `[sidebarLogo]` / `[sidebarFooter]` slots for branding.
  *
  * @example
  * <iz-sidebar [items]="nav" [(activeId)]="active" [(collapsed)]="collapsed"
@@ -42,12 +43,17 @@ export class IzSidebarComponent {
   readonly items = input<IzSidebarItem[]>([]);
   /** Id of the active item (two-way bindable). */
   readonly activeId = model<string>('');
-  /** Reserved for a future collapsed variant (not rendered yet). */
+  /** Collapse to the icon-only rail (two-way bindable). */
   readonly collapsed = model<boolean>(false);
-  /** Panel width — Figma's list-style nav needs room for icon + label side by side. */
-  readonly width = input<string>('240px');
-  /** Reserved collapsed width (unused until the collapsed variant returns). */
-  readonly collapsedWidth = input<string>('64px');
+  /** Expanded rail width (icon over label). */
+  readonly width = input<string>('80px');
+  /** Collapsed (icon-only) rail width. */
+  readonly collapsedWidth = input<string>('56px');
+
+  /** Effective rail width for the current collapsed state. */
+  protected readonly railWidth = computed(() =>
+    this.collapsed() ? this.collapsedWidth() : this.width(),
+  );
 
   /** Emitted with the selected item. */
   readonly itemSelect = output<IzSidebarItem>();

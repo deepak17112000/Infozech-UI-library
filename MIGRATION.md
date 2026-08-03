@@ -14,6 +14,25 @@ The `ng-update` schematic will automatically:
 
 ---
 
+## v3.2.0 → v3.3.0 (Sidebar Figma-fidelity + domain icons — still Angular 19)
+
+Minor, backward-compatible — `npm i @deepak17112000/ui@^3` picks it up. Public inputs/outputs are
+unchanged and the new icon names are additive.
+
+**Visual change to check:** `iz-sidebar` now renders the **real Figma design** — an **80px vertical
+rail** with each item's icon **stacked over a small centered label**, and the active item drawn as a
+light-grey fill + a **navy bar on its right edge**. This **corrects** 3.2.0 (which had switched to a
+240px icon-beside-label list). The `width` default moved `240px → 80px`, `collapsedWidth` `64px → 56px`.
+- If your layout expects the 240px beside-label list, set `[width]="'240px'"` — but note the item layout
+  is now icon-over-label; restyle if you specifically need the wide beside-label form.
+- `[(collapsed)]="true"` now renders a **56px icon-only rail** (previously a no-op).
+
+**New icons (additive):** `dashboard`, `requests`, `sites`, `landlords`, `properties`, `tickets`,
+`reports`, `config`, `billing` — two-tone domain nav icons. Use them via `IzSidebarItem.icon` or
+`<iz-icon [name]="…">`.
+
+---
+
 ## v3.1.0 → v3.2.0 (Table & Card Figma-fidelity — still Angular 19)
 
 Minor, backward-compatible release — `ng update` / `npm i @deepak17112000/ui@^3` picks it up. All new

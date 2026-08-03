@@ -59,4 +59,13 @@ describe('IzSidebarComponent', () => {
     expect(spy).toHaveBeenCalled();
     expect(component.activeId()).toBe('dash');
   });
+
+  it('applies the collapsed class and narrows the rail when collapsed', () => {
+    fixture.componentRef.setInput('items', [{ id: 'dash', label: 'Dashboard', icon: 'grid' }]);
+    fixture.componentRef.setInput('collapsed', true);
+    fixture.detectChanges();
+    const rail = fixture.nativeElement.querySelector('.iz-sidebar') as HTMLElement;
+    expect(rail.classList.contains('iz-sidebar--collapsed')).toBeTrue();
+    expect(rail.style.width).toBe('56px');
+  });
 });

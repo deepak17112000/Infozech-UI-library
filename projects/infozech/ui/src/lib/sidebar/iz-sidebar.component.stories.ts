@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/angular';
-import { IzSidebarComponent } from './iz-sidebar.component';
+import { IzSidebarComponent, IzSidebarItem } from './iz-sidebar.component';
 
 const meta: Meta<IzSidebarComponent> = {
   title: 'Navigation/Sidebar',
@@ -9,92 +9,44 @@ const meta: Meta<IzSidebarComponent> = {
     collapsed: { control: 'boolean' },
     width: { control: 'text' },
     collapsedWidth: { control: 'text' },
-    collapsedChange: { action: 'collapsedChange' },
+    activeId: { control: 'text' },
+    itemSelect: { action: 'itemSelect' },
   },
 };
 
 export default meta;
 type Story = StoryObj<IzSidebarComponent>;
 
-const navItemsTemplate = `
-  <div style="display: flex; flex-direction: column; gap: 4px;">
-    <a href="#" style="padding: 10px 12px; border-radius: 6px; text-decoration: none; color: inherit; display: flex; align-items: center; gap: 12px; font-size: 14px;">
-      <span>🏠</span><span>Home</span>
-    </a>
-    <a href="#" style="padding: 10px 12px; border-radius: 6px; text-decoration: none; color: inherit; display: flex; align-items: center; gap: 12px; font-size: 14px;">
-      <span>📊</span><span>Dashboard</span>
-    </a>
-    <a href="#" style="padding: 10px 12px; border-radius: 6px; text-decoration: none; color: inherit; display: flex; align-items: center; gap: 12px; font-size: 14px;">
-      <span>👥</span><span>Users</span>
-    </a>
-    <a href="#" style="padding: 10px 12px; border-radius: 6px; text-decoration: none; color: inherit; display: flex; align-items: center; gap: 12px; font-size: 14px;">
-      <span>⚙️</span><span>Settings</span>
-    </a>
-  </div>
-`;
+const items: IzSidebarItem[] = [
+  { id: 'dashboard', label: 'Dashboard', icon: 'dashboard' },
+  { id: 'requests', label: 'Requests', icon: 'requests', badge: 3 },
+  { id: 'sites', label: 'Sites', icon: 'sites' },
+  { id: 'landlords', label: 'Landlord Mgmt', icon: 'landlords' },
+  { id: 'properties', label: 'Properties', icon: 'properties' },
+  { id: 'tickets', label: 'Trouble Tickets', icon: 'tickets' },
+  { id: 'reports', label: 'Reports', icon: 'reports' },
+  { id: 'config', label: 'Configuration', icon: 'config' },
+];
 
-export const Default: Story = {
-  args: {
-    collapsed: false,
-    width: '240px',
-    collapsedWidth: '64px',
-  },
-  render: (args) => ({
-    props: args,
-    template: `
-      <div style="height: 400px; display: flex;">
-        <iz-sidebar [collapsed]="collapsed" [width]="width" [collapsedWidth]="collapsedWidth"
-          (collapsedChange)="collapsedChange($event)">
-          ${navItemsTemplate}
-        </iz-sidebar>
-        <main style="flex: 1; padding: 24px; background: #f9fafb;">
-          Main content area
-        </main>
-      </div>
-    `,
-  }),
+const render = (args: Partial<IzSidebarComponent>) => ({
+  props: { ...args, items },
+  template: `
+    <div style="height: 640px; display: flex;">
+      <iz-sidebar [items]="items" [activeId]="activeId" [collapsed]="collapsed"
+        [width]="width" [collapsedWidth]="collapsedWidth" (itemSelect)="itemSelect($event)">
+        <span sidebarLogo style="font-weight:800;color:var(--iz-brand-primary)">IZ</span>
+      </iz-sidebar>
+      <main style="flex: 1; padding: 24px; background: var(--iz-bg-secondary);">Main content area</main>
+    </div>
+  `,
+});
+
+export const Extended: Story = {
+  args: { activeId: 'dashboard', collapsed: false, width: '80px', collapsedWidth: '56px' },
+  render,
 };
 
 export const Collapsed: Story = {
-  args: {
-    collapsed: true,
-    width: '240px',
-    collapsedWidth: '64px',
-  },
-  render: (args) => ({
-    props: args,
-    template: `
-      <div style="height: 400px; display: flex;">
-        <iz-sidebar [collapsed]="collapsed" [width]="width" [collapsedWidth]="collapsedWidth"
-          (collapsedChange)="collapsedChange($event)">
-          ${navItemsTemplate}
-        </iz-sidebar>
-        <main style="flex: 1; padding: 24px; background: #f9fafb;">
-          Main content area
-        </main>
-      </div>
-    `,
-  }),
-};
-
-export const CustomWidth: Story = {
-  args: {
-    collapsed: false,
-    width: '320px',
-    collapsedWidth: '80px',
-  },
-  render: (args) => ({
-    props: args,
-    template: `
-      <div style="height: 400px; display: flex;">
-        <iz-sidebar [collapsed]="collapsed" [width]="width" [collapsedWidth]="collapsedWidth"
-          (collapsedChange)="collapsedChange($event)">
-          ${navItemsTemplate}
-        </iz-sidebar>
-        <main style="flex: 1; padding: 24px; background: #f9fafb;">
-          Main content area
-        </main>
-      </div>
-    `,
-  }),
+  args: { activeId: 'dashboard', collapsed: true, width: '80px', collapsedWidth: '56px' },
+  render,
 };
