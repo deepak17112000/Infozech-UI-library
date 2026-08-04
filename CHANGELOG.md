@@ -12,6 +12,16 @@ adheres to [Semantic Versioning](https://semver.org/).
 > from this package (it ships only `tslib`) — see `consumer-template/SECURITY-AUDIT.md` for the safe
 > Angular-19 playbook. **Do not run `npm audit fix --force`** (it forces Angular 21).
 
+## [3.3.2] — 2026-08-04
+
+### Fixed
+- **`iz-icon`** — the two-tone domain nav icons (`dashboard`, `sites`, `properties`, `tickets`,
+  `reports`) rendered **bold/dark** vs Figma. Their *filled* sub-paths carried only
+  `fill:var(--iz-brand-*)` and so inherited the wrapper's `stroke="currentColor"`, drawing an extra
+  outline around every fill. Added `stroke:none` to those fills so they render as pure fills — thin,
+  clean two-tone matching the Figma "Side Navigation Bar" node (9009:16887). Purely a rendering fix;
+  no API, token, or icon-name change, so `^3.x` consumers pick it up automatically.
+
 ## [3.3.1] — 2026-08-03
 
 **Exact Figma nav icons.** Replaced the nine domain nav icons (`dashboard`, `requests`, `sites`,
