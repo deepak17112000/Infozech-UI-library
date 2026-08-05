@@ -12,6 +12,23 @@ adheres to [Semantic Versioning](https://semver.org/).
 > from this package (it ships only `tslib`) — see `consumer-template/SECURITY-AUDIT.md` for the safe
 > Angular-19 playbook. **Do not run `npm audit fix --force`** (it forces Angular 21).
 
+## [3.4.0] — 2026-08-05
+
+### Added
+- **`iz-drawer`** — rebuilt to match its Figma component ("Drawer / Side Panel", node 9009:16933,
+  COMPONENT_SET **"Site Panels Types"**). A prior audit found the built drawer collapsed Figma's three
+  panel **width types** into one generic drawer. New `size` input restores them — `sm` = 30 % / `md` =
+  50 % / `lg` = 88 % of the viewport width. Also added the Figma header/footer anatomy: optional
+  `subtitle`, an optional back button (`backLabel` → emits `back`), a projected `[izDrawerActions]`
+  action group in the header, and an optional sub-navigation row (`hasSubnav` + `[izDrawerSubnav]`,
+  e.g. an `iz-tabs-strip`). The panel body now uses the Figma grey surface; header and footer are
+  white with dividers. `open` / `title` / `closed` / `hasFooter` / `[izDrawerFooter]` are unchanged.
+
+### Changed
+- **`iz-drawer`** — the panel width now follows `size` (default `sm` = 30vw) instead of a fixed
+  `400px`. Pass an explicit `[width]` to override, or choose a `[size]`. `placement` still accepts
+  `top` / `bottom` as a **non-Figma** convenience (Figma defines side panels only).
+
 ## [3.3.2] — 2026-08-04
 
 ### Fixed

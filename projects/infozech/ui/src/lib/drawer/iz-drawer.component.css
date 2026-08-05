@@ -5,41 +5,84 @@
   display: flex;
 }
 
+/* Panel — Figma body fill #F5F5F5 (grey-50), left/right radius 4 */
 .iz-drawer {
-  background: var(--iz-bg-primary);
+  background: var(--iz-bg-secondary);
   box-shadow: var(--iz-shadow-xl);
   display: flex; flex-direction: column;
   overflow: hidden;
+  max-width: 100vw; max-height: 100vh;
 }
 
-.iz-drawer--right  { margin-left: auto; height: 100%; border-left: 1px solid var(--iz-border-primary); }
-.iz-drawer--left   { margin-right: auto; height: 100%; border-right: 1px solid var(--iz-border-primary); }
-.iz-drawer--top    { width: 100%; margin-bottom: auto; border-bottom: 1px solid var(--iz-border-primary); }
-.iz-drawer--bottom { width: 100%; margin-top: auto; border-top: 1px solid var(--iz-border-primary); }
+/* Placement — Figma = side panel (left/right); top/bottom are a convenience extension */
+.iz-drawer--right  { margin-left: auto;  height: 100%; border-top-left-radius: var(--iz-radius-sm); border-bottom-left-radius: var(--iz-radius-sm); }
+.iz-drawer--left   { margin-right: auto; height: 100%; border-top-right-radius: var(--iz-radius-sm); border-bottom-right-radius: var(--iz-radius-sm); }
+.iz-drawer--top    { width: 100%; margin-bottom: auto; border-bottom-left-radius: var(--iz-radius-sm); border-bottom-right-radius: var(--iz-radius-sm); }
+.iz-drawer--bottom { width: 100%; margin-top: auto; border-top-left-radius: var(--iz-radius-sm); border-top-right-radius: var(--iz-radius-sm); }
 
+/* Width types — Figma "Site Panels Types": 30% / 50% / 88% (side placements only) */
+.iz-drawer--left.iz-drawer--sm,  .iz-drawer--right.iz-drawer--sm { width: 30vw; min-width: 360px; }
+.iz-drawer--left.iz-drawer--md,  .iz-drawer--right.iz-drawer--md { width: 50vw; min-width: 480px; }
+.iz-drawer--left.iz-drawer--lg,  .iz-drawer--right.iz-drawer--lg { width: 88vw; }
+
+/* Header — white, back + title/subtitle + actions + close, bottom divider + subtle elevation */
 .iz-drawer__header {
-  display: flex; align-items: center; justify-content: space-between;
-  padding: var(--iz-spacing-4) var(--iz-spacing-6);
+  display: flex; align-items: center; justify-content: space-between; gap: var(--iz-spacing-12);
+  padding: var(--iz-spacing-5) var(--iz-spacing-12);
+  background: var(--iz-bg-primary);
   border-bottom: 1px solid var(--iz-border-primary);
-  flex-shrink: 0;
+  box-shadow: var(--iz-shadow-sm);
+  position: relative; z-index: 1; flex-shrink: 0;
 }
+.iz-drawer__heading { display: flex; align-items: center; gap: var(--iz-spacing-6); min-width: 0; }
+.iz-drawer__back {
+  border: none; background: transparent; cursor: pointer; color: var(--iz-text-secondary);
+  display: inline-flex; align-items: center; justify-content: center;
+  padding: var(--iz-spacing-2); border-radius: var(--iz-radius-sm);
+  transition: color var(--iz-transition-fast), background var(--iz-transition-fast);
+}
+.iz-drawer__back:hover { color: var(--iz-text-primary); background: var(--iz-bg-secondary); }
+.iz-drawer__titles { min-width: 0; }
 .iz-drawer__title {
-  font-size: var(--iz-font-size-lg); font-weight: var(--iz-font-weight-semibold);
-  color: var(--iz-text-primary); margin: 0;
+  font-size: var(--iz-font-size-lg); font-weight: var(--iz-font-weight-medium);
+  color: var(--iz-color-grey-700); margin: 0;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
 }
+.iz-drawer__subtitle {
+  margin: 0; font-size: var(--iz-font-size-sm); color: var(--iz-text-secondary);
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.iz-drawer__actions { display: flex; align-items: center; gap: var(--iz-spacing-6); flex-shrink: 0; }
 .iz-drawer__close {
   border: none; background: transparent; cursor: pointer;
-  color: var(--iz-text-tertiary); font-size: 18px; line-height: 1;
-  padding: 4px; border-radius: var(--iz-radius-sm);
+  color: var(--iz-text-tertiary);
+  display: inline-flex; align-items: center; justify-content: center;
+  padding: var(--iz-spacing-2); border-radius: var(--iz-radius-sm);
   transition: color var(--iz-transition-fast);
 }
 .iz-drawer__close:hover { color: var(--iz-text-primary); }
 
-.iz-drawer__body { flex: 1; overflow-y: auto; padding: var(--iz-spacing-6); }
+/* Sub-top navigation bar — Figma "Sub-Top Navigation Bars", white, tab strip */
+.iz-drawer__subnav {
+  background: var(--iz-bg-primary);
+  padding: 0 var(--iz-spacing-12);
+  border-bottom: 1px solid var(--iz-border-primary);
+  flex-shrink: 0;
+}
 
+/* Body — grey, scrollable */
+.iz-drawer__body {
+  flex: 1; overflow-y: auto;
+  padding: var(--iz-spacing-12);
+  background: var(--iz-bg-secondary);
+}
+
+/* Sticky footer — white, top divider + upward elevation, right-aligned button group */
 .iz-drawer__footer {
-  padding: var(--iz-spacing-4) var(--iz-spacing-6);
+  padding: var(--iz-spacing-5) var(--iz-spacing-12);
+  background: var(--iz-bg-primary);
   border-top: 1px solid var(--iz-border-primary);
-  display: flex; justify-content: flex-end; gap: var(--iz-spacing-3);
+  box-shadow: var(--iz-shadow-sm);
+  display: flex; align-items: center; justify-content: flex-end; gap: var(--iz-spacing-6);
   flex-shrink: 0;
 }

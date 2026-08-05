@@ -39,4 +39,32 @@ describe('IzDrawerComponent', () => {
     fixture.detectChanges();
     expect(fixture.nativeElement.querySelector('.iz-drawer--left')).toBeTruthy();
   });
+
+  it('applies size class (Figma width type)', () => {
+    fixture.componentRef.setInput('open', true);
+    fixture.componentRef.setInput('size', 'lg');
+    fixture.detectChanges();
+    expect(fixture.nativeElement.querySelector('.iz-drawer--lg')).toBeTruthy();
+  });
+
+  it('renders back button and emits back when backLabel set', () => {
+    fixture.componentRef.setInput('open', true);
+    fixture.componentRef.setInput('backLabel', 'Properties');
+    fixture.detectChanges();
+    const backBtn = fixture.nativeElement.querySelector('.iz-drawer__back');
+    expect(backBtn).toBeTruthy();
+    const spy = jasmine.createSpy();
+    component.back.subscribe(spy);
+    backBtn.click();
+    expect(spy).toHaveBeenCalled();
+  });
+
+  it('renders the sub-nav row only when hasSubnav is true', () => {
+    fixture.componentRef.setInput('open', true);
+    fixture.detectChanges();
+    expect(fixture.nativeElement.querySelector('.iz-drawer__subnav')).toBeNull();
+    fixture.componentRef.setInput('hasSubnav', true);
+    fixture.detectChanges();
+    expect(fixture.nativeElement.querySelector('.iz-drawer__subnav')).toBeTruthy();
+  });
 });

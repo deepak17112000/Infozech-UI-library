@@ -14,6 +14,20 @@ The `ng-update` schematic will automatically:
 
 ---
 
+## v3.3.x → v3.4.0 (Drawer Figma-fidelity — still Angular 19)
+
+Minor, mostly additive — `npm i @deepak17112000/ui@^3` picks it up.
+
+- **`iz-drawer` width types:** new `[size]` input (`sm` 30 % / `md` 50 % / `lg` 88 %) matches Figma's
+  "Site Panels Types". The default width is now `size='sm'` (30vw) instead of a fixed **400px**. If a
+  screen relied on the old 400px default, set `[width]="'400px'"` (explicit `width` still wins) or pick
+  a `[size]`.
+- **New optional parts (additive, no action needed):** `subtitle`, `backLabel` (+ `back` output),
+  a projected `[izDrawerActions]` header slot, and `hasSubnav` + `[izDrawerSubnav]` for a sub-nav row.
+- `placement` still accepts `top`/`bottom`; these are a non-Figma convenience (Figma = side panels).
+
+---
+
 ## v3.2.0 → v3.3.0 (Sidebar Figma-fidelity + domain icons — still Angular 19)
 
 Minor, backward-compatible — `npm i @deepak17112000/ui@^3` picks it up. Public inputs/outputs are

@@ -5,13 +5,18 @@ const meta: Meta<IzDrawerComponent> = {
   title: 'Loaders & Progress/Drawer',
   component: IzDrawerComponent,
   tags: ['autodocs'],
-  args: { open: true, title: 'Drawer Title', placement: 'right', width: '400px' },
+  args: { open: true, title: 'Site details', subtitle: 'MH-PUN-014', placement: 'right', size: 'sm', hasFooter: true },
 };
 export default meta;
 type Story = StoryObj<IzDrawerComponent>;
 
-export const Right: Story = {};
+/** Figma "Default (width 30 %)". */
+export const Small30: Story = {};
+/** Figma "width 50 %". */
+export const Medium50: Story = { args: { size: 'md' } };
+/** Figma "width 88 %". */
+export const Large88: Story = { args: { size: 'lg' } };
 export const Left: Story = { args: { placement: 'left' } };
-export const Bottom: Story = { args: { placement: 'bottom', height: '50vh' } };
-export const WideDrawer: Story = { args: { width: '600px' } };
+export const WithBackButton: Story = { args: { backLabel: 'Properties' } };
+export const ExplicitWidth: Story = { args: { width: '600px' } };
 export const NoBackdropClose: Story = { args: { closeOnBackdrop: false } };
